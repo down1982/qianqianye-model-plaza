@@ -16,6 +16,7 @@ header{background:#171e26;border-color:#28343e}.brand{color:#edf3f7}.mark{backgr
 .view-tools{display:flex;align-items:center;flex-wrap:wrap;gap:4px 14px;margin:0 0 9px}.view-tools .result-note{margin:0}.version-mode{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--muted);cursor:pointer}.version-mode input{accent-color:var(--accent);margin:0}.fold-button{display:inline-flex;align-items:center;gap:5px;min-height:25px;max-width:100%;margin:4px 0 0;padding:1px 7px;border:1px solid #49675f;border-radius:6px;background:#1c302c;color:var(--accent2);font-size:11px;line-height:1.3;text-align:left}.fold-button:hover{border-color:var(--accent2)}.fold-button .chevron{display:inline-block;flex:none;font-size:15px;line-height:1}.fold-button[aria-expanded=true] .chevron{transform:rotate(90deg)}.fold-caption{display:flex;gap:4px;flex-wrap:wrap}.fold-action{white-space:nowrap}.legacy-row .model-col{padding-inline-start:30px;background:#192820;box-shadow:inset 3px 0 #75bda8}.legacy-row .model-col::before{content:"";position:absolute;left:12px;top:12px;width:7px;height:6px;border-left:1px solid #83c2af;border-bottom:1px solid #83c2af}.legacy-row .model-col{position:relative}.legacy-name{display:block;color:#a4cbbf;font-size:11px;line-height:1.25;margin-bottom:3px}.legacy-row td{border-block-start-color:#32473f}.legacy-row.legacy-last td{border-block-end:2px solid #50796b}.legacy-row td:not(.model-col){background:#1b252b}.legacy-row td.price{background:#1b302c}@media(max-width:650px){.legacy-row .model-col{position:sticky;padding-inline-start:23px}.legacy-row .model-col::before{left:8px}}
 .official-price{border-inline-start:1px solid var(--line);background:#1e2734}.legacy-row td.official-price{background:#202a38}thead th.official-price{color:#ccd9f3}.official-items{display:flex;align-items:baseline;gap:2px 9px;flex-wrap:wrap}.official-line{white-space:nowrap;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:12px;font-weight:650}.official-line span{font:400 11px/1.3 system-ui,sans-serif;color:#bac9de}.official-meta{font-size:11px;color:#b5c0d5;margin-top:3px;line-height:1.4}.official-meta a{color:#b7cffa;white-space:nowrap}.official-empty{font-size:12px;color:var(--muted)}.official-source{white-space:nowrap}.official-asof{font-size:12px;color:var(--muted);margin:-5px 0 12px}.official-asof time{white-space:nowrap}col.amount{width:11%}col.amount2{width:11%}col.cache{width:13%}col.official{width:31%}col.kind{width:12%}col.amount-flat{width:35%}.extra-groups{margin-inline-start:4px;font-size:11px}.mobile-billing{display:none}@media(max-width:650px){table{min-width:640px}col.official{width:180px}col.kind,th.last,td.last{display:none}col.model{width:140px}col.amount,col.amount2,col.cache{width:calc(320px / 3)}col.amount-flat{width:320px}.mobile-billing{display:block;color:var(--muted);font-size:10px;margin-top:2px}}
 .official-band{display:inline-block;color:#bdc9dd;margin-inline-start:3px}
+.pill:disabled,.pill:disabled:hover:not([aria-pressed=true]){color:#87939f;background:#1a2129;border-color:#303a43;box-shadow:none;cursor:not-allowed}.pill:disabled .vendor-icon{filter:grayscale(1);opacity:.55}
 </style></head><body>
 <header><div class="shell top"><div class="brand"><span class="mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/></svg></span>千千叶</div><a class="external" href="https://newapi.qianqianye.com/pricing">查看源站定价 ↗</a></div></header>
 <main class="shell"><h1>模型广场</h1><p class="subtitle">按分组浏览模型、接口和价格</p><p class="notice">未开票充值 <strong>¥1 = $1 站内额度</strong>。价格取公开「标准」报价，不再乘分组倍率。</p><p class="hint"><span id="totals"></span> · 访客快照 · 同系列档位优先，同档新版在前 · 实际扣费以源站为准</p><p class="official-asof">官方价为所列厂商 API 的公开报价（<time id="official-date"></time>核对），按原币种和单位显示；站内 ¥1 = $1 额度不是汇率。</p>
@@ -26,7 +27,7 @@ header{background:#171e26;border-color:#28343e}.brand{color:#edf3f7}.mark{backgr
 <div class="filter"><span class="filter-label" id="l-r">倍率</span><div class="chips" id="rate" role="group" aria-labelledby="l-r"></div></div>
 <div class="filter"><span class="filter-label" id="l-k">定价类型</span><div class="chips" id="kind" role="group" aria-labelledby="l-k"></div></div>
 <div class="filter"><label class="filter-label" for="q">模型</label><div class="search"><div class="search-wrap"><svg width="15" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg><input id="q" type="search" placeholder="搜索模型、厂商或接口" autocomplete="off"></div><button class="reset" id="reset" type="button" hidden>清空筛选</button></div></div>
-</div><div class="view-tools"><p class="result-note" id="count" aria-live="polite"></p><label class="version-mode"><input id="all-versions" type="checkbox">显示全部版本</label></div><div id="results"></div><footer>快照：<time id="asof"></time> · 独立展示，非运营商官方。不收集 API Key。模型可出现在多个已公开分组中；厂商识别与接口兼容协议独立；更改上游筛选时，仅清除不再适用的下游选项。源站另列有分组但未显示模型对应关系的，不计入筛选，不推算分组单独报价。 <a class="credits" href="https://github.com/lobehub/lobe-icons">图标来源：Lobe Icons</a></footer></main>
+</div><div class="view-tools"><p class="result-note" id="count" aria-live="polite"></p><label class="version-mode"><input id="all-versions" type="checkbox">显示全部版本</label></div><div id="results"></div><footer>快照：<time id="asof"></time> · 独立展示，非运营商官方。不收集 API Key。模型可出现在多个已公开分组中；厂商识别与接口兼容协议独立；各筛选互相校验：当前无匹配的选项置灰，已选条件保留。源站另列有分组但未显示模型对应关系的，不计入筛选，不推算分组单独报价。 <a class="credits" href="https://github.com/lobehub/lobe-icons">图标来源：Lobe Icons</a></footer></main>
 <div class="toast" id="toast" role="status" hidden></div>
 <!-- Lobe Icons SVG artwork; copyright and permission notice retained:
 MIT License
@@ -81,28 +82,36 @@ buttons('protocol',protocols,x=>labels[x]||x,x=>x==='anthropic'?'warm':'typed');
 buttons('group',groups,x=>x,x=>/claude/i.test(x)?'warm':'typed');
 buttons('rate',rates,badge,()=> '');
 buttons('kind',Object.keys(kinds),x=>kinds[x],()=> '');
-function facets(){
- const byVendor=data.models.filter(m=>!st.vendor||(m.vendor||'未标注')===st.vendor);
- const availableProtocols=new Set(byVendor.flatMap(m=>m.endpoint));
- if(st.protocol&&!availableProtocols.has(st.protocol))st.protocol='';
- const byProtocol=byVendor.filter(m=>!st.protocol||m.endpoint.includes(st.protocol));
- const availableGroups=new Set(byProtocol.flatMap(m=>m.groups).filter(g=>groups.includes(g)));
- if(st.group&&!availableGroups.has(st.group))st.group='';
- const visibleGroups=st.group?[st.group]:[...availableGroups];
- const availableRates=new Set(visibleGroups.map(g=>String(data.groups[g])));
- if(st.rate&&!availableRates.has(st.rate))st.rate='';
- const afterRate=byProtocol.filter(m=>{
-  const actualGroups=m.groups.filter(g=>groups.includes(g));
-  return !st.group&&!st.rate||actualGroups.some(g=>(!st.group||g===st.group)&&(!st.rate||String(data.groups[g])===st.rate));
- });
- const availableKinds=new Set(afterRate.map(m=>m.kind));
- if(st.kind&&!availableKinds.has(st.kind))st.kind='';
- const available={vendor:new Set(vendors),protocol:availableProtocols,group:availableGroups,rate:availableRates,kind:availableKinds};
- for(const [k,v] of Object.entries(st))for(const b of get(k).children){
-  b.hidden=Boolean(b.dataset.value)&&!available[k].has(b.dataset.value);
-  b.setAttribute('aria-pressed',String(b.dataset.value===v));
+// One record per actual table placement, so modifiers and grouping describe the same row.
+const facetKeys=Object.keys(st), groupList=[...groups,'未标注分组'];
+const placements=data.models.flatMap(model=>{
+ const ownGroups=model.groups.filter(group=>groups.includes(group));
+ return (ownGroups.length?ownGroups:['未标注分组']).map(group=>({
+  model,group,values:{vendor:[model.vendor||'未标注'],protocol:model.endpoint,group:[group],
+   rate:Object.hasOwn(data.groups,group)?[String(data.groups[group])]:[],kind:[model.kind]},
+  search:[model.name,model.vendor,group,...model.endpoint,...model.endpoint.map(x=>labels[x]||x)].join(' ').toLowerCase(),
+ }));
+});
+function facets(q){
+ const available=Object.fromEntries(facetKeys.map(k=>[k,new Set()])), matches=new Map();
+ for(const p of placements){
+  if(q&&!p.search.includes(q))continue;
+  const incompatible=facetKeys.filter(k=>st[k]&&!p.values[k].includes(st[k]));
+  if(incompatible.length===0){
+   if(!matches.has(p.group))matches.set(p.group,[]);
+   matches.get(p.group).push(p.model);
+   for(const k of facetKeys)for(const value of p.values[k])available[k].add(value);
+  }else if(incompatible.length===1){
+   const k=incompatible[0];for(const value of p.values[k])available[k].add(value);
+  }
  }
- return st.kind?afterRate.filter(m=>m.kind===st.kind):afterRate;
+ for(const k of facetKeys)for(const b of get(k).children){
+  const value=b.dataset.value;
+  b.disabled=Boolean(value)&&value!==st[k]&&!available[k].has(value);
+  b.title=b.disabled?'当前筛选条件下无匹配模型':'';
+  b.setAttribute('aria-pressed',String(value===st[k]));
+ }
+ return matches;
 }
 const tokenUnit=p=>p?.lines?.length&&p.unit.includes('Token');
 function officialCell(m){
@@ -197,8 +206,8 @@ function versionRows(ms,section,kind,tableId,shouldFold){
 }
 function block(g,ms,i,shouldFold){const mult=data.groups[g],warm=/claude/i.test(g)?' warm':'';const tables=['token','request','task'].map(k=>[k,ms.filter(m=>m.kind===k)]).filter(([,items])=>items.length);
 return '<section class="panel'+warm+'" aria-labelledby="g'+i+'"><div class="panel-head"><h2 id="g'+i+'" class="tag'+warm+'">'+esc(g)+(mult!=null?' <span class="rate">'+esc(badge(mult))+'</span>':'')+'</h2><span class="groupcount">'+ms.length+' 个模型</span></div>'+tables.map(([k,items],j)=>pricingTable(sortModels(items),k,j,g,i+'-'+j,shouldFold)).join('')+'</section>'}
-function render(){const q=get('q').value.toLowerCase().trim();let html='',n=0;const pool=facets(),shouldFold=!q&&!get('all-versions').checked;
-for(const g of [...groups,'未标注分组']){if(st.group&&g!==st.group||st.rate&&String(data.groups[g])!==st.rate)continue;const ms=pool.filter(m=>(m.groups.includes(g)||g==='未标注分组'&&!m.groups.some(k=>groups.includes(k)))&&(!q||[m.name,m.vendor,g,...m.endpoint,...m.endpoint.map(x=>labels[x]||x)].join(' ').toLowerCase().includes(q)));if(!ms.length)continue;html+=block(g,ms,n++,shouldFold)}
+function render(){const q=get('q').value.toLowerCase().trim();let html='',n=0;const matches=facets(q),shouldFold=!q&&!get('all-versions').checked;
+for(const g of groupList){const ms=matches.get(g);if(ms?.length)html+=block(g,ms,n++,shouldFold)}
 
 get('reset').hidden=!q&&!Object.values(st).some(Boolean);
 get('results').innerHTML=html||'<p class="empty">没有匹配的模型，请调整筛选或搜索词。</p>';updateCounts()}
