@@ -1,5 +1,5 @@
 """Adapt the pinned Qianqianye renderer into the shared per-station view."""
-def apply(s):
+def apply(s, vendor_code):
     def one(old,new):
         nonlocal s
         assert s.count(old)==1, old
@@ -13,8 +13,22 @@ def apply(s):
     a=s.index('const data=JSON.parse(document.getElementById(\'data\')')
     b=s.index('const labels=',a)
     s=s[:a]+'''const get=id=>document.getElementById(id);
+'''+vendor_code+'''
 const qianData=JSON.parse(get('data').textContent);
 let data=qianData, station=null, groups=[], groupList=[], placements=[];
+let selectedVendors=new Set(), stationVendors=[], vendorChanged=()=>{};
+function drawVendors(){
+ get('vendor').replaceChildren();
+ buttons('vendor',[...new Set([...stationVendors,...selectedVendors])].sort(vendorOrder),x=>x,x=>x==='Anthropic'?'warm':'typed');
+}
+function pressFacet(k,v){return k==='vendor'?(v?selectedVendors.has(v):selectedVendors.size===0):st[k]===v;}
+function updateVendor(v){
+ if(!v)selectedVendors.clear();
+ else if(selectedVendors.has(v))selectedVendors.delete(v);
+ else selectedVendors.add(v);
+ vendorChanged([...selectedVendors].sort(vendorOrder));
+}
+
 '''+s[b:]
     a=s.index("get('asof').textContent=data.asOf;")
     b=s.index('function buttons',a)
@@ -31,13 +45,15 @@ function onStation(info,list,stationOptions={}){
  station=info;
  data=info?{...info,groups:Object.create(null),models:list.map(r=>{
    const group=r.group||'公开目录';
-   return {name:r.modelId||r.id,sortName:r.id,vendor:r.vendor||'未标注',groups:[group],endpoint:Array.isArray(r.endpoint)?r.endpoint:[],
+   return {name:r.modelId||r.id,sortName:r.id,vendor:canonicalVendor(r.vendor),groups:[group],endpoint:Array.isArray(r.endpoint)?r.endpoint:[],
     kind:r.kind==='token'?'token':r.kind==='task'?'task':'request', media:r.kind, dynamic:r.tiers?.length>1, quote:r};
- })}:qianData;
+ })}:{...qianData,models:qianData.models.map(m=>({...m,vendor:canonicalVendor(m.vendor)}))};
  const qian=!info;
  groups=qian?Object.keys(data.groups).filter(g=>data.models.some(m=>m.groups.includes(g))):[...new Set(data.models.flatMap(m=>m.groups))];
  groupList=qian?[...groups,'未标注分组']:groups;
- const vendors=[...new Set(data.models.map(m=>m.vendor||'未标注'))].sort((a,b)=>a==='未标注'?1:b==='未标注'?-1:a.localeCompare(b,'zh-CN'));
+ stationVendors=[...new Set(data.models.map(m=>m.vendor))];
+ selectedVendors=new Set(stationOptions.vendors||[]);
+ vendorChanged=stationOptions.onVendors||(()=>{});
  const protocols=[...new Set(data.models.flatMap(m=>m.endpoint))].sort();
  const rates=[...new Set(Object.values(data.groups))].sort((a,b)=>a-b);
  const pricingKinds=Object.keys(kinds).filter(v=>!info||data.models.some(m=>m.kind===v));
@@ -51,7 +67,7 @@ function onStation(info,list,stationOptions={}){
  get('station-rate').hidden=!rates.length;
  get('asof').textContent=data.asOf;
  get('totals').textContent=(qian?data.models.length:new Set(data.models.map(m=>m.name)).size)+' 个模型 / '+groups.length+' 个分组';
- buttons('vendor',vendors,x=>x,x=>x==='Anthropic'?'warm':'typed');
+ drawVendors();
  buttons('protocol',protocols,x=>labels[x]||x,x=>x==='anthropic'?'warm':'typed');
  buttons('group',groups,x=>x,x=>/claude/i.test(x)?'warm':'typed');
  buttons('rate',rates,badge,()=> '');
@@ -66,6 +82,18 @@ function onStation(info,list,stationOptions={}){
 function makePlacements(){return data.models.flatMap'''+s[b+len('const placements=data.models.flatMap'):]
     one("search:[model.name,model.vendor,group,", "search:[model.name,model.sortName,model.vendor,group,")
     one("});\nfunction facets(q){","});}\nfunction facets(q){")
+    one("String(st[target]===v)", "String(pressFacet(target,v))")
+    one("st[target]=st[target]===v?'':v;render()", """if(target==='vendor'){
+    updateVendor(v);
+    if(!v||!stationVendors.includes(v)){drawVendors();get('vendor').firstElementChild.focus({preventScroll:true});}
+   }else st[target]=st[target]===v?'':v;
+   render()""")
+    one("st[k]&&!p.values[k].includes(st[k])","k==='vendor'?selectedVendors.size&&!p.values.vendor.some(v=>selectedVendors.has(v)):st[k]&&!p.values[k].includes(st[k])")
+    one("value!==st[k]&&!available[k].has(value)", "!pressFacet(k,value)&&!available[k].has(value)")
+    one("String(value===st[k])","String(pressFacet(k,value))")
+    one("!q&&!Object.values(st).some(Boolean)","!q&&!selectedVendors.size&&!Object.values(st).some(Boolean)")
+    one("get('q').value='';render();get('q').focus()", "updateVendor('');drawVendors();get('q').value='';render();get('q').focus()")
+    one("没有匹配的模型，请调整筛选或搜索词。", "当前站点无匹配模型。保留厂商筛选，可切换站点或清除筛选。")
     one("if(q&&!p.search.includes(q))continue;","if(q&&!q.split(/\\s+/).every(w=>p.search.includes(w)))continue;")
     one("function officialCell(m){","""function officialCell(m){
  if(m.quote?.ref){
@@ -103,5 +131,5 @@ const priceUnit=station?[...new Set(ms.map(m=>m.quote?.basis).filter(Boolean))].
     one("const k=sortKey(m.name);","const k=sortKey((m.sortName||m.name).toLowerCase());")
     one("const hit=pattern.exec(m.name);","const hit=pattern.exec((m.sortName||m.name).toLowerCase());")
     one("Object.hasOwn(groupPriceInfo.groups,g)?","!station&&Object.hasOwn(groupPriceInfo.groups,g)?")
-    one("setTimeout(()=>get('toast').hidden=true,2500)});render();","setTimeout(()=>get('toast').hidden=true,2500)});\nwindow.modelPlazaStation=Object.freeze({show:onStation,query:()=>get('q').value});")
+    one("setTimeout(()=>get('toast').hidden=true,2500)});render();","setTimeout(()=>get('toast').hidden=true,2500)});\nwindow.modelPlazaStation=Object.freeze({show:onStation,query:()=>get('q').value,canonicalVendor});")
     return s

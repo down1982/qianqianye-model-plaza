@@ -32,6 +32,6 @@ mark="</script><script>\n(() => {"
 i=s.rfind("<script>")-len("</script>")
 assert i>0
 s=s[:i+9]+'<script type="application/json" id="mp-extra">'+extra+'</script><script>'+Path('dashboard.js').read_text()+'</script></body></html>\n'
-s=apply_station_template(s)
+s=apply_station_template(s,Path('vendors.js').read_text())
 Path('index.html').write_text(s)
 print('built',len(s))

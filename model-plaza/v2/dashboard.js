@@ -21,8 +21,8 @@
    tiers:kind==='token'?(p?.tiers?.map(([label,p])=>({label,p}))||(Array.isArray(p)?[{label:'',p}]:[])):[],
    range:kind==='token'?null:p,notes:p?.rule?[p.rule]:[]};
  }));
- const orVendor={anthropic:'Anthropic',openai:'OpenAI',google:'Google',deepseek:'DeepSeek','z-ai':'智谱',moonshotai:'Moonshot',minimax:'MiniMax',stepfun:'阶跃星辰',qwen:'阿里巴巴'};
- const orRows=or.models.map(a=>{const [provider,id]=a[0].split('/');return{origin:'openrouter',id,modelId:a[0],vendor:orVendor[provider]||provider,kind:'token',currency:'USD',basis:'百万 Token',group:'公开目录',
+ const canon=window.modelPlazaStation.canonicalVendor;
+ const orRows=or.models.map(a=>{const [provider,id]=a[0].split('/');return{origin:'openrouter',id,modelId:a[0],vendor:provider,kind:'token',currency:'USD',basis:'百万 Token',group:'公开目录',
  tiers:[{label:'',p:a.slice(1,4)}],notes:a[4]?['目录基础价，另有计价条件']:[],link:'https://openrouter.ai/'+a[0].split('/').map(encodeURIComponent).join('/')};});
  const rows=[...qRows,...extra.rows,...orRows];
  const mediaKinds=new Set(['image','video','request','task']);
@@ -42,7 +42,7 @@
   const n=r.id.toLowerCase();
   return /^(deepseek-(?:v4(?:\.\d+)?|r1)|glm-5(?:[.:-]|$)|kimi-k[23](?:[.:-]|$)|minimax-m[34](?:[.:-]|$)|step[-.]?(?:3|4)(?:[.:-]|$)|qwen(?:3\.\d+-max|4)(?:[.:-]|$))/.test(n);
  }
- rows.forEach(x=>x.family=family(x));
+ rows.forEach(x=>{x.vendor=canon(x.vendor);x.family=family(x);});
  function key(r){return [r.family||r.vendor,r.id].join('|');}
  function getCount(f,isDom=false){return new Set(rows.filter(r=>r.kind==='token'&&r.family===f&&(!isDom||pick(r))).map(key)).size;}
  const sourceLink=(href,label)=>'<a href="'+esc(href)+'" target="_blank" rel="noopener noreferrer">'+label+'</a>';
@@ -98,8 +98,15 @@
    }
    return xs.sort((a,b)=>a.items[0].family.localeCompare(b.items[0].family)||rank(b.id)-rank(a.id)||b.id.localeCompare(a.id,undefined,{numeric:true}));
  }
- function drawStationPicker(){
-  $('station-sites').innerHTML=order.map(k=>'<a class="pill station-pill" href="'+viewURL(k)+'"'+(k===view?' aria-current="true"':'')+' data-station="'+esc(k)+'">'+esc(sources[k].name)+'</a>').join('');
+ const knownVendors=new Set(rows.map(r=>r.vendor));
+ const vendorsFrom=url=>[...new Set(url.searchParams.getAll('vendor').map(v=>v.trim()).filter(Boolean).map(canon).filter(v=>knownVendors.has(v)))];
+ function stationURL(k,vendors){
+  const p=new URLSearchParams({view:k});
+  for(const vendor of vendors)p.append('vendor',vendor);
+  return '?'+p;
+ }
+ function drawStationPicker(vendors){
+  $('station-sites').innerHTML=order.map(k=>'<a class="pill station-pill" href="'+esc(stationURL(k,vendors))+'"'+(k===view?' aria-current="true"':'')+' data-station="'+esc(k)+'">'+esc(sources[k].name)+'</a>').join('');
  }
  function drawCrossSite(valid){
   const el=$('mp-filter');
@@ -146,8 +153,17 @@
   $('mp-qian').hidden=!stationView;$('mp-other').hidden=stationView;
   document.querySelectorAll('.mp-nav a').forEach(a=>a.dataset.view===view?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   if(stationView){
-   drawStationPicker();
-   window.modelPlazaStation.show(view==='qianqianye'?null:sources[view],rows.filter(r=>r.origin===view),{query:stationQuery||''});
+   const vendors=vendorsFrom(u);
+   drawStationPicker(vendors);
+   function onVendors(list){
+    const next=new URL(location.href);
+    next.searchParams.delete('vendor');
+    for(const v of list)next.searchParams.append('vendor',v);
+    history.replaceState(null,'',next);
+    // Keep the controls mounted so a vendor click doesn't disturb navigation focus.
+    for(const a of $('station-sites').children)a.href=stationURL(a.dataset.station,list);
+   }
+   window.modelPlazaStation.show(view==='qianqianye'?null:sources[view],rows.filter(r=>r.origin===view),{query:stationQuery||'',vendors,onVendors});
    return;
   }
   $('mp-heading').textContent=pageTitle[view];
