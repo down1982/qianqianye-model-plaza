@@ -1,0 +1,91 @@
+{
+  "sources": {
+    "novita": {
+      "name": "Novita AI",
+      "source": "https://novita.ai/models",
+      "note": "仅列 3 个 Novita-Hosted Serverless 型号的美元基础价。缓存读取单列，不包含第三方部署或 Priority / Flex。",
+      "asOf": "2026-12-09 16:05 UTC+8",
+      "models": 3
+    }
+  },
+  "rows": [
+    {
+      "origin": "novita",
+      "id": "deepseek-v4.1-flash-1017",
+      "modelId": "deepseek/deepseek-v4.1-flash-1017",
+      "vendor": "DeepSeek",
+      "kind": "token",
+      "currency": "USD",
+      "basis": "百万 Token",
+      "group": "Novita-Hosted · Serverless",
+      "tiers": [
+        {
+          "label": "",
+          "p": [
+            "0.3",
+            "1.2",
+            "0.006",
+            null
+          ],
+          "extra": {}
+        }
+      ],
+      "link": "https://novita.ai/models/model-detail/deepseek-deepseek-v4.1-flash-1017",
+      "notes": [
+        "模型页公开基础价；未列缓存写入。不含 Priority / Flex；不借用第三方部署或别名报价。"
+      ]
+    },
+    {
+      "origin": "novita",
+      "id": "glm-5.3",
+      "modelId": "zai-org/glm-5.3",
+      "vendor": "智谱",
+      "kind": "token",
+      "currency": "USD",
+      "basis": "百万 Token",
+      "group": "Novita-Hosted · Serverless",
+      "tiers": [
+        {
+          "label": "",
+          "p": [
+            "1.4",
+            "4.4",
+            "0.26",
+            null
+          ],
+          "extra": {}
+        }
+      ],
+      "link": "https://novita.ai/models/model-detail/zai-org-glm-5.3",
+      "notes": [
+        "模型页公开基础价；未列缓存写入。不含 Priority / Flex；不借用第三方部署或别名报价。"
+      ]
+    },
+    {
+      "origin": "novita",
+      "id": "glm-5.3-flash",
+      "modelId": "zai-org/glm-5.3-flash",
+      "vendor": "智谱",
+      "kind": "token",
+      "currency": "USD",
+      "basis": "百万 Token",
+      "group": "Novita-Hosted · Serverless",
+      "tiers": [
+        {
+          "label": "",
+          "p": [
+            "0.15",
+            "0.5",
+            "0.03",
+            null
+          ],
+          "extra": {}
+        }
+      ],
+      "link": "https://novita.ai/models/model-detail/zai-org-glm-5.3-flash",
+      "notes": [
+        "模型页公开基础价；未列缓存写入。不含 Priority / Flex；不借用第三方部署或别名报价。"
+      ]
+    }
+  ]
+}

@@ -49,3 +49,12 @@ python assemble.py && python verify.py
 
 ### 站点统一模板
 「按站查看」和首页的站点入口共用千千叶分组价格表、联动筛选、厂商标识、旧版折叠和响应式布局。总览、跨站对比、媒体与套餐导航保留。缺少已核实的接口或倍率时不展示相应筛选；每行保留源站币种、单位、阶梯、缓存写入与来源。PackyAPI 等仅有官方基准和相对折扣时，不推算实际报价。新站添加 `model-plaza/v2/sources/<站点>.json` 即复用渲染。
+
+### Requesty 与 Novita AI 公开报价
+仅处理官网公开页面，不访问控制台或服务 API。采集前检查相应主机 robots。将 Requesty 定价页保存为 `rpolicy.html`，详情页按 `rfable.html`、`rsol.html`、`rneon.html` 命名；将 Novita 详情页保存为 `ndsf.html`、`nglm.html`、`nglmf.html`，确切 URL 见采集器及快照。源 HTML 不提交。Requesty 仅固定 Global 路由，保留上游原始值与政策 5% 栏位；含费金额为估算。Novita 仅 Hosted Serverless 基础价；不继承第三方别名价格。
+```sh
+cd model-plaza/v2
+python collect_requesty_novita.py /path/to/capture 'YYYY-MM-DD HH:MM UTC+8' sources
+python -m unittest test_collect_aihubmix test_collect_relay_public test_collect_requesty_novita
+python assemble.py && python verify.py
+```

@@ -1,0 +1,160 @@
+{
+  "sources": {
+    "requesty": {
+      "name": "Requesty",
+      "source": "https://www.requesty.ai/models",
+      "policy": "https://www.requesty.ai/pricing",
+      "note": "仅列 3 个 Global 固定路由。按量含 5% 为估算，上游牌价单列；其他部署、地区与服务档不混用。",
+      "asOf": "2026-12-09 16:05 UTC+8",
+      "models": 3
+    }
+  },
+  "rows": [
+    {
+      "origin": "requesty",
+      "id": "claude-fable-5.2",
+      "modelId": "anthropic/claude-fable-5.2",
+      "vendor": "Anthropic",
+      "kind": "token",
+      "currency": "USD",
+      "basis": "百万 Token（含 5% 估算）",
+      "group": "Global 固定路由",
+      "tiers": [
+        {
+          "label": "",
+          "p": [
+            "8.4",
+            "42",
+            "0.21",
+            "10.5"
+          ],
+          "extra": {
+            "缓存写 1 小时": "16.8"
+          }
+        }
+      ],
+      "upstreamTiers": [
+        {
+          "label": "",
+          "p": [
+            "8.00",
+            "40.00",
+            "0.20",
+            "10.00"
+          ],
+          "extra": {
+            "缓存写 1 小时": "16.00"
+          }
+        }
+      ],
+      "markupPct": "5",
+      "link": "https://www.requesty.ai/models/anthropic/claude-fable-5.2",
+      "notes": [
+        "上游费率 × 1.05；非实扣，不用 7 日 Effective 当牌价。",
+        "上游原费率（输入 / 输出 / 缓存读 / 缓存写）：US$8.00 / US$40.00 / US$0.20 / US$10.00；缓存写 1 小时 US$16.00"
+      ]
+    },
+    {
+      "origin": "requesty",
+      "id": "gpt-6.2-sol",
+      "modelId": "openai/gpt-6.2-sol",
+      "vendor": "OpenAI",
+      "kind": "token",
+      "currency": "USD",
+      "basis": "百万 Token（含 5% 估算）",
+      "group": "Global 固定路由",
+      "tiers": [
+        {
+          "label": "输入 ≤ 272,000 Token",
+          "p": [
+            "2.1",
+            "10.5",
+            "0.105",
+            "2.625"
+          ],
+          "extra": {}
+        },
+        {
+          "label": "输入 > 272,000 Token",
+          "p": [
+            "4.2",
+            "15.75",
+            null,
+            null
+          ],
+          "extra": {}
+        }
+      ],
+      "upstreamTiers": [
+        {
+          "label": "输入 ≤ 272,000 Token",
+          "p": [
+            "2.00",
+            "10.00",
+            "0.10",
+            "2.50"
+          ],
+          "extra": {}
+        },
+        {
+          "label": "输入 > 272,000 Token",
+          "p": [
+            "4.00",
+            "15.00",
+            null,
+            null
+          ],
+          "extra": {}
+        }
+      ],
+      "markupPct": "5",
+      "link": "https://www.requesty.ai/models/openai/gpt-6.2-sol",
+      "notes": [
+        "上游费率 × 1.05；非实扣，不用 7 日 Effective 当牌价。",
+        "上游原费率（输入 / 输出 / 缓存读 / 缓存写）：输入 ≤ 272,000 Token：US$2.00 / US$10.00 / US$0.10 / US$2.50",
+        "上游原费率（输入 / 输出 / 缓存读 / 缓存写）：输入 > 272,000 Token：US$4.00 / US$15.00 / — / —",
+        "长档未另列缓存费率。"
+      ]
+    },
+    {
+      "origin": "requesty",
+      "id": "gemini-4-neon",
+      "modelId": "vertex/gemini-4-neon",
+      "vendor": "Google",
+      "kind": "token",
+      "currency": "USD",
+      "basis": "百万 Token（含 5% 估算）",
+      "group": "Global 固定路由",
+      "tiers": [
+        {
+          "label": "",
+          "p": [
+            "3.15",
+            "15.75",
+            "0.1575",
+            "3.15"
+          ],
+          "extra": {}
+        }
+      ],
+      "upstreamTiers": [
+        {
+          "label": "",
+          "p": [
+            "3.00",
+            "15.00",
+            "0.15",
+            "3.00"
+          ],
+          "extra": {}
+        }
+      ],
+      "markupPct": "5",
+      "link": "https://www.requesty.ai/models/vertex/gemini-4-neon",
+      "notes": [
+        "上游费率 × 1.05；非实扣，不用 7 日 Effective 当牌价。",
+        "上游原费率（输入 / 输出 / 缓存读 / 缓存写）：US$3.00 / US$15.00 / US$0.15 / US$3.00"
+      ]
+    }
+  ]
+}
