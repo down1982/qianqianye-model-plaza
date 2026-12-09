@@ -1,0 +1,219 @@
+{
+  "sources": {
+    "aihubmix": {
+      "name": "AIHubMix",
+      "source": "https://aihubmix.com/models",
+      "asOf": "2026-12-09 11:46 UTC+8",
+      "models": 6,
+      "note": "首批重点文本型号；美元公开报价，保留长上下文、缓存。"
+    }
+  },
+  "rows": [
+    {
+      "origin": "aihubmix",
+      "id": "claude-fable-5-2",
+      "modelId": "claude-fable-5-2",
+      "vendor": "Anthropic",
+      "kind": "token",
+      "currency": "USD",
+      "basis": "百万 Token",
+      "group": "公开模型页",
+      "tiers": [
+        {
+          "label": "",
+          "p": [
+            "8.8",
+            "44",
+            "0.22",
+            "11"
+          ],
+          "extra": {
+            "缓存写 5 分钟": "11",
+            "缓存写 1 小时": "17.6"
+          }
+        }
+      ],
+      "notes": [
+        "站方公开报价；未试扣费，不包含单列工具费和多媒体输入费。"
+      ],
+      "link": "https://aihubmix.com/model/claude-fable-5-2",
+      "extraCharges": [
+        "web search: $0.01/request"
+      ]
+    },
+    {
+      "origin": "aihubmix",
+      "id": "claude-opus-5-5",
+      "modelId": "claude-opus-5-5",
+      "vendor": "Anthropic",
+      "kind": "token",
+      "currency": "USD",
+      "basis": "百万 Token",
+      "group": "公开模型页",
+      "tiers": [
+        {
+          "label": "",
+          "p": [
+            "4",
+            "20",
+            "0.2",
+            "5"
+          ],
+          "extra": {
+            "缓存写 5 分钟": "5",
+            "缓存写 1 小时": "8"
+          }
+        }
+      ],
+      "notes": [
+        "站方公开报价；未试扣费，不包含单列工具费和多媒体输入费。"
+      ],
+      "link": "https://aihubmix.com/model/claude-opus-5-5",
+      "extraCharges": [
+        "web search: $0.01/request"
+      ]
+    },
+    {
+      "origin": "aihubmix",
+      "id": "gpt-6.2-sol",
+      "modelId": "gpt-6.2-sol",
+      "vendor": "OpenAI",
+      "kind": "token",
+      "currency": "USD",
+      "basis": "百万 Token",
+      "group": "公开模型页",
+      "tiers": [
+        {
+          "label": "Input ≤272K tokens",
+          "p": [
+            "2",
+            "10",
+            "0.1",
+            "2.5"
+          ],
+          "extra": {}
+        },
+        {
+          "label": "Input >272K tokens",
+          "p": [
+            "4",
+            "15",
+            "0.2",
+            "5"
+          ],
+          "extra": {}
+        }
+      ],
+      "notes": [
+        "站方公开报价；未试扣费，不包含单列工具费和多媒体输入费。"
+      ],
+      "link": "https://aihubmix.com/model/gpt-6.2-sol",
+      "extraCharges": [
+        "Input ≤272K tokens · web search: $0.01/request",
+        "Input >272K tokens · web search: $0.01/request"
+      ]
+    },
+    {
+      "origin": "aihubmix",
+      "id": "gpt-6.2-astra",
+      "modelId": "gpt-6.2-astra",
+      "vendor": "OpenAI",
+      "kind": "token",
+      "currency": "USD",
+      "basis": "百万 Token",
+      "group": "公开模型页",
+      "tiers": [
+        {
+          "label": "Input ≤272K tokens",
+          "p": [
+            "8",
+            "40",
+            "0.4",
+            "10"
+          ],
+          "extra": {}
+        },
+        {
+          "label": "Input >272K tokens",
+          "p": [
+            "16",
+            "60",
+            "0.8",
+            "20"
+          ],
+          "extra": {}
+        }
+      ],
+      "notes": [
+        "站方公开报价；未试扣费，不包含单列工具费和多媒体输入费。"
+      ],
+      "link": "https://aihubmix.com/model/gpt-6.2-astra",
+      "extraCharges": [
+        "Input ≤272K tokens · web search: $0.01/request",
+        "Input >272K tokens · web search: $0.01/request"
+      ]
+    },
+    {
+      "origin": "aihubmix",
+      "id": "gemini-4-carbon",
+      "modelId": "gemini-4-carbon",
+      "vendor": "Google",
+      "kind": "token",
+      "currency": "USD",
+      "basis": "百万 Token",
+      "group": "公开模型页",
+      "tiers": [
+        {
+          "label": "",
+          "p": [
+            "4.4",
+            "22",
+            "0.22",
+            null
+          ],
+          "extra": {}
+        }
+      ],
+      "notes": [
+        "站方公开报价；未试扣费，不包含单列工具费和多媒体输入费。"
+      ],
+      "link": "https://aihubmix.com/model/gemini-4-carbon",
+      "extraCharges": [
+        "input video: $4.4/M tokens",
+        "input audio: $4.4/M tokens",
+        "web search: $0.014/request"
+      ]
+    },
+    {
+      "origin": "aihubmix",
+      "id": "gemini-4-neon",
+      "modelId": "gemini-4-neon",
+      "vendor": "Google",
+      "kind": "token",
+      "currency": "USD",
+      "basis": "百万 Token",
+      "group": "公开模型页",
+      "tiers": [
+        {
+          "label": "",
+          "p": [
+            "3.3",
+            "16.5",
+            "0.165",
+            null
+          ],
+          "extra": {}
+        }
+      ],
+      "notes": [
+        "站方公开报价；未试扣费，不包含单列工具费和多媒体输入费。"
+      ],
+      "link": "https://aihubmix.com/model/gemini-4-neon",
+      "extraCharges": [
+        "input video: $3.3/M tokens",
+        "input audio: $3.3/M tokens",
+        "web search: $0.014/request"
+      ]
+    }
+  ]
+}

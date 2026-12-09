@@ -6,7 +6,7 @@
   qianqianye:{name:'千千叶',asOf:qdata.asOf,source:qdata.source,models:qdata.models.length,note:'已审核分组人民币报价，保留长上下文、峰谷与按次条件。'},
   ...extra.sources, openrouter:{name:'OpenRouter',asOf:or.asOf,source:'https://openrouter.ai/models',models:or.models.length,note:'公开文本目录基础美元报价；不含工具、缓存写入及媒体报价。'}
  };
- const order=['qianqianye','aisz','relaxy','packy','openrouter'];
+ const order=Object.keys(sources);
  const parents=['claude','gpt','gemini'], domestic=['deepseek','glm','kimi','minimax','step','qwen'];
  const names={claude:'Claude 5.x',gpt:'GPT 6.x',gemini:'Gemini 4.x',deepseek:'DeepSeek',glm:'GLM',kimi:'Kimi',minimax:'MiniMax',step:'Step',qwen:'Qwen'};
  const pageTitle={overview:'首页总览',compare:'重点文本',domestic:'国模精选',image:'生图',video:'视频',packages:'套餐', ...Object.fromEntries(order.map(x=>[x,sources[x].name]))};
@@ -99,7 +99,7 @@
    return xs.sort((a,b)=>a.items[0].family.localeCompare(b.items[0].family)||rank(b.id)-rank(a.id)||b.id.localeCompare(a.id,undefined,{numeric:true}));
  }
  function draw(){
-  $('mp-caption').textContent=focusBlurb[view]||'';
+  $('mp-caption').textContent=focusBlurb[view]||sources[view]?.note||'';
   const simple=['overview','packages'].includes(view);
   $('mp-controls').hidden=simple;$('mp-count').hidden=simple;$('mp-more').hidden=true;
   if(view==='overview'){home();return;}if(view==='packages'){packages();return;}
@@ -146,6 +146,7 @@
   if(!a||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button!==0)return;
   e.preventDefault(); history.pushState(null,'',a.href);set();window.scrollTo({top:0,behavior:'instant'});
  });
+ $('mp-site').innerHTML=opts(order,k=>esc(sources[k].name),'选一个站点');
  $('mp-site').addEventListener('change',e=>{if(e.target.value){history.pushState(null,'',viewURL(e.target.value));set();}});
  window.addEventListener('popstate',()=>set());
  $('mp-source-list').innerHTML=order.map(k=>{const s=sources[k];return '<li>'+sourceLink(s.source,esc(s.name))+' · '+esc(s.asOf)+'</li>'}).join('')+'<li>'+sourceLink('https://api.muteki.site/model-plaza','Muteki')+' · 待核，未列报价</li>';

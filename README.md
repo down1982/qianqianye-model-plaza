@@ -9,6 +9,7 @@
 | RelaxyCode | 公共基础价、上下文档、缓存读写和分时规则；套餐实付及额度另列 |
 | PackyAPI | 站方所列官方基准及公开折扣区间；不折算为实际扣费 |
 | OpenRouter | 公开文本美元目录；基础价不包含附加费用 |
+| AIHubMix | 首批六个重点文本型号的公开美元价，保留上下文阶梯和缓存读写；附加费用另看源站 |
 
 同来源采用原有单位，未知不视为零，不对不同币种或账号渠道做最低价排名。静态快照，不要求 API Key，也不会调用付费接口。源站名称和金额不代表背书。
 
@@ -23,3 +24,13 @@ python verify.py  # Python Playwright；可用 MP_CHROMIUM 指定 Chromium 路�
 ```
 
 `extra.json` 是最小规范化快照。要刷新新增三家源，先从原站下载相应公开页面和接口到隔离目录：`aisz`、`aisz-status`、`relaxy`、`packages`、`packy`、`packy-api`（分别对应 Token Nexus 的 /api/pricing 和 /api/status、RelaxyCode 的 /zh/pricing 和 /zh/packages、PackyAPI 的 /pricing 和 /api/pricing），再用 `python collect.py 捕获目录`（需 lxml）。该工具不执行计费表达式，只识别验证过的算式子集；上游结构改变或公开表与接口不一致时先人工复核。测试中的数量与价格是这批的验收种子，更新数据后请核换预期。
+
+AIHubMix 仅采集 robots 允许的公开模型页（不请求 `/v1/`），生成独立的 `sources/aihubmix.json`。提前将各模型页按「模型ID.html」存到隔离目录，再运行下面的采集和回归命令。不要把抓取的站点原始 HTML 推送到公共仓库。
+
+```sh
+python collect_aihubmix.py /path/to/capture --as-of 'YYYY-MM-DD HH:MM UTC+8' claude-fable-5-2 claude-opus-5-5 gpt-6.2-sol gpt-6.2-astra gemini-4-carbon gemini-4-neon > /tmp/aihubmix.json
+# 核对结构、型号及阶梯后再将快照复制至 sources/aihubmix.json
+python -m unittest -v test_collect_aihubmix
+python assemble.py
+python verify.py
+```
