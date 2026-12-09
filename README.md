@@ -10,6 +10,8 @@
 | PackyAPI | 站方所列官方基准及公开折扣区间；不折算为实际扣费 |
 | OpenRouter | 公开文本美元目录；基础价不包含附加费用 |
 | AIHubMix | 首批六个重点文本型号的公开美元价，保留上下文阶梯和缓存读写；附加费用另看源站 |
+| FlyRouter | 六个重点文本模型，公开分组美元余额价；相同目录与明细价通过核对，保留长上下文档 |
+| 硅基流动 | 国内站九个代表文本模型，人民币公开价；保留按北京时间分档和输入长度档位 |
 
 同来源采用原有单位，未知不视为零，不对不同币种或账号渠道做最低价排名。静态快照，不要求 API Key，也不会调用付费接口。源站名称和金额不代表背书。
 
@@ -33,4 +35,14 @@ python collect_aihubmix.py /path/to/capture --as-of 'YYYY-MM-DD HH:MM UTC+8' cla
 python -m unittest -v test_collect_aihubmix
 python assemble.py
 python verify.py
+```
+
+FlyRouter 扩展只读取公开 `/prices` 与明确列出的 `/models/<ID>`，不读取 robots 禁止的 `/api`。将目录放为 `fly.html`，型号明细存为 `<ID>.html`；同目录的 `si.html` 是硅基流动国内站公开 `/pricing`。以页面标注的口径为准，任何总览/明细输入输出价冲突、币种/单位或档位结构漂移都会停止导入，不改旧快照；藏在划线节点里的原厂基准不会被误作实际公开报价。
+
+```sh
+mkdir -p /tmp/relay-normalized
+python collect_relay_public.py /path/to/capture 'YYYY-MM-DD HH:MM UTC+8' /tmp/relay-normalized
+# 核对快照、清单及时间条件后，再复制两家 JSON 到 sources/
+python -m unittest -v test_collect_aihubmix test_collect_relay_public
+python assemble.py && python verify.py
 ```

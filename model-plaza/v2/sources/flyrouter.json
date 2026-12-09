@@ -1,0 +1,193 @@
+{
+  "sources": {
+    "flyrouter": {
+      "name": "FlyRouter",
+      "source": "https://flyrouter.ai/prices",
+      "asOf": "2026-12-09 12:05 UTC+8",
+      "note": "公开分组美元余额报价，保留长上下文与缓存；不代表账号实扣。",
+      "models": 6
+    }
+  },
+  "rows": [
+    {
+      "origin": "flyrouter",
+      "id": "claude-fable-5-2",
+      "modelId": "claude-fable-5-2",
+      "vendor": "Anthropic",
+      "kind": "token",
+      "currency": "USD",
+      "basis": "百万 Token",
+      "group": "公共分组（美元余额）",
+      "tiers": [
+        {
+          "label": "",
+          "p": [
+            "2",
+            "10",
+            "0.2",
+            "2.5"
+          ],
+          "extra": {
+            "缓存写 1 小时": "4"
+          }
+        }
+      ],
+      "link": "https://flyrouter.ai/models/claude-fable-5-2",
+      "notes": [
+        "最终扣费依账号分组与请求时生效的规则；未验证实扣及充值换算。"
+      ]
+    },
+    {
+      "origin": "flyrouter",
+      "id": "claude-opus-5-5",
+      "modelId": "claude-opus-5-5",
+      "vendor": "Anthropic",
+      "kind": "token",
+      "currency": "USD",
+      "basis": "百万 Token",
+      "group": "公共分组（美元余额）",
+      "tiers": [
+        {
+          "label": "",
+          "p": [
+            "1",
+            "5",
+            "0.05",
+            "1.25"
+          ],
+          "extra": {
+            "缓存写 1 小时": "2"
+          }
+        }
+      ],
+      "link": "https://flyrouter.ai/models/claude-opus-5-5",
+      "notes": [
+        "最终扣费依账号分组与请求时生效的规则；未验证实扣及充值换算。"
+      ]
+    },
+    {
+      "origin": "flyrouter",
+      "id": "gpt-6.2-sol",
+      "modelId": "gpt-6.2-sol",
+      "vendor": "OpenAI",
+      "kind": "token",
+      "currency": "USD",
+      "basis": "百万 Token",
+      "group": "公共分组（美元余额）",
+      "tiers": [
+        {
+          "label": "≤ 272,000 Token",
+          "p": [
+            "0.36",
+            "1.8",
+            "0.018",
+            "0.45"
+          ],
+          "extra": {}
+        },
+        {
+          "label": "> 272,000 Token",
+          "p": [
+            "0.72",
+            "2.7",
+            "0.036",
+            "0.9"
+          ],
+          "extra": {}
+        }
+      ],
+      "link": "https://flyrouter.ai/models/gpt-6.2-sol",
+      "notes": [
+        "最终扣费依账号分组与请求时生效的规则；未验证实扣及充值换算。"
+      ]
+    },
+    {
+      "origin": "flyrouter",
+      "id": "gpt-6.2-astra",
+      "modelId": "gpt-6.2-astra",
+      "vendor": "OpenAI",
+      "kind": "token",
+      "currency": "USD",
+      "basis": "百万 Token",
+      "group": "公共分组（美元余额）",
+      "tiers": [
+        {
+          "label": "≤ 272,000 Token",
+          "p": [
+            "1.44",
+            "7.2",
+            "0.072",
+            "1.8"
+          ],
+          "extra": {}
+        },
+        {
+          "label": "> 272,000 Token",
+          "p": [
+            "2.88",
+            "10.8",
+            "0.144",
+            "3.6"
+          ],
+          "extra": {}
+        }
+      ],
+      "link": "https://flyrouter.ai/models/gpt-6.2-astra",
+      "notes": [
+        "最终扣费依账号分组与请求时生效的规则；未验证实扣及充值换算。"
+      ]
+    },
+    {
+      "origin": "flyrouter",
+      "id": "gemini-4-carbon",
+      "modelId": "gemini-4-carbon",
+      "vendor": "Google",
+      "kind": "token",
+      "currency": "USD",
+      "basis": "百万 Token",
+      "group": "公共分组（美元余额）",
+      "tiers": [
+        {
+          "label": "",
+          "p": [
+            "1.2",
+            "6",
+            "0.06",
+            null
+          ],
+          "extra": {}
+        }
+      ],
+      "link": "https://flyrouter.ai/models/gemini-4-carbon",
+      "notes": [
+        "最终扣费依账号分组与请求时生效的规则；未验证实扣及充值换算。"
+      ]
+    },
+    {
+      "origin": "flyrouter",
+      "id": "gemini-4-neon",
+      "modelId": "gemini-4-neon",
+      "vendor": "Google",
+      "kind": "token",
+      "currency": "USD",
+      "basis": "百万 Token",
+      "group": "公共分组（美元余额）",
+      "tiers": [
+        {
+          "label": "",
+          "p": [
+            "1.8",
+            "9",
+            "0.09",
+            null
+          ],
+          "extra": {}
+        }
+      ],
+      "link": "https://flyrouter.ai/models/gemini-4-neon",
+      "notes": [
+        "最终扣费依账号分组与请求时生效的规则；未验证实扣及充值换算。"
+      ]
+    }
+  ]
+}

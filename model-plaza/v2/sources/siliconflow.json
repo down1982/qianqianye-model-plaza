@@ -1,0 +1,265 @@
+{
+  "sources": {
+    "siliconflow": {
+      "name": "硅基流动",
+      "source": "https://www.siliconflow.cn/pricing",
+      "asOf": "2026-12-09 12:05 UTC+8",
+      "note": "国内推理平台，公开人民币对话报价；保留峰谷与上下文阶梯。",
+      "models": 9
+    }
+  },
+  "rows": [
+    {
+      "origin": "siliconflow",
+      "id": "DeepSeek-V4.1-Flash",
+      "modelId": "deepseek-ai/DeepSeek-V4.1-Flash",
+      "vendor": "DeepSeek",
+      "kind": "token",
+      "currency": "CNY",
+      "basis": "百万 Token",
+      "group": "国内站",
+      "tiers": [
+        {
+          "label": "北京时间 0点～2点/8点～24点",
+          "p": [
+            "2.00",
+            "8.00",
+            "0.04",
+            null
+          ]
+        },
+        {
+          "label": "北京时间 2点～8点",
+          "p": [
+            "1.00",
+            "4.00",
+            "0.02",
+            null
+          ]
+        }
+      ],
+      "link": "https://www.siliconflow.cn/pricing",
+      "notes": [
+        "API 型号：deepseek-ai/DeepSeek-V4.1-Flash。国内站公开报价，不核算充值或账号权益。"
+      ]
+    },
+    {
+      "origin": "siliconflow",
+      "id": "DeepSeek-V4-Flash",
+      "modelId": "deepseek-ai/DeepSeek-V4-Flash",
+      "vendor": "DeepSeek",
+      "kind": "token",
+      "currency": "CNY",
+      "basis": "百万 Token",
+      "group": "国内站",
+      "tiers": [
+        {
+          "label": "北京时间 2点～8点",
+          "p": [
+            "1.50",
+            "4.50",
+            "0.15",
+            null
+          ]
+        },
+        {
+          "label": "北京时间 0点～2点/8点～24点",
+          "p": [
+            "3.00",
+            "9.00",
+            "0.30",
+            null
+          ]
+        }
+      ],
+      "link": "https://www.siliconflow.cn/pricing",
+      "notes": [
+        "API 型号：deepseek-ai/DeepSeek-V4-Flash。国内站公开报价，不核算充值或账号权益。"
+      ]
+    },
+    {
+      "origin": "siliconflow",
+      "id": "DeepSeek-V4-Pro",
+      "modelId": "deepseek-ai/DeepSeek-V4-Pro",
+      "vendor": "DeepSeek",
+      "kind": "token",
+      "currency": "CNY",
+      "basis": "百万 Token",
+      "group": "国内站",
+      "tiers": [
+        {
+          "label": "",
+          "p": [
+            "12.00",
+            "24.00",
+            "1.00",
+            null
+          ]
+        }
+      ],
+      "link": "https://www.siliconflow.cn/pricing",
+      "notes": [
+        "API 型号：deepseek-ai/DeepSeek-V4-Pro。国内站公开报价，不核算充值或账号权益。"
+      ]
+    },
+    {
+      "origin": "siliconflow",
+      "id": "Qwen3.8-27B",
+      "modelId": "Qwen/Qwen3.8-27B",
+      "vendor": "阿里巴巴",
+      "kind": "token",
+      "currency": "CNY",
+      "basis": "百万 Token",
+      "group": "国内站",
+      "tiers": [
+        {
+          "label": "",
+          "p": [
+            "3.00",
+            "12.00",
+            null,
+            null
+          ]
+        }
+      ],
+      "link": "https://www.siliconflow.cn/pricing",
+      "notes": [
+        "API 型号：Qwen/Qwen3.8-27B。国内站公开报价，不核算充值或账号权益。"
+      ]
+    },
+    {
+      "origin": "siliconflow",
+      "id": "Qwen3.5-35B-A3B",
+      "modelId": "Qwen/Qwen3.5-35B-A3B",
+      "vendor": "阿里巴巴",
+      "kind": "token",
+      "currency": "CNY",
+      "basis": "百万 Token",
+      "group": "国内站",
+      "tiers": [
+        {
+          "label": "输入 [0, 128k)",
+          "p": [
+            "0.40",
+            "3.20",
+            null,
+            null
+          ]
+        },
+        {
+          "label": "输入 [128k, +∞)",
+          "p": [
+            "1.60",
+            "12.80",
+            null,
+            null
+          ]
+        }
+      ],
+      "link": "https://www.siliconflow.cn/pricing",
+      "notes": [
+        "API 型号：Qwen/Qwen3.5-35B-A3B。国内站公开报价，不核算充值或账号权益。"
+      ]
+    },
+    {
+      "origin": "siliconflow",
+      "id": "GLM-5.3-Flash",
+      "modelId": "zai-org/GLM-5.3-Flash",
+      "vendor": "智谱",
+      "kind": "token",
+      "currency": "CNY",
+      "basis": "百万 Token",
+      "group": "国内站",
+      "tiers": [
+        {
+          "label": "",
+          "p": [
+            "0.80",
+            "2.80",
+            "0.23",
+            null
+          ]
+        }
+      ],
+      "link": "https://www.siliconflow.cn/pricing",
+      "notes": [
+        "API 型号：zai-org/GLM-5.3-Flash。国内站公开报价，不核算充值或账号权益。"
+      ]
+    },
+    {
+      "origin": "siliconflow",
+      "id": "GLM-5.3",
+      "modelId": "zai-org/GLM-5.3",
+      "vendor": "智谱",
+      "kind": "token",
+      "currency": "CNY",
+      "basis": "百万 Token",
+      "group": "国内站",
+      "tiers": [
+        {
+          "label": "",
+          "p": [
+            "8.00",
+            "28.00",
+            "2.00",
+            null
+          ]
+        }
+      ],
+      "link": "https://www.siliconflow.cn/pricing",
+      "notes": [
+        "API 型号：zai-org/GLM-5.3。国内站公开报价，不核算充值或账号权益。"
+      ]
+    },
+    {
+      "origin": "siliconflow",
+      "id": "Kimi-K2.7-Code",
+      "modelId": "moonshotai/Kimi-K2.7-Code",
+      "vendor": "Moonshot",
+      "kind": "token",
+      "currency": "CNY",
+      "basis": "百万 Token",
+      "group": "国内站",
+      "tiers": [
+        {
+          "label": "",
+          "p": [
+            "6.50",
+            "27.00",
+            "1.30",
+            null
+          ]
+        }
+      ],
+      "link": "https://www.siliconflow.cn/pricing",
+      "notes": [
+        "API 型号：moonshotai/Kimi-K2.7-Code。国内站公开报价，不核算充值或账号权益。"
+      ]
+    },
+    {
+      "origin": "siliconflow",
+      "id": "Kimi-K2.6",
+      "modelId": "Pro/moonshotai/Kimi-K2.6",
+      "vendor": "Moonshot",
+      "kind": "token",
+      "currency": "CNY",
+      "basis": "百万 Token",
+      "group": "Pro（国内站）",
+      "tiers": [
+        {
+          "label": "",
+          "p": [
+            "6.50",
+            "27.00",
+            "1.10",
+            null
+          ]
+        }
+      ],
+      "link": "https://www.siliconflow.cn/pricing",
+      "notes": [
+        "API 型号：Pro/moonshotai/Kimi-K2.6。国内站公开报价，不核算充值或账号权益。"
+      ]
+    }
+  ]
+}
