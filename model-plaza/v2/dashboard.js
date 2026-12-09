@@ -3,20 +3,20 @@
  const $=id=>document.getElementById(id), parse=id=>JSON.parse($(id).textContent);
  const qdata=parse('data'), qp=parse('group-price-data'), or=parse('mp-catalog'), extra=parse('mp-extra');
  const sources={
-  qianqianye:{name:'千千叶',asOf:qdata.asOf,source:qdata.source,models:qdata.models.length,note:'已审核分组人民币报价，保留长上下文、峰谷与按次条件。'},
-  ...extra.sources, openrouter:{name:'OpenRouter',asOf:or.asOf,source:'https://openrouter.ai/models',models:or.models.length,note:'公开文本目录基础美元报价；不含工具、缓存写入及媒体报价。'}
+  qianqianye:{name:'千千叶',asOf:qdata.asOf,source:qdata.source,models:qdata.models.length,note:'已审核分组人民币报价，保留长上下文及峰谷条件。'},
+  ...extra.sources, openrouter:{name:'OpenRouter',asOf:or.asOf,source:'https://openrouter.ai/models',models:or.models.length+new Set(extra.rows.filter(r=>r.origin==='openrouter').map(r=>r.modelId)).size,note:'公开文本基础价，以及专用端点可核实的图像 Token 费率。'}
  };
  const order=Object.keys(sources);
  const parents=['claude','gpt','gemini'], domestic=['deepseek','glm','kimi','minimax','step','qwen'];
  const names={claude:'Claude 5.x',gpt:'GPT 6.x',gemini:'Gemini 4.x',deepseek:'DeepSeek',glm:'GLM',kimi:'Kimi',minimax:'MiniMax',step:'Step',qwen:'Qwen'};
- const pageTitle={overview:'首页总览',compare:'重点文本',domestic:'国模精选',image:'生图',video:'视频',packages:'套餐', ...Object.fromEntries(order.map(x=>[x,sources[x].name]))};
+ const pageTitle={overview:'首页总览',compare:'文本对比',domestic:'国模精选',image:'生图', ...Object.fromEntries(order.map(x=>[x,sources[x].name]))};
  const esc=v=>String(v??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
  const num=new Intl.NumberFormat('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:12});
  const sym=c=>c==='CNY'?'¥':c==='USD'?'US$':'';
  const money=(p,c)=>p!=null && p!=='' && Number.isFinite(Number(p)) && Number(p)>=0?sym(c)+num.format(p):'—';
- const token=(v,c,extra)=>[...['输入','输出','缓存读','缓存写'].map((k,i)=>[k,v[i]]),...Object.entries(extra||{})].map(([k,n])=>'<span>'+esc(k)+' <b>'+money(n,c)+'</b></span>').join('');
+ const token=(v,c,extra,media)=>[...(media==='image'?['图像输入','图像输出','缓存读','缓存写']:['输入','输出','缓存读','缓存写']).map((k,i)=>[k,v[i]]),...Object.entries(extra||{})].map(([k,n])=>'<span>'+esc(k)+' <b>'+money(n,c)+'</b></span>').join('');
  const qRows=qdata.models.flatMap(m=>m.groups.map(group=>{
-   const p=qp.groups[group]?.[m.name];const kind=m.kind==='task'?'video':m.kind==='request'&&(/image-generation/.test(m.endpoint.join(' '))||/image|niji|nai-diffusion|grok-imagine|pro-image|banana/i.test(m.name))?'image':m.kind;
+   const p=qp.groups[group]?.[m.name];const kind=m.kind;
    return {origin:'qianqianye',id:m.name,vendor:m.vendor,group,kind,currency:'CNY',basis:kind==='token'?'百万 Token':kind==='video'?'条视频':'次',
    tiers:kind==='token'?(p?.tiers?.map(([label,p])=>({label,p}))||(Array.isArray(p)?[{label:'',p}]:[])):[],
    range:kind==='token'?null:p,notes:p?.rule?[p.rule]:[]};
@@ -25,9 +25,8 @@
  const orRows=or.models.map(a=>{const [provider,id]=a[0].split('/');return{origin:'openrouter',id,modelId:a[0],vendor:provider,kind:'token',currency:'USD',basis:'百万 Token',group:'公开目录',
  tiers:[{label:'',p:a.slice(1,4)}],notes:a[4]?['目录基础价，另有计价条件']:[],link:'https://openrouter.ai/'+a[0].split('/').map(encodeURIComponent).join('/')};});
  const rows=[...qRows,...extra.rows,...orRows];
- const mediaKinds=new Set(['image','video','request','task']);
  function family(r){
-  if(mediaKinds.has(r.kind))return '';
+  if(r.media==='image')return '';
   const n=r.id.toLowerCase(),v=(r.vendor||'').toLowerCase();
   if(/^claude-(fable|opus|sonnet|haiku)-5(?:[.:-]|$)/.test(n)&&/anthropic/.test(v))return 'claude';
   if(/^gpt-6(?:[.:-]|$)/.test(n)&&/openai/.test(v))return 'gpt';
@@ -55,30 +54,22 @@
   overview:'先看三条重点模型线，再按站核对币种、计费条件和数据时点。',
   compare:'仅重点三系列。相同厂商与精确模型 ID 可以并排查看；不同币种、额度口径和渠道不作最低价排名。',
   domestic:'只看各家的代表性较新版本，保留峰谷、缓存及账号分组提示。价格口径不同，不给「国模最低价」总排名。',
-  image:'只列可识别的生图条目，不把图片 Token、按次报价、尺寸和质量范围混成同一种单价。',
-  video:'视频独立看每条、按次参考范围和规格条件。分辨率、时长或扣费口径没核准的，不折算成单秒价。',
-  packages:'套餐实付人民币和站内额度分开。日额度、周额度是同时存在的上限，不能相加或当作美元现金。',
+  image:'仅列可核实的图像 Token 费率。图片输入与输出分开，未披露费用不按零计。',
   aisz:'公开分组的站内美元额度报价。未验证购买实付或专属渠道；长上下文档按完整输入计。',
   relaxy:'公开文本报价，保留缓存读写、上下文阶梯及分时倍率。站内 USD 报价不等于套餐实付。',
-  packy:'公开页面展示官方基准与相对折扣；账号实际分组、扣费、显示舍入均不能由区间直接反推。',
-  openrouter:'公开目录的美元基础文本报价。缓存读取未公布时是「—」，未包含缓存写入、工具或媒体费用。'
+  packy:'当前没有可核实的精确 Token 实价。保留源站入口，不展示折扣推算价。',
+  openrouter:'公开文本基础价和专用生图端点报价；缺失费项显示「—」。'
  };
  const countBlock=(id,note)=>'<a class="dash-lane" href="'+viewURL(domestic.includes(id)?'domestic':'compare',id)+'"><span>'+esc(names[id])+'</span><strong>'+getCount(id,domestic.includes(id))+' <small>个精确模型</small></strong><small>'+esc(note)+'</small></a>';
  function home(){
-  const caps=extra.packages.map(p=>'<span class="dash-inline-cap">'+esc(p.name)+' '+money(p.price,'CNY')+' / '+p.period+' 天</span>').join('');
   $('mp-out').innerHTML='<div class="dash-feature">'+parents.map((p,i)=>countBlock(p,['Fable · Opus · Sonnet · Haiku','Astra · Sol · Terra · Luna','Carbon · Argon · Neon · Hydrogen'][i])).join('')+'</div>'+
    '<h3>覆盖中转站</h3><div class="dash-sources">'+order.map(k=>{const s=sources[k];return '<a class="dash-source-card" href="'+viewURL(k)+'"><strong>'+esc(s.name)+'</strong><small>'+s.models+' 个公开模型'+(s.apiOnly?' · '+s.apiOnly+' 个仅接口列名':'')+'</small><span>'+esc(s.note)+'</span></a>'}).join('')+'</div>'+
    '<div class="dash-secondary"><section><h3>国模精选</h3><p>看各家代表型号，不混排不透明渠道。</p><div class="dash-family-links">'+domestic.map(k=>'<a href="'+viewURL('domestic',k)+'">'+esc(names[k])+'</a>').join('')+'</div></section>'+
-   '<section><h3>生图、视频与套餐</h3><p>计费口径不同，放在各自视图比较。</p><div class="dash-family-links"><a href="'+viewURL('image')+'">生图</a><a href="'+viewURL('video')+'">视频</a><a href="'+viewURL('packages')+'">套餐</a></div>'+caps+'</section></div>';
- }
- function packages(){
-  $('mp-out').innerHTML='<div class="dash-plan-grid">'+extra.packages.map(p=>'<article class="dash-plan"><h3>'+esc(p.name)+'</h3><p class="dash-plan-price">'+money(p.price,'CNY')+' <small>/ '+p.period+' 天实付标价</small></p><dl>'+
-   (p.day?'<div><dt>日上限</dt><dd>US$'+p.day+' 站内额度</dd></div><div><dt>周上限</dt><dd>US$'+p.week+' 站内额度</dd></div>':'<div><dt>总额度</dt><dd>US$'+p.total+' 站内额度</dd></div>')+
-   '<div><dt>明确支持</dt><dd>'+esc(p.model)+'</dd></div></dl><small>源页列 Plus / Pro 分组；叠加权益不延长原套餐。</small></article>').join('')+'</div><p class="mp-note">'+sourceLink(sources.relaxy.packages,'RelaxyCode 当期套餐页 ↗')+' · '+esc(sources.relaxy.packageAsOf)+'。旧索引曾出现 Claude PayGo，本次直读未列，不算在售。</p>';
+   '<section><h3>生图</h3><p>单独对照图像输入与输出 Token；不混入按张计费。</p><div class="dash-family-links"><a href="'+viewURL('image')+'">查看生图报价</a></div></section></div>';
  }
  function price(row){
    if(row.ref)return '<strong>官方基准 '+esc(row.ref)+'</strong> <span class="dash-basis">'+esc(row.basis)+'</span><div class="dash-basis">相对官方：'+esc(row.detail)+'；非实付报价</div>';
-   if(row.tiers.length)return '<span class="dash-basis">'+esc(row.basis)+'</span>'+row.tiers.map(t=>'<div class="dash-price-tier">'+(t.label?'<small>'+esc(t.label)+'</small>':'')+'<div>'+token(t.p,row.currency,t.extra)+'</div></div>').join('');
+   if(row.tiers.length)return '<span class="dash-basis">'+esc(row.basis)+'</span>'+row.tiers.map(t=>'<div class="dash-price-tier">'+(t.label?'<small>'+esc(t.label)+'</small>':'')+'<div>'+token(t.p,row.currency,t.extra,row.media)+'</div></div>').join('');
    if(Array.isArray(row.range)&&row.range[0]!=null){const [a,b]=row.range;return '<strong>'+money(a,row.currency)+(b!=null&&b!==a?'–'+money(b,row.currency):'')+'</strong> / '+esc(row.basis);}
    return '<span class="dash-basis">未核实，不填估价</span>';
  }
@@ -100,13 +91,14 @@
  }
  const knownVendors=new Set(window.modelPlazaStation.primaryVendors);
  const vendorsFrom=url=>[...new Set(url.searchParams.getAll('vendor').map(v=>v.trim()).filter(Boolean).map(canon).filter(v=>knownVendors.has(v)))];
- function stationURL(k,vendors){
+ function stationURL(k,vendors,type=''){
   const p=new URLSearchParams({view:k});
   for(const vendor of vendors)p.append('vendor',vendor);
+  if(type)p.set('type',type);
   return '?'+p;
  }
- function drawStationPicker(vendors){
-  $('station-sites').innerHTML=order.map(k=>'<a class="pill station-pill" href="'+esc(stationURL(k,vendors))+'"'+(k===view?' aria-current="true"':'')+' data-station="'+esc(k)+'">'+esc(sources[k].name)+'</a>').join('');
+ function drawStationPicker(vendors,type){
+  $('station-sites').innerHTML=order.map(k=>'<a class="pill station-pill" href="'+esc(stationURL(k,vendors,type))+'"'+(k===view?' aria-current="true"':'')+' data-station="'+esc(k)+'">'+esc(sources[k].name)+'</a>').join('');
  }
  function drawCrossSite(valid){
   const el=$('mp-filter');
@@ -122,14 +114,14 @@
  }
  function draw(){
   $('mp-caption').textContent=focusBlurb[view]||sources[view]?.note||'';
-  const simple=['overview','packages'].includes(view);
+  const simple=view==='overview';
   $('mp-cross-site').hidden=simple;$('mp-controls').hidden=simple;$('mp-count').hidden=simple;$('mp-more').hidden=true;
-  if(view==='overview'){home();return;}if(view==='packages'){packages();return;}
+  if(view==='overview'){home();return;}
   const term=q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
   let ts=rows.filter(r=>term.every(w=>[r.id,r.modelId,r.vendor,r.group,sources[r.origin].name].join(' ').toLowerCase().includes(w)));
   if(view==='compare')ts=ts.filter(r=>parents.includes(r.family)&&(!activeFamily||r.family===activeFamily));
   else if(view==='domestic')ts=ts.filter(r=>domestic.includes(r.family)&&pick(r)&&(!activeFamily||r.family===activeFamily));
-  else if(view==='image'||view==='video')ts=ts.filter(r=>r.kind===view);
+  else if(view==='image')ts=ts.filter(r=>r.media==='image');
   drawCrossSite(new Set(ts.map(r=>r.origin)));
   if(activeSite)ts=ts.filter(r=>r.origin===activeSite);
   const groups=groupRows(ts,true);
@@ -153,17 +145,18 @@
   $('mp-qian').hidden=!stationView;$('mp-other').hidden=stationView;
   document.querySelectorAll('.mp-nav a').forEach(a=>a.dataset.view===view?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   if(stationView){
-   const vendors=vendorsFrom(u);
-   drawStationPicker(vendors);
-   function onVendors(list){
+   const vendors=vendorsFrom(u), rawType=u.searchParams.get('type');
+   let picked=vendors,type=['text','image'].includes(rawType)?rawType:'';
+   drawStationPicker(picked,type);
+   function syncStationURL(){
     const next=new URL(location.href);
     next.searchParams.delete('vendor');
-    for(const v of list)next.searchParams.append('vendor',v);
+    for(const v of picked)next.searchParams.append('vendor',v);
+    if(type)next.searchParams.set('type',type);else next.searchParams.delete('type');
     history.replaceState(null,'',next);
-    // Keep the controls mounted so a vendor click doesn't disturb navigation focus.
-    for(const a of $('station-sites').children)a.href=stationURL(a.dataset.station,list);
+    for(const a of $('station-sites').children)a.href=stationURL(a.dataset.station,picked,type);
    }
-   window.modelPlazaStation.show(view==='qianqianye'?null:sources[view],rows.filter(r=>r.origin===view),{query:stationQuery||'',vendors,onVendors});
+   window.modelPlazaStation.show(view==='qianqianye'?null:sources[view],rows.filter(r=>r.origin===view),{query:stationQuery||'',vendors,type,onVendors:list=>{picked=list;syncStationURL()},onType:value=>{type=value;syncStationURL()}});
    return;
   }
   $('mp-heading').textContent=pageTitle[view];

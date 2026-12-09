@@ -1,3 +1,5 @@
+import re
+
 """Adapt the pinned Qianqianye renderer into the shared per-station view."""
 def apply(s, vendor_code):
     def one(old,new):
@@ -8,15 +10,18 @@ def apply(s, vendor_code):
     one('<div class="filters" aria-label="筛选模型">','<div class="filters" aria-label="筛选模型"><div class="filter"><span class="filter-label" id="station-scope-label">站点</span><div class="chips station-chips" id="station-sites" role="group" aria-labelledby="station-scope-label"></div></div>')
     for cls,id in [('notice','station-notice'),('official-asof','station-official')]:
         one('<p class="'+cls+'">','<p class="'+cls+'" id="'+id+'">')
-    one('<div class="filter"><span class="filter-label" id="l-p">','<div class="filter" id="station-protocol"><span class="filter-label" id="l-p">')
-    one('<div class="filter"><span class="filter-label" id="l-r">','<div class="filter" id="station-rate"><span class="filter-label" id="l-r">')
+    for facet in ('protocol','group','rate'):
+        s,n=re.subn(r'<div class="filter"><span class="filter-label"[^<]*</span><div class="chips" id="'+facet+r'"[^>]*></div></div>', '', s, count=1)
+        assert n==1,facet
+    one('id="l-k">定价类型','id="l-k">模型类型')
+    one('搜索模型、厂商或接口','搜索模型、厂商或分组')
     a=s.index('const data=JSON.parse(document.getElementById(\'data\')')
     b=s.index('const labels=',a)
     s=s[:a]+'''const get=id=>document.getElementById(id);
 '''+vendor_code+'''
 const qianData=JSON.parse(get('data').textContent);
 let data=qianData, station=null, groups=[], groupList=[], placements=[];
-let selectedVendors=new Set(), vendorChanged=()=>{};
+let selectedVendors=new Set(), vendorChanged=()=>{}, typeChanged=()=>{};
 function drawVendors(){
  get('vendor').replaceChildren();
  buttons('vendor',primaryVendors,x=>x,x=>x==='Anthropic'?'warm':'typed');
@@ -46,51 +51,46 @@ function onStation(info,list,stationOptions={}){
  data=info?{...info,groups:Object.create(null),models:list.map(r=>{
    const group=r.group||'公开目录';
    return {name:r.modelId||r.id,sortName:r.id,vendor:canonicalVendor(r.vendor),groups:[group],endpoint:Array.isArray(r.endpoint)?r.endpoint:[],
-    kind:r.kind==='token'?'token':r.kind==='task'?'task':'request', media:r.kind, dynamic:r.tiers?.length>1, quote:r};
- })}:{...qianData,models:qianData.models.map(m=>({...m,vendor:canonicalVendor(m.vendor)}))};
+    kind:r.kind==='token'?'token':r.kind==='task'?'task':'request', media:r.media||'text', dynamic:r.tiers?.length>1, quote:r};
+ })}:{...qianData,models:qianData.models.map(m=>({...m,vendor:canonicalVendor(m.vendor),media:'text'}))};
  const qian=!info;
  groups=qian?Object.keys(data.groups).filter(g=>data.models.some(m=>m.groups.includes(g))):[...new Set(data.models.flatMap(m=>m.groups))];
  groupList=qian?[...groups,'未标注分组']:groups;
  selectedVendors=new Set(stationOptions.vendors||[]);
  vendorChanged=stationOptions.onVendors||(()=>{});
- const protocols=[...new Set(data.models.flatMap(m=>m.endpoint))].sort();
- const rates=[...new Set(Object.values(data.groups))].sort((a,b)=>a-b);
- const pricingKinds=Object.keys(kinds).filter(v=>!info||data.models.some(m=>m.kind===v));
- for(const k of Object.keys(st)){st[k]='';get(k).replaceChildren();}
+ typeChanged=stationOptions.onType||(()=>{});
+ for(const k of facetKeys){st[k]='';get(k).replaceChildren();}
+ st.kind=['text','image'].includes(stationOptions.type)?stationOptions.type:'';
  get('q').value=stationOptions.query||'';get('all-versions').checked=false;openedFolds.clear();
  get('station-title').textContent=info?.name||'千千叶';
- get('station-notice').innerHTML=qian?qianNotice:esc(info.note)+' '+link(info.source,'源站定价 ↗')+(info.packages?' · '+link(info.packages,'源站套餐 ↗')+' · <a href="?view=packages">站内套餐对照 ↗</a>':'');
+ get('station-notice').innerHTML=qian?qianNotice:esc(info.note)+' '+link(info.source,'源站定价 ↗');
  get('station-official').innerHTML=qian?qianOfficial:'官方价格仅显示已核对的匹配报价；站方转列的公开基准单独标注，不代表实付。';
  if(qian)get('official-date').textContent=official.asOf;
- get('station-protocol').hidden=!protocols.length;
- get('station-rate').hidden=!rates.length;
  get('asof').textContent=data.asOf;
  get('totals').textContent=(qian?data.models.length:new Set(data.models.map(m=>m.name)).size)+' 个模型 / '+groups.length+' 个分组';
  drawVendors();
- buttons('protocol',protocols,x=>labels[x]||x,x=>x==='anthropic'?'warm':'typed');
- buttons('group',groups,x=>x,x=>/claude/i.test(x)?'warm':'typed');
- buttons('rate',rates,badge,()=> '');
- buttons('kind',pricingKinds,x=>kinds[x],()=> '');
+ buttons('kind',['text','image'],x=>x==='text'?'文本':'生图',()=> '');
  placements=makePlacements();
  render();
 }
 '''+s[b:]
     a=s.index("buttons('vendor',vendors",s.index('function buttons('))
     b=s.index("const placements=data.models.flatMap",a)
-    s=s[:a]+'''const facetKeys=Object.keys(st);
+    s=s[:a]+'''const facetKeys=['vendor','kind'];
 function makePlacements(){return data.models.flatMap'''+s[b+len('const placements=data.models.flatMap'):]
     one("search:[model.name,model.vendor,group,", "search:[model.name,model.sortName,model.vendor,group,")
+    one("kind:[model.kind]","kind:[model.media]")
     one("});\nfunction facets(q){","});}\nfunction facets(q){")
     one("String(st[target]===v)", "String(pressFacet(target,v))")
     one("st[target]=st[target]===v?'':v;render()", """if(target==='vendor'){
     updateVendor(v);
-   }else st[target]=st[target]===v?'':v;
+   }else {st[target]=st[target]===v?'':v; if(target==='kind')typeChanged(st.kind);}
    render()""")
     one("st[k]&&!p.values[k].includes(st[k])","k==='vendor'?selectedVendors.size&&!p.values.vendor.some(v=>selectedVendors.has(v)):st[k]&&!p.values[k].includes(st[k])")
     one("value!==st[k]&&!available[k].has(value)", "!pressFacet(k,value)&&!available[k].has(value)")
     one("String(value===st[k])","String(pressFacet(k,value))")
-    one("!q&&!Object.values(st).some(Boolean)","!q&&!selectedVendors.size&&!Object.values(st).some(Boolean)")
-    one("get('q').value='';render();get('q').focus()", "updateVendor('');drawVendors();get('q').value='';render();get('q').focus()")
+    one("!q&&!Object.values(st).some(Boolean)","!q&&!selectedVendors.size&&!st.kind")
+    one("get('q').value='';render();get('q').focus()", "updateVendor('');typeChanged('');drawVendors();get('q').value='';render();get('q').focus()")
     one("没有匹配的模型，请调整筛选或搜索词。", "当前站点无匹配模型。保留厂商筛选，可切换站点或清除筛选。")
     one("if(q&&!p.search.includes(q))continue;","if(q&&!q.split(/\\s+/).every(w=>p.search.includes(w)))continue;")
     one("function officialCell(m){","""function officialCell(m){
@@ -126,8 +126,10 @@ function row(m,legacy,control='',groupPrices){""")
 const priceUnit=station?[...new Set(ms.map(m=>m.quote?.basis).filter(Boolean))].join(' · '):(token?unit:kind==='request'?'每次':'每条视频');""")
     assert s.count("+unit+'</span></th>'")==2
     s=s.replace("+unit+'</span></th>'","+esc(priceUnit)+'</span></th>'")
+    one('scope="col">输入</th><th class="price" scope="col">输出</th>',"""scope="col">'+(ms.every(m=>m.media==='image')?'图像输入':'输入')+'</th><th class="price" scope="col">'+(ms.every(m=>m.media==='image')?'图像输出':'输出')+'</th>""")
     one("const k=sortKey(m.name);","const k=sortKey((m.sortName||m.name).toLowerCase());")
     one("const hit=pattern.exec(m.name);","const hit=pattern.exec((m.sortName||m.name).toLowerCase());")
+    one("厂商识别与接口兼容协议独立；各筛选互相校验：当前无匹配的选项置灰，已选条件保留。","仅收录公开可核实的文本和生图 Token 报价；当前无匹配的选项置灰。")
     one("Object.hasOwn(groupPriceInfo.groups,g)?","!station&&Object.hasOwn(groupPriceInfo.groups,g)?")
-    one("setTimeout(()=>get('toast').hidden=true,2500)});render();","setTimeout(()=>get('toast').hidden=true,2500)});\nwindow.modelPlazaStation=Object.freeze({show:onStation,query:()=>get('q').value,canonicalVendor,primaryVendors});")
+    one("setTimeout(()=>get('toast').hidden=true,2500)});render();","setTimeout(()=>get('toast').hidden=true,2500)});\nwindow.modelPlazaStation=Object.freeze({show:onStation,query:()=>get('q').value,type:()=>st.kind,canonicalVendor,primaryVendors});")
     return s

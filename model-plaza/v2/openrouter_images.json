@@ -1,0 +1,83 @@
+[
+  {
+    "origin": "openrouter",
+    "id": "gemini-3.1-flash-image",
+    "modelId": "google/gemini-3.1-flash-image",
+    "vendor": "Google",
+    "group": "Google AI Studio · google-ai-studio",
+    "kind": "token",
+    "media": "image",
+    "currency": "USD",
+    "basis": "百万图像 Token",
+    "tiers": [
+      {
+        "label": "",
+        "p": [
+          null,
+          "60.00000",
+          null,
+          null
+        ]
+      }
+    ],
+    "notes": [
+      "专用生图端点 · 未列费项不按零计",
+      "采集：2026-12-09 UTC+08"
+    ],
+    "link": "https://openrouter.ai/api/v1/images/models/google/gemini-3.1-flash-image/endpoints"
+  },
+  {
+    "origin": "openrouter",
+    "id": "gemini-3.1-flash-image",
+    "modelId": "google/gemini-3.1-flash-image",
+    "vendor": "Google",
+    "group": "Google Vertex · google-vertex/global",
+    "kind": "token",
+    "media": "image",
+    "currency": "USD",
+    "basis": "百万图像 Token",
+    "tiers": [
+      {
+        "label": "",
+        "p": [
+          null,
+          "60.00000",
+          null,
+          null
+        ]
+      }
+    ],
+    "notes": [
+      "专用生图端点 · 未列费项不按零计",
+      "采集：2026-12-09 UTC+08"
+    ],
+    "link": "https://openrouter.ai/api/v1/images/models/google/gemini-3.1-flash-image/endpoints"
+  },
+  {
+    "origin": "openrouter",
+    "id": "gpt-5.4-image-2",
+    "modelId": "openai/gpt-5.4-image-2",
+    "vendor": "OpenAI",
+    "group": "OpenAI · openai",
+    "kind": "token",
+    "media": "image",
+    "currency": "USD",
+    "basis": "百万图像 Token",
+    "tiers": [
+      {
+        "label": "",
+        "p": [
+          "8.000000",
+          "30.00000",
+          null,
+          null
+        ]
+      }
+    ],
+    "notes": [
+      "专用生图端点 · 未列费项不按零计",
+      "采集：2026-12-09 UTC+08"
+    ],
+    "link": "https://openrouter.ai/api/v1/images/models/openai/gpt-5.4-image-2/endpoints"
+  }
+]

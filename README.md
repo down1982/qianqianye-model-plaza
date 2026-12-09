@@ -64,3 +64,11 @@ python assemble.py && python verify.py
 站点详情共用厂商命名表 `model-plaza/v2/vendors.js`。厂商可多选（同一维度取并集）；换站、返回和刷新保留 URL 中重复的 `vendor` 参数。已选厂商在新站无报价时仍可取消，不自动放宽筛选。源站报价与模型 ID 不改。
 
 各站的厂商标签固定为同一排主流名单；没有匹配报价的未选标签置灰，已选标签可取消。名单之外的报价仍可在「全部」中按模型或厂商搜索。
+
+### 当前发布口径
+
+- 只发布可核实的文本 Token 与图像 Token 报价；界面仅保留站点、固定主流厂商、文本／生图和搜索。保留分组、阶梯、峰谷与缓存等报价适用条件，不再作为筛选行。
+- 按张、按次、视频、套餐及仅官方基准／折扣不进活动报价。旧源文件保留历史；生成页面过滤旧记录；PackyAPI 暂为源站入口。
+- 生图使用已核验的 OpenRouter Images 公共端点中 `output_modalities=image` 与 `pricing.unit=token` 的组合，仅把已披露数值乘以一百万显示。未公布费项为「—」，不按零计。原文本模型目录里的生图记录从文本表移除，避免把聊天价格当图片价格。
+- `python collect_openrouter_images.py <保存端点响应的目录> '<采集时间>'` 将 `or-gem.json` 和 `or-gpt.json` 复算为 `openrouter_images.json`。两个公开端点链接保存在输出记录中；此工作未调用模型、未使用 API Key。
+- 在 `model-plaza/v2` 执行 `python -m unittest test_token_scope test_collect_aihubmix test_collect_relay_public test_collect_requesty_novita`，再按上文准备 `baseline.html`，运行 `python assemble.py && python verify.py`。
