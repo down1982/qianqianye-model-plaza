@@ -16,17 +16,17 @@ def apply(s, vendor_code):
 '''+vendor_code+'''
 const qianData=JSON.parse(get('data').textContent);
 let data=qianData, station=null, groups=[], groupList=[], placements=[];
-let selectedVendors=new Set(), stationVendors=[], vendorChanged=()=>{};
+let selectedVendors=new Set(), vendorChanged=()=>{};
 function drawVendors(){
  get('vendor').replaceChildren();
- buttons('vendor',[...new Set([...stationVendors,...selectedVendors])].sort(vendorOrder),x=>x,x=>x==='Anthropic'?'warm':'typed');
+ buttons('vendor',primaryVendors,x=>x,x=>x==='Anthropic'?'warm':'typed');
 }
 function pressFacet(k,v){return k==='vendor'?(v?selectedVendors.has(v):selectedVendors.size===0):st[k]===v;}
 function updateVendor(v){
  if(!v)selectedVendors.clear();
  else if(selectedVendors.has(v))selectedVendors.delete(v);
  else selectedVendors.add(v);
- vendorChanged([...selectedVendors].sort(vendorOrder));
+ vendorChanged(primaryVendors.filter(v=>selectedVendors.has(v)));
 }
 
 '''+s[b:]
@@ -51,7 +51,6 @@ function onStation(info,list,stationOptions={}){
  const qian=!info;
  groups=qian?Object.keys(data.groups).filter(g=>data.models.some(m=>m.groups.includes(g))):[...new Set(data.models.flatMap(m=>m.groups))];
  groupList=qian?[...groups,'未标注分组']:groups;
- stationVendors=[...new Set(data.models.map(m=>m.vendor))];
  selectedVendors=new Set(stationOptions.vendors||[]);
  vendorChanged=stationOptions.onVendors||(()=>{});
  const protocols=[...new Set(data.models.flatMap(m=>m.endpoint))].sort();
@@ -85,7 +84,6 @@ function makePlacements(){return data.models.flatMap'''+s[b+len('const placement
     one("String(st[target]===v)", "String(pressFacet(target,v))")
     one("st[target]=st[target]===v?'':v;render()", """if(target==='vendor'){
     updateVendor(v);
-    if(!v||!stationVendors.includes(v)){drawVendors();get('vendor').firstElementChild.focus({preventScroll:true});}
    }else st[target]=st[target]===v?'':v;
    render()""")
     one("st[k]&&!p.values[k].includes(st[k])","k==='vendor'?selectedVendors.size&&!p.values.vendor.some(v=>selectedVendors.has(v)):st[k]&&!p.values[k].includes(st[k])")
@@ -131,5 +129,5 @@ const priceUnit=station?[...new Set(ms.map(m=>m.quote?.basis).filter(Boolean))].
     one("const k=sortKey(m.name);","const k=sortKey((m.sortName||m.name).toLowerCase());")
     one("const hit=pattern.exec(m.name);","const hit=pattern.exec((m.sortName||m.name).toLowerCase());")
     one("Object.hasOwn(groupPriceInfo.groups,g)?","!station&&Object.hasOwn(groupPriceInfo.groups,g)?")
-    one("setTimeout(()=>get('toast').hidden=true,2500)});render();","setTimeout(()=>get('toast').hidden=true,2500)});\nwindow.modelPlazaStation=Object.freeze({show:onStation,query:()=>get('q').value,canonicalVendor});")
+    one("setTimeout(()=>get('toast').hidden=true,2500)});render();","setTimeout(()=>get('toast').hidden=true,2500)});\nwindow.modelPlazaStation=Object.freeze({show:onStation,query:()=>get('q').value,canonicalVendor,primaryVendors});")
     return s

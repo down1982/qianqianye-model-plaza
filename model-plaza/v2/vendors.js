@@ -14,4 +14,5 @@ function canonicalVendor(value){
  const label=String(value??'').normalize('NFKC').trim().replace(/\s+/g,' ');
  return vendorAliases[label.toLowerCase()]||label||'未标注';
 }
-function vendorOrder(a,b){return Number(a==='未标注')-Number(b==='未标注')||a.localeCompare(b,'zh-CN');}
+// Same curated first-level filters in every station. Full catalog rows remain searchable.
+const primaryVendors=Object.freeze(['Anthropic','OpenAI','Google','xAI','DeepSeek','智谱','Moonshot','MiniMax','阶跃星辰','阿里巴巴']);

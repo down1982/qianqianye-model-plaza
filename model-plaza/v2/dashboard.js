@@ -98,7 +98,7 @@
    }
    return xs.sort((a,b)=>a.items[0].family.localeCompare(b.items[0].family)||rank(b.id)-rank(a.id)||b.id.localeCompare(a.id,undefined,{numeric:true}));
  }
- const knownVendors=new Set(rows.map(r=>r.vendor));
+ const knownVendors=new Set(window.modelPlazaStation.primaryVendors);
  const vendorsFrom=url=>[...new Set(url.searchParams.getAll('vendor').map(v=>v.trim()).filter(Boolean).map(canon).filter(v=>knownVendors.has(v)))];
  function stationURL(k,vendors){
   const p=new URLSearchParams({view:k});

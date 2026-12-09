@@ -53,9 +53,12 @@ with sync_playwright() as pw:
   expect(page.locator('#mp-out')).not_to_contain_text('PackyAPI')
   station=page.locator('#mp-qian')
   results=page.locator('#results')
+  vendor_values=['','Anthropic','OpenAI','Google','xAI','DeepSeek','智谱','Moonshot','MiniMax','阶跃星辰','阿里巴巴']
   for k in ['qianqianye',*x['sources'],'openrouter']:
    choose_station(k)
    expect(station).to_be_visible()
+   assert page.locator('#vendor button').evaluate_all('(buttons) => buttons.map(b => b.dataset.value)')==vendor_values
+
    assert station.locator('.filters > .filter').first.locator('#station-sites').count()==1
    expect(page.locator('#mp-other')).to_be_hidden()
    expect(results.locator('table').first).to_be_visible()
@@ -174,7 +177,9 @@ with sync_playwright() as pw:
   expect(results).to_contain_text('gpt-6.2-sol')
   choose_station('novita')
   vendor('Anthropic').click()
-  expect(vendor('Anthropic')).to_have_count(0)
+  expect(vendor('Anthropic')).to_have_attribute('aria-pressed','false')
+  expect(vendor('Anthropic')).to_be_disabled()
+  expect(vendor('OpenAI')).to_be_enabled()
   vendor('OpenAI').click()
   expect(vendor('')).to_have_attribute('aria-pressed','true')
   expect(results).to_contain_text('glm-5.3')
@@ -187,6 +192,12 @@ with sync_playwright() as pw:
   page.locator('#reset').click()
   expect(vendor('')).to_have_attribute('aria-pressed','true')
   assert 'vendor=' not in page.url
+  # Unlisted manufacturers are removed from the chips, not from prices or search.
+  expect(vendor('NVIDIA')).to_have_count(0)
+  page.locator('#q').fill('nvidia/')
+  expect(results.locator('tr[data-model]').first).to_be_visible()
+  expect(results.locator('[data-copy^="nvidia/"]').first).to_be_visible()
+
   page.goto(url+'?view=openrouter&vendor=qwen&vendor=x-ai&vendor=Z.ai&vendor=智谱')
   for v in ('阿里巴巴','xAI','智谱'):
    expect(vendor(v)).to_have_attribute('aria-pressed','true')
