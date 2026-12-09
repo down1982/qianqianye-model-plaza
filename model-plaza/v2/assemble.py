@@ -9,12 +9,11 @@ def replace_one(old,new):
 replace_one('</style></head>',Path('dashboard.css').read_text()+'</style></head>')
 replace_one('分站查看，也能并排核对同名模型的报价。','先看 Claude、GPT、Gemini，再核对渠道、币种与使用条件。')
 navigation='<nav class="mp-nav" aria-label="切换报价视图"><a data-view="overview" href="?view=overview">总览</a><a data-view="compare" href="?view=compare">重点文本</a><a data-view="domestic" href="?view=domestic">国模精选</a><a data-view="image" href="?view=image">生图</a><a data-view="video" href="?view=video">视频</a><a data-view="packages" href="?view=packages">套餐</a></nav>'
-navigation+='<label class="dash-source-select">按站查看<select id="mp-site"><option value="">选一个站点</option></select></label>'
 s,n=re.subn(r'<nav class="mp-nav".*?</nav>',navigation,s,flags=re.S)
 assert n==1
 s,n=re.subn(r'<details id="mp-datasources" class="mp-source-details">.*?</details>', '<details id="mp-datasources" class="mp-source-details"><summary>来源与快照时间</summary><ul id="mp-source-list"></ul></details>',s,flags=re.S)
 assert n==1
-body='''<section id="mp-other" hidden><h2 class="dash-heading" id="mp-heading"></h2><p id="mp-caption" class="mp-note"></p><div id="mp-controls" class="mp-ctrl"><label>搜索模型或分组<input id="mp-query" type="search" autocomplete="off" placeholder="例如 GPT-6.2-sol"></label><label id="mp-family-wrap">系列<select id="mp-family"></select></label><label id="mp-filter-wrap">站点<select id="mp-filter"></select></label></div><p class="mp-coverage" id="mp-count" role="status"></p><div id="mp-out"></div><button type="button" class="pill mp-more" id="mp-more" hidden>显示更多</button></section>'''
+body='''<section id="mp-other" hidden><h2 class="dash-heading" id="mp-heading"></h2><p id="mp-caption" class="mp-note"></p><div id="mp-cross-site" class="filter" hidden><span class="filter-label" id="mp-cross-site-label">站点</span><div class="chips station-chips" id="mp-filter" role="group" aria-labelledby="mp-cross-site-label"></div></div><div id="mp-controls" class="mp-ctrl"><label>搜索模型或分组<input id="mp-query" type="search" autocomplete="off" placeholder="例如 GPT-6.2-sol"></label><label id="mp-family-wrap">系列<select id="mp-family"></select></label></div><p class="mp-coverage" id="mp-count" role="status"></p><div id="mp-out"></div><button type="button" class="pill mp-more" id="mp-more" hidden>显示更多</button></section>'''
 s,n=re.subn(r'<section id="mp-other" hidden>.*?</section>',body,s,flags=re.S)
 assert n==1
 payload=json.loads(Path('extra.json').read_text())

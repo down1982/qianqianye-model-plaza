@@ -47,7 +47,7 @@
  function getCount(f,isDom=false){return new Set(rows.filter(r=>r.kind==='token'&&r.family===f&&(!isDom||pick(r))).map(key)).size;}
  const sourceLink=(href,label)=>'<a href="'+esc(href)+'" target="_blank" rel="noopener noreferrer">'+label+'</a>';
  const viewURL=(v,f)=>'?view='+encodeURIComponent(v)+(f?'&family='+encodeURIComponent(f):'');
- let view, activeFamily='', limit=12;
+ let view, activeFamily='', activeSite='', limit=12;
  let copy;
  const q=$('mp-query'), filter=$('mp-filter'), mode=$('mp-family');
  const opts=(vals,labels,heading)=>'<option value="">'+heading+'</option>'+vals.map(x=>'<option value="'+esc(x)+'">'+esc(labels(x))+'</option>').join('');
@@ -98,17 +98,33 @@
    }
    return xs.sort((a,b)=>a.items[0].family.localeCompare(b.items[0].family)||rank(b.id)-rank(a.id)||b.id.localeCompare(a.id,undefined,{numeric:true}));
  }
+ function drawStationPicker(){
+  $('station-sites').innerHTML=order.map(k=>'<a class="pill station-pill" href="'+viewURL(k)+'"'+(k===view?' aria-current="true"':'')+' data-station="'+esc(k)+'">'+esc(sources[k].name)+'</a>').join('');
+ }
+ function drawCrossSite(valid){
+  const el=$('mp-filter');
+  if(!el.childElementCount){
+   el.innerHTML=['',...order].map(k=>'<button type="button" class="pill station-pill" data-site="'+esc(k)+'">'+(k?esc(sources[k].name):'全部')+'</button>').join('');
+  }
+  for(const b of el.children){
+   const k=b.dataset.site;
+   b.disabled=Boolean(k)&&k!==activeSite&&!valid.has(k);
+   b.title=b.disabled?'当前条件下该站没有匹配报价':'';
+   b.setAttribute('aria-pressed',String(k===activeSite));
+  }
+ }
  function draw(){
   $('mp-caption').textContent=focusBlurb[view]||sources[view]?.note||'';
   const simple=['overview','packages'].includes(view);
-  $('mp-controls').hidden=simple;$('mp-count').hidden=simple;$('mp-more').hidden=true;
+  $('mp-cross-site').hidden=simple;$('mp-controls').hidden=simple;$('mp-count').hidden=simple;$('mp-more').hidden=true;
   if(view==='overview'){home();return;}if(view==='packages'){packages();return;}
   const term=q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
-  let ts=rows.filter(r=>(!filter.value||r.origin===filter.value)&&term.every(w=>[r.id,r.modelId,r.vendor,r.group,sources[r.origin].name].join(' ').toLowerCase().includes(w)));
+  let ts=rows.filter(r=>term.every(w=>[r.id,r.modelId,r.vendor,r.group,sources[r.origin].name].join(' ').toLowerCase().includes(w)));
   if(view==='compare')ts=ts.filter(r=>parents.includes(r.family)&&(!activeFamily||r.family===activeFamily));
   else if(view==='domestic')ts=ts.filter(r=>domestic.includes(r.family)&&pick(r)&&(!activeFamily||r.family===activeFamily));
   else if(view==='image'||view==='video')ts=ts.filter(r=>r.kind===view);
-  else ts=ts.filter(r=>r.origin===view);
+  drawCrossSite(new Set(ts.map(r=>r.origin)));
+  if(activeSite)ts=ts.filter(r=>r.origin===activeSite);
   const groups=groupRows(ts,true);
   $('mp-count').textContent=groups.length+' 个模型 · '+ts.length+' 条来源／分组记录';
   const html=groups.slice(0,limit).map(({id,items},idx)=>{
@@ -120,7 +136,7 @@
   $('mp-out').innerHTML=html||'<p class="empty">没有匹配记录。换个筛选，或查看源站。</p>';
   $('mp-more').hidden=groups.length<=limit;
  }
- function set(reset=true){
+ function set(reset=true,stationQuery=null){
   const u=new URL(location.href); view=u.searchParams.get('view')||'overview';
   if(!Object.hasOwn(pageTitle,view))view='overview';
   activeFamily=u.searchParams.get('family')||'';
@@ -129,29 +145,43 @@
   const stationView=Object.hasOwn(sources,view);
   $('mp-qian').hidden=!stationView;$('mp-other').hidden=stationView;
   document.querySelectorAll('.mp-nav a').forEach(a=>a.dataset.view===view?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
-  $('mp-site').value=order.includes(view)?view:'';
   if(stationView){
-   window.modelPlazaStation.show(view==='qianqianye'?null:sources[view],rows.filter(r=>r.origin===view));
+   drawStationPicker();
+   window.modelPlazaStation.show(view==='qianqianye'?null:sources[view],rows.filter(r=>r.origin===view),{query:stationQuery||''});
    return;
   }
   $('mp-heading').textContent=pageTitle[view];
   $('mp-family-wrap').hidden=!types.length;
   mode.innerHTML=opts(types,x=>names[x],'全部系列');mode.value=activeFamily;
-  $('mp-filter-wrap').hidden=order.includes(view);
-  filter.innerHTML=opts(order,x=>sources[x].name,'全部站点');
+  activeSite=u.searchParams.get('site')||'';
+  if(!Object.hasOwn(sources,activeSite))activeSite='';
   if(reset){q.value='';limit=12;}
   draw();
  }
  mode.addEventListener('change',()=>{const u=new URL(location.href);if(mode.value)u.searchParams.set('family',mode.value);else u.searchParams.delete('family');history.replaceState(null,'',u);activeFamily=mode.value;limit=12;draw();});
- q.addEventListener('input',()=>{limit=12;draw();});filter.addEventListener('change',()=>{limit=12;draw();});
+ q.addEventListener('input',()=>{limit=12;draw();});
+ filter.addEventListener('click',e=>{
+  const b=e.target.closest('button[data-site]');
+  if(!b||b.disabled)return;
+  activeSite=b.dataset.site===activeSite?'':b.dataset.site;
+  const u=new URL(location.href);
+  if(activeSite)u.searchParams.set('site',activeSite);else u.searchParams.delete('site');
+  history.replaceState(null,'',u);limit=12;draw();
+ });
  $('mp-more').addEventListener('click',()=>{limit+=12;draw();});
  document.addEventListener('click',e=>{
   const a=e.target.closest('a[href^="?view="]');
   if(!a||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button!==0)return;
-  e.preventDefault(); history.pushState(null,'',a.href);set();window.scrollTo({top:0,behavior:'instant'});
+  e.preventDefault();
+  if(a.dataset.station){
+   if(a.dataset.station===view)return;
+   const query=window.modelPlazaStation.query();
+   history.pushState(null,'',a.href);set(true,query);
+   $('station-sites').querySelector('[aria-current="true"]')?.focus({preventScroll:true});
+   return;
+  }
+  history.pushState(null,'',a.href);set();window.scrollTo({top:0,behavior:'instant'});
  });
- $('mp-site').innerHTML=opts(order,k=>esc(sources[k].name),'选一个站点');
- $('mp-site').addEventListener('change',e=>{if(e.target.value){history.pushState(null,'',viewURL(e.target.value));set();}});
  window.addEventListener('popstate',()=>set());
  $('mp-source-list').innerHTML=order.map(k=>{const s=sources[k];return '<li>'+sourceLink(s.source,esc(s.name))+' · '+esc(s.asOf)+'</li>'}).join('')+'<li>'+sourceLink('https://api.muteki.site/model-plaza','Muteki')+' · 待核，未列报价</li>';
  set();

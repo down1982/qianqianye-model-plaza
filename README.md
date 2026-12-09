@@ -58,3 +58,5 @@ python collect_requesty_novita.py /path/to/capture 'YYYY-MM-DD HH:MM UTC+8' sour
 python -m unittest test_collect_aihubmix test_collect_relay_public test_collect_requesty_novita
 python assemble.py && python verify.py
 ```
+
+站点切换位于筛选区第一行；比较视图同样使用站点标签，并按当前条件置灰无匹配站点。站点详情之间切换时保留搜索词、重置原站分组等选项；深链接和浏览器返回保持可用。

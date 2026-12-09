@@ -5,6 +5,7 @@ def apply(s):
         assert s.count(old)==1, old
         s=s.replace(old,new,1)
     one('<div id="mp-qian">','<div id="mp-qian"><h2 id="station-title" class="dash-heading"></h2>')
+    one('<div class="filters" aria-label="筛选模型">','<div class="filters" aria-label="筛选模型"><div class="filter"><span class="filter-label" id="station-scope-label">站点</span><div class="chips station-chips" id="station-sites" role="group" aria-labelledby="station-scope-label"></div></div>')
     for cls,id in [('notice','station-notice'),('official-asof','station-official')]:
         one('<p class="'+cls+'">','<p class="'+cls+'" id="'+id+'">')
     one('<div class="filter"><span class="filter-label" id="l-p">','<div class="filter" id="station-protocol"><span class="filter-label" id="l-p">')
@@ -26,7 +27,7 @@ function venueMoney(p,c){
 function link(href,label){
  return /^https:\\/\\//.test(href||'')?'<a class="official-source" href="'+esc(href)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+'</a>':'';
 }
-function onStation(info,list){
+function onStation(info,list,stationOptions={}){
  station=info;
  data=info?{...info,groups:Object.create(null),models:list.map(r=>{
    const group=r.group||'公开目录';
@@ -41,7 +42,7 @@ function onStation(info,list){
  const rates=[...new Set(Object.values(data.groups))].sort((a,b)=>a-b);
  const pricingKinds=Object.keys(kinds).filter(v=>!info||data.models.some(m=>m.kind===v));
  for(const k of Object.keys(st)){st[k]='';get(k).replaceChildren();}
- get('q').value='';get('all-versions').checked=false;openedFolds.clear();
+ get('q').value=stationOptions.query||'';get('all-versions').checked=false;openedFolds.clear();
  get('station-title').textContent=info?.name||'千千叶';
  get('station-notice').innerHTML=qian?qianNotice:esc(info.note)+' '+link(info.source,'源站定价 ↗')+(info.packages?' · '+link(info.packages,'源站套餐 ↗')+' · <a href="?view=packages">站内套餐对照 ↗</a>':'');
  get('station-official').innerHTML=qian?qianOfficial:'官方价格仅显示已核对的匹配报价；站方转列的公开基准单独标注，不代表实付。';
@@ -102,5 +103,5 @@ const priceUnit=station?[...new Set(ms.map(m=>m.quote?.basis).filter(Boolean))].
     one("const k=sortKey(m.name);","const k=sortKey((m.sortName||m.name).toLowerCase());")
     one("const hit=pattern.exec(m.name);","const hit=pattern.exec((m.sortName||m.name).toLowerCase());")
     one("Object.hasOwn(groupPriceInfo.groups,g)?","!station&&Object.hasOwn(groupPriceInfo.groups,g)?")
-    one("setTimeout(()=>get('toast').hidden=true,2500)});render();","setTimeout(()=>get('toast').hidden=true,2500)});\nwindow.modelPlazaStation=Object.freeze({show:onStation});")
+    one("setTimeout(()=>get('toast').hidden=true,2500)});render();","setTimeout(()=>get('toast').hidden=true,2500)});\nwindow.modelPlazaStation=Object.freeze({show:onStation,query:()=>get('q').value});")
     return s
