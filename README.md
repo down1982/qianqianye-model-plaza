@@ -1,22 +1,25 @@
 # Model Plaza · 中转站定价看板
 
-- 千千叶：沿用已审的分组人民币报价、条件阶梯和官方参考，不把站内额度兑换当汇率。
-- OpenRouter：公开目录的美元基础文本单价。只展示有输入/输出单价的文本路由；不纳入媒体、缓存写入、工具调用或促销成本。“—”不代表免费。
-- 跨站对照：同厂商、同模型 ID 精确匹配；千千叶不同分组分行显示，不默认汇率、不排最低价。模型 ID 相同不保证路由、隐私或服务等级相同。
-- Muteki：当前公开页面／报价入口未能访问，暂未接入。
+首页优先 Claude 5.x、GPT 6.x、Gemini 4.x；国模是独立的精选视图，图像、视频及套餐均独立。千千叶经典筛选入口仍可从「按站查看」进入。
 
-## 运行和复查
+| 来源 | 展示口径 |
+| --- | --- |
+| 千千叶 | 已核分组 CNY 快照；价格阶梯及官方参考价保留 |
+| 词元枢阁 | New API 公开分组；以站内美元额度列示，不视为人民币实付 |
+| RelaxyCode | 公共基础价、上下文档、缓存读写和分时规则；套餐实付及额度另列 |
+| PackyAPI | 站方所列官方基准及公开折扣区间；不折算为实际扣费 |
+| OpenRouter | 公开文本美元目录；基础价不包含附加费用 |
 
-`index.html` 是自包含的发布入口，不需要后端、账号或 API Key。通过 HTTPS 或本地静态服务打开。
+同来源采用原有单位，未知不视为零，不对不同币种或账号渠道做最低价排名。静态快照，不要求 API Key，也不会调用付费接口。源站名称和金额不代表背书。
 
-开发文件在 `model-plaza/`。在该目录执行：
+## 复跑
+
+`index.html` 是发布产物。Git 工作区可进入 `model-plaza/v2/`；Drive 包已经包含 `baseline.html`，Git 下载版可用以下命令恢复原基线：
 
 ```sh
-# Git checkout 模式：准备原版千千叶基线（Drive 源码包已带 baseline.html）
-git show 9b95208879b837adc927c551a3cfc358fd937e23:index.html > baseline.html
-python build.py
-python verify.py  # 需 Python Playwright 与 Chromium；可用 MP_CHROMIUM 指定浏览器
+git show 1f8b4648ef837fb7ec086de261364ccd2b37ce93:index.html > baseline.html
+python assemble.py
+python verify.py  # Python Playwright；可用 MP_CHROMIUM 指定 Chromium 路径
 ```
 
-`openrouter-public.json` 只保留公共目录的模型 ID、显示名、文本模态与报价字段，含明确快照时间；
-扩展其他源时应保存原站口径、币种、单位、时间和条件，不要把不同路由当作相同报价。刷新快照后先复查未知/零价、分组、长上下文和条件计价，再发布。
+`extra.json` 是最小规范化快照。要刷新新增三家源，先从原站下载相应公开页面和接口到隔离目录：`aisz`、`aisz-status`、`relaxy`、`packages`、`packy`、`packy-api`（分别对应 Token Nexus 的 /api/pricing 和 /api/status、RelaxyCode 的 /zh/pricing 和 /zh/packages、PackyAPI 的 /pricing 和 /api/pricing），再用 `python collect.py 捕获目录`（需 lxml）。该工具不执行计费表达式，只识别验证过的算式子集；上游结构改变或公开表与接口不一致时先人工复核。测试中的数量与价格是这批的验收种子，更新数据后请核换预期。
