@@ -17,7 +17,9 @@ if Path('../../old-index.html').exists():
  assert data(old,'official-data')==data(actual,'official-data')
  assert all(orig['groups'][g][m]==price for g,rows in groups['groups'].items() for m,price in rows.items())
  original={(r['origin'],r['id'],r['group']):r for r in data(old,'mp-extra')['rows']}
- assert all(original[r['origin'],r['id'],r['group']]==r for r in x['rows'] if r['origin']!='openrouter')
+ current={(r["origin"],r["id"],r["group"]):r for r in x["rows"]}
+ assert all(current[key]==row for key,row in original.items())
+ assert all(original[r['origin'],r['id'],r['group']]==r for r in x['rows'] if (r['origin'],r['id'],r['group']) in original)
 
 url=sys.argv[1] if len(sys.argv)>1 else (Path.cwd()/'index.html').as_uri()
 with sync_playwright() as pw:
@@ -47,6 +49,8 @@ with sync_playwright() as pw:
   expect(kind('text')).to_have_attribute('aria-pressed','true')
   page.locator('#q').fill('gpt-6.2-sol')
   for phrase in ('US$2.10','US$4.20','输入 > 272,000 Token'):expect(grid).to_contain_text(phrase)
+  site("vercel").click()
+  for phrase in ("US$2.00","US$4.00","输入 > 272,000 Token"):expect(grid).to_contain_text(phrase)
   site('packy').click()
   expect(grid.locator('tr[data-model]')).to_have_count(0)
   expect(page.locator('#station-notice')).to_contain_text('未给出可核实的精确 Token 实价')
@@ -69,5 +73,5 @@ with sync_playwright() as pw:
   expect(page.locator('#mp-filter button[data-site=packy]')).to_be_disabled()
   page.goto(url+'?view=video');expect(page.locator('#mp-heading')).to_have_text('首页总览')
   assert not errors,errors
-  print(width,'passed: 10 stations, four filters, token-only exact pricing, 2 image models, empty states, history')
+  print(width,'passed:',len(x['sources'])+2,'stations, four filters, token-only exact pricing, 2 image models, empty states, history')
  b.close()

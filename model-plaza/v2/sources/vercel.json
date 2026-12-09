@@ -1,0 +1,108 @@
+{
+  "sources": {
+    "vercel": {
+      "name": "Vercel AI Gateway",
+      "source": "https://vercel.com/ai-gateway/models",
+      "policy": "https://vercel.com/docs/ai-gateway/pricing",
+      "note": "三个指定上游的公开 Standard 报价（无平台加价）；未测试实际扣费。不纳入规格按张的 Nano Banana 3。",
+      "asOf": "2026-12-09 19:05 UTC+8",
+      "models": 3
+    }
+  },
+  "rows": [
+    {
+      "origin": "vercel",
+      "id": "claude-fable-5.2",
+      "modelId": "anthropic/claude-fable-5.2",
+      "vendor": "Anthropic",
+      "kind": "token",
+      "currency": "USD",
+      "basis": "百万 Token",
+      "group": "Anthropic · Standard",
+      "tiers": [
+        {
+          "label": "",
+          "p": [
+            "8",
+            "40",
+            "0.2",
+            "10"
+          ],
+          "extra": {
+            "缓存写 1 小时": "16"
+          }
+        }
+      ],
+      "link": "https://vercel.com/ai-gateway/models/anthropic/claude-fable-5.2",
+      "notes": [
+        "仅列指定上游的公开标准费率；不含其他路由、区域、Fast / Flex 或按次工具。"
+      ]
+    },
+    {
+      "origin": "vercel",
+      "id": "gpt-6.2-sol",
+      "modelId": "openai/gpt-6.2-sol",
+      "vendor": "OpenAI",
+      "kind": "token",
+      "currency": "USD",
+      "basis": "百万 Token",
+      "group": "OpenAI · Standard",
+      "tiers": [
+        {
+          "label": "输入 ≤ 272,000 Token",
+          "p": [
+            "2",
+            "10",
+            "0.1",
+            "2.5"
+          ],
+          "extra": {
+            "缓存写 1 小时": "5"
+          }
+        },
+        {
+          "label": "输入 > 272,000 Token",
+          "p": [
+            "4",
+            "15",
+            "0.2",
+            "5"
+          ],
+          "extra": {
+            "缓存写 1 小时": "10"
+          }
+        }
+      ],
+      "link": "https://vercel.com/ai-gateway/models/openai/gpt-6.2-sol",
+      "notes": [
+        "仅列指定上游的公开标准费率；不含其他路由、区域、Fast / Flex 或按次工具。"
+      ]
+    },
+    {
+      "origin": "vercel",
+      "id": "gemini-4-neon",
+      "modelId": "google/gemini-4-neon",
+      "vendor": "Google",
+      "kind": "token",
+      "currency": "USD",
+      "basis": "百万 Token",
+      "group": "Google AI Studio · Standard",
+      "tiers": [
+        {
+          "label": "",
+          "p": [
+            "3",
+            "15",
+            "0.15",
+            null
+          ],
+          "extra": {}
+        }
+      ],
+      "link": "https://vercel.com/ai-gateway/models/google/gemini-4-neon",
+      "notes": [
+        "仅列指定上游的公开标准费率；不含其他路由、区域、Fast / Flex 或按次工具。"
+      ]
+    }
+  ]
+}
