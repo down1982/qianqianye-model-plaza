@@ -46,3 +46,6 @@ python collect_relay_public.py /path/to/capture 'YYYY-MM-DD HH:MM UTC+8' /tmp/re
 python -m unittest -v test_collect_aihubmix test_collect_relay_public
 python assemble.py && python verify.py
 ```
+
+### 站点统一模板
+「按站查看」和首页的站点入口共用千千叶分组价格表、联动筛选、厂商标识、旧版折叠和响应式布局。总览、跨站对比、媒体与套餐导航保留。缺少已核实的接口或倍率时不展示相应筛选；每行保留源站币种、单位、阶梯、缓存写入与来源。PackyAPI 等仅有官方基准和相对折扣时，不推算实际报价。新站添加 `model-plaza/v2/sources/<站点>.json` 即复用渲染。

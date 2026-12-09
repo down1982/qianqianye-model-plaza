@@ -126,10 +126,14 @@
   activeFamily=u.searchParams.get('family')||'';
   const types=view==='compare'?parents:view==='domestic'?domestic:[];
   if(!types.includes(activeFamily))activeFamily='';
-  $('mp-qian').hidden=view!=='qianqianye';$('mp-other').hidden=view==='qianqianye';
+  const stationView=Object.hasOwn(sources,view);
+  $('mp-qian').hidden=!stationView;$('mp-other').hidden=stationView;
   document.querySelectorAll('.mp-nav a').forEach(a=>a.dataset.view===view?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   $('mp-site').value=order.includes(view)?view:'';
-  if(view==='qianqianye')return;
+  if(stationView){
+   window.modelPlazaStation.show(view==='qianqianye'?null:sources[view],rows.filter(r=>r.origin===view));
+   return;
+  }
   $('mp-heading').textContent=pageTitle[view];
   $('mp-family-wrap').hidden=!types.length;
   mode.innerHTML=opts(types,x=>names[x],'全部系列');mode.value=activeFamily;

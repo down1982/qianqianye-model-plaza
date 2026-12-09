@@ -1,4 +1,5 @@
 import re,json
+from station_template import apply as apply_station_template
 from pathlib import Path
 s=Path('baseline.html').read_text()
 def replace_one(old,new):
@@ -32,5 +33,6 @@ mark="</script><script>\n(() => {"
 i=s.rfind("<script>")-len("</script>")
 assert i>0
 s=s[:i+9]+'<script type="application/json" id="mp-extra">'+extra+'</script><script>'+Path('dashboard.js').read_text()+'</script></body></html>\n'
+s=apply_station_template(s)
 Path('index.html').write_text(s)
 print('built',len(s))
