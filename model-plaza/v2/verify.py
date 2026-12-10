@@ -42,6 +42,20 @@ with sync_playwright() as pw:
    expect(site(k)).to_have_attribute('aria-current','true')
    expect(page.locator('#vendor button')).to_have_count(11)
    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
+  if 'together' in x['sources']:
+   site('together').click()
+   expect(grid.locator('tr[data-model]')).to_have_count(5)
+   for model, prices in {
+    'deepseek-v4.1-flash-1017': ('US$0.30','US$1.20','US$0.006'),
+    'glm-5.3': ('US$1.26','US$3.96','US$0.234'),
+    'kimi-k3.1-pro': ('US$2.00','US$10.00','US$0.20'),
+    'minimax-m3.1-flash': ('US$0.15','US$0.60','US$0.015'),
+    'step-5': ('US$1.00','US$2.70','US$0.10'),
+   }.items():
+    row=grid.locator("tr[data-model]").filter(has_text=re.compile(re.escape(model), re.I))
+    for price in prices: expect(row).to_contain_text(price)
+   expect(grid).not_to_contain_text('qwen4-max')
+   expect(kind('image')).to_be_disabled()
   site('qianqianye').click()
   chip('Anthropic').click();chip('OpenAI').click();kind('text').click()
   site('requesty').click()

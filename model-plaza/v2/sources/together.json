@@ -1,0 +1,145 @@
+{
+  "sources": {
+    "together": {
+      "name": "Together AI",
+      "source": "https://www.together.ai/pricing",
+      "policy": "https://docs.together.ai/docs/deprecations",
+      "asOf": "2026-12-10 08:57 UTC+8",
+      "note": "仅列定价表与精确型号页一致的 Serverless 标准美元 Token 价；不混入 Fast、指定地区、专用部署、促销价或已下架型号。",
+      "models": 5
+    }
+  },
+  "rows": [
+    {
+      "origin": "together",
+      "id": "deepseek-v4.1-flash-1017",
+      "modelId": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "vendor": "DeepSeek",
+      "kind": "token",
+      "currency": "USD",
+      "basis": "百万 Token",
+      "group": "Serverless · 标准",
+      "tiers": [
+        {
+          "label": "",
+          "p": [
+            "0.3",
+            "1.2",
+            "0.006",
+            null
+          ],
+          "extra": {}
+        }
+      ],
+      "link": "https://www.together.ai/models/deepseek-v4-1-flash-1017",
+      "notes": [
+        "公开 Serverless 标准价，不含 Fast、指定地区或专用部署；缓存写入未公开，未验证实扣。"
+      ]
+    },
+    {
+      "origin": "together",
+      "id": "glm-5.3",
+      "modelId": "zai-org/GLM-5.3",
+      "vendor": "智谱",
+      "kind": "token",
+      "currency": "USD",
+      "basis": "百万 Token",
+      "group": "Serverless · 标准",
+      "tiers": [
+        {
+          "label": "",
+          "p": [
+            "1.26",
+            "3.96",
+            "0.234",
+            null
+          ],
+          "extra": {}
+        }
+      ],
+      "link": "https://www.together.ai/models/glm-5-3",
+      "notes": [
+        "公开 Serverless 标准价，不含 Fast、指定地区或专用部署；缓存写入未公开，未验证实扣。",
+        "该详情页标注 FP4，按当前公开报价记录。"
+      ]
+    },
+    {
+      "origin": "together",
+      "id": "kimi-k3.1-pro",
+      "modelId": "moonshotai/Kimi-K3.1-Pro",
+      "vendor": "Moonshot",
+      "kind": "token",
+      "currency": "USD",
+      "basis": "百万 Token",
+      "group": "Serverless · 标准",
+      "tiers": [
+        {
+          "label": "",
+          "p": [
+            "2",
+            "10",
+            "0.2",
+            null
+          ],
+          "extra": {}
+        }
+      ],
+      "link": "https://www.together.ai/models/kimi-k3-1-pro",
+      "notes": [
+        "公开 Serverless 标准价，不含 Fast、指定地区或专用部署；缓存写入未公开，未验证实扣。"
+      ]
+    },
+    {
+      "origin": "together",
+      "id": "minimax-m3.1-flash",
+      "modelId": "MiniMaxAI/MiniMax-M3.1-Flash",
+      "vendor": "MiniMax",
+      "kind": "token",
+      "currency": "USD",
+      "basis": "百万 Token",
+      "group": "Serverless · 标准",
+      "tiers": [
+        {
+          "label": "",
+          "p": [
+            "0.15",
+            "0.6",
+            "0.015",
+            null
+          ],
+          "extra": {}
+        }
+      ],
+      "link": "https://www.together.ai/models/minimax-m3-1-flash",
+      "notes": [
+        "公开 Serverless 标准价，不含 Fast、指定地区或专用部署；缓存写入未公开，未验证实扣。"
+      ]
+    },
+    {
+      "origin": "together",
+      "id": "step-5",
+      "modelId": "stepfun-ai/Step-5",
+      "vendor": "阶跃星辰",
+      "kind": "token",
+      "currency": "USD",
+      "basis": "百万 Token",
+      "group": "Serverless · 标准",
+      "tiers": [
+        {
+          "label": "",
+          "p": [
+            "1",
+            "2.7",
+            "0.1",
+            null
+          ],
+          "extra": {}
+        }
+      ],
+      "link": "https://www.together.ai/models/step-5",
+      "notes": [
+        "公开 Serverless 标准价，不含 Fast、指定地区或专用部署；缓存写入未公开，未验证实扣。"
+      ]
+    }
+  ]
+}
