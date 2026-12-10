@@ -70,6 +70,21 @@ with sync_playwright() as pw:
    expect(grid.locator('tr[data-model]')).to_have_count(1)
    expect(grid).to_contain_text('accounts/fireworks/models/kimi-k3p1-pro')
    chip('Moonshot').click()
+  if 'chutes' in x['sources']:
+   site('chutes').click()
+   expect(kind('image')).to_be_disabled()
+   expect(grid.locator('tr[data-model]')).to_have_count(3)
+   for ident, prices in {
+    'deepseek-ai/DeepSeek-V4.1-Flash-1017': ('US$0.30','US$1.20','US$0.03'),
+    'zai-org/GLM-5.3': ('US$1.225','US$3.85','US$0.245'),
+    'Qwen/Qwen3.8-Max-0902': ('US$2.00','US$6.00','US$0.25'),
+   }.items():
+    row=grid.locator('tr[data-model]').filter(has_text=ident)
+    for i, price in enumerate(prices): expect(row.locator('td.price').nth(i)).to_contain_text(price)
+   chip('智谱').click();chip('阿里巴巴').click()
+   expect(grid.locator('tr[data-model]')).to_have_count(2)
+   expect(grid).not_to_contain_text('deepseek-ai/DeepSeek-V4.1-Flash-1017')
+   chip('智谱').click();chip('阿里巴巴').click()
   page.goto(url+'?view=aihubmix&vendor=Google&type=text')
   expect(chip('Google')).to_have_attribute('aria-pressed','true')
   expect(kind('text')).to_have_attribute('aria-pressed','true')

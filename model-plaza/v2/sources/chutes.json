@@ -1,0 +1,94 @@
+{
+  "sources": {
+    "chutes": {
+      "name": "Chutes",
+      "source": "https://chutes.ai/pricing",
+      "asOf": "2026-12-10 18:58 +08:00",
+      "models": 3,
+      "note": "公开定价页精确数值与匿名模型目录一致；只列已核实的非 TEE 文本路由、USD / 百万 Token。"
+    }
+  },
+  "rows": [
+    {
+      "origin": "chutes",
+      "id": "deepseek-v4.1-flash-1017",
+      "modelId": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "vendor": "DeepSeek",
+      "kind": "token",
+      "media": "text",
+      "currency": "USD",
+      "basis": "百万 Token",
+      "group": "公开托管 · 标准",
+      "tiers": [
+        {
+          "label": "",
+          "p": [
+            "0.3",
+            "1.2",
+            "0.03",
+            null
+          ],
+          "extra": {}
+        }
+      ],
+      "link": "https://chutes.ai/pricing",
+      "notes": [
+        "仅 USD 即用即付公开托管价；不含 TEE、TAO、账户折扣、订阅或独享部署。缓存读仅适用符合条件的输入；未测实际扣费。"
+      ]
+    },
+    {
+      "origin": "chutes",
+      "id": "glm-5.3",
+      "modelId": "zai-org/GLM-5.3",
+      "vendor": "智谱",
+      "kind": "token",
+      "media": "text",
+      "currency": "USD",
+      "basis": "百万 Token",
+      "group": "公开托管 · 标准",
+      "tiers": [
+        {
+          "label": "",
+          "p": [
+            "1.225",
+            "3.85",
+            "0.245",
+            null
+          ],
+          "extra": {}
+        }
+      ],
+      "link": "https://chutes.ai/pricing",
+      "notes": [
+        "仅 USD 即用即付公开托管价；不含 TEE、TAO、账户折扣、订阅或独享部署。缓存读仅适用符合条件的输入；未测实际扣费。"
+      ]
+    },
+    {
+      "origin": "chutes",
+      "id": "qwen3.8-max-0902",
+      "modelId": "Qwen/Qwen3.8-Max-0902",
+      "vendor": "Qwen",
+      "kind": "token",
+      "media": "text",
+      "currency": "USD",
+      "basis": "百万 Token",
+      "group": "公开托管 · 标准",
+      "tiers": [
+        {
+          "label": "",
+          "p": [
+            "2",
+            "6",
+            "0.25",
+            null
+          ],
+          "extra": {}
+        }
+      ],
+      "link": "https://chutes.ai/pricing",
+      "notes": [
+        "仅 USD 即用即付公开托管价；不含 TEE、TAO、账户折扣、订阅或独享部署。缓存读仅适用符合条件的输入；未测实际扣费。"
+      ]
+    }
+  ]
+}
