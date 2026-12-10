@@ -1,0 +1,65 @@
+{
+  "sources": {
+    "deepinfra": {
+      "name": "DeepInfra",
+      "source": "https://deepinfra.com/pricing",
+      "asOf": "2026-12-10 11:58 UTC+8",
+      "note": "仅列定价表与型号详情一致的标准美元 Token 价。促销与非标准档位不混入；实际扣费以站方为准。",
+      "models": 2
+    }
+  },
+  "rows": [
+    {
+      "origin": "deepinfra",
+      "id": "deepseek-v4-pro-0813",
+      "modelId": "deepseek-ai/DeepSeek-V4-Pro-0813",
+      "vendor": "DeepSeek",
+      "kind": "token",
+      "currency": "USD",
+      "basis": "百万 Token",
+      "group": "标准",
+      "tiers": [
+        {
+          "label": "",
+          "p": [
+            "1.3",
+            "2.6",
+            "0.1",
+            null
+          ],
+          "extra": {}
+        }
+      ],
+      "link": "https://deepinfra.com/deepseek-ai/DeepSeek-V4-Pro-0813",
+      "notes": [
+        "公开标准价；缓存写入未公开，未验证实扣。另有 Priority 和 Flex 服务档位，此处不混入标准价格。"
+      ]
+    },
+    {
+      "origin": "deepinfra",
+      "id": "glm-5.3-flash",
+      "modelId": "zai-org/GLM-5.3-Flash",
+      "vendor": "智谱",
+      "kind": "token",
+      "currency": "USD",
+      "basis": "百万 Token",
+      "group": "标准",
+      "tiers": [
+        {
+          "label": "",
+          "p": [
+            "0.15",
+            "0.5",
+            "0.03",
+            null
+          ],
+          "extra": {}
+        }
+      ],
+      "link": "https://deepinfra.com/zai-org/GLM-5.3-Flash",
+      "notes": [
+        "公开标准价；缓存写入未公开，未验证实扣。"
+      ]
+    }
+  ]
+}

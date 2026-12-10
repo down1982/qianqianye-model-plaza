@@ -56,6 +56,18 @@ with sync_playwright() as pw:
     for price in prices: expect(row).to_contain_text(price)
    expect(grid).not_to_contain_text('qwen4-max')
    expect(kind('image')).to_be_disabled()
+  if 'deepinfra' in x['sources']:
+   site('deepinfra').click()
+   expect(grid.locator('tr[data-model]')).to_have_count(2)
+   for model, prices in {
+    'deepseek-v4-pro-0813': ('US$1.30','US$2.60','US$0.10'),
+    'glm-5.3-flash': ('US$0.15','US$0.50','US$0.03'),
+   }.items():
+    row=grid.locator('tr[data-model]').filter(has_text=re.compile(re.escape(model), re.I))
+    for price in prices: expect(row).to_contain_text(price)
+   expect(kind('image')).to_be_disabled()
+   chip('DeepSeek').click();expect(grid.locator('tr[data-model]')).to_have_count(1)
+   chip('DeepSeek').click()
   site('qianqianye').click()
   chip('Anthropic').click();chip('OpenAI').click();kind('text').click()
   site('requesty').click()
