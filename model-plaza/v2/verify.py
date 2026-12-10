@@ -14,7 +14,9 @@ assert any(r['modelId']=='openai/gpt-5.4-image-2' and [float(i) for i in r['tier
 assert any(r['modelId']=='google/gemini-3.1-flash-image' and float(r['tiers'][0]['p'][1])==60 and r['tiers'][0]['p'][0] is None for r in img)
 if Path('../../old-index.html').exists():
  old=Path('../../old-index.html').read_text(); orig=data(old,'group-price-data')
- assert data(old,'official-data')==data(actual,'official-data')
+ previous_official=data(old,'official-data')
+ current_official=data(actual,'official-data')
+ assert all(current_official[k]==previous_official[k] for k in ('asOf','sources','models')) if 'exact' not in previous_official else previous_official==current_official
  assert all(orig['groups'][g][m]==price for g,rows in groups['groups'].items() for m,price in rows.items())
  original={(r['origin'],r['id'],r['group']):r for r in data(old,'mp-extra')['rows']}
  current={(r["origin"],r["id"],r["group"]):r for r in x["rows"]}
@@ -56,6 +58,23 @@ with sync_playwright() as pw:
     for price in prices: expect(row).to_contain_text(price)
    expect(grid).not_to_contain_text('qwen4-max')
    expect(kind('image')).to_be_disabled()
+  page.goto(url+'?view=aihubmix&vendor=Google&type=text')
+  expect(chip('Google')).to_have_attribute('aria-pressed','true')
+  expect(kind('text')).to_have_attribute('aria-pressed','true')
+  expect(grid.locator('tr[data-model]')).to_have_count(2)
+  for ident, official, relay in [
+   ('gemini-4-carbon', ('$4.00','$20.00','$0.20'),('US$4.40','US$22.00','US$0.22')),
+   ('gemini-4-neon', ('$3.00','$15.00','$0.15'),('US$3.30','US$16.50','US$0.165')),
+  ]:
+   row=grid.locator('tr[data-model]').filter(has_text=ident)
+   for amount in official: expect(row.locator('td.official-price')).to_contain_text(amount)
+   for i,amount in enumerate(relay): expect(row.locator('td.price').nth(i)).to_contain_text(amount)
+   expect(row.locator('td.official-price a')).to_have_attribute('href','https://aistudio.google.com/docs/pricing#'+ident)
+  site('vercel').click()
+  expect(grid.locator('td.official-price')).to_contain_text('Gemini Developer API')
+  site('deepinfra').click()
+  expect(grid.locator('tr[data-model]')).to_have_count(0)
+  page.locator('#reset').click()
   if 'deepinfra' in x['sources']:
    site('deepinfra').click()
    expect(grid.locator('tr[data-model]')).to_have_count(2)

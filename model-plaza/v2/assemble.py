@@ -1,6 +1,7 @@
 import re,json
 from station_template import apply as apply_station_template
 from pathlib import Path
+from official_registry import read as read_official_registry
 from token_scope import NON_TEXT, amount, qualified
 s=Path('baseline.html').read_text()
 def replace_one(old,new):
@@ -42,6 +43,7 @@ def only_text(d):
     model_ids.update(m['name'] for m in d['models'])
     return d
 model_ids=set()
+embedded('official-data',lambda _: read_official_registry())
 embedded('data',only_text)
 def token_groups(d):
     d['groups']={g:{m:p for m,p in prices.items() if m in model_ids} for g,prices in d['groups'].items() if any(m in model_ids for m in prices)}

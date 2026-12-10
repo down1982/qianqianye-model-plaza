@@ -1,0 +1,1513 @@
+{
+  "asOf": "2026-12-08",
+  "sources": {
+    "open": "https://developers.openai.com/api/docs/pricing?latest-pricing=standard&latest-pricing-expanded=true",
+    "oldimg": "https://developers.openai.com/api/docs/pricing?context-length=long#images",
+    "o56s": "https://developers.openai.com/api/docs/models/gpt-5.6-sol",
+    "o56t": "https://developers.openai.com/api/docs/models/gpt-5.6-terra",
+    "o6s": "https://developers.openai.com/api/docs/models/gpt-6-sol",
+    "o61t": "https://developers.openai.com/api/docs/models/gpt-6.1-terra",
+    "cla": "https://platform.claude.com/docs/en/about-claude/pricing",
+    "deep": "https://api-docs.deepseek.com/quick_start/pricing/",
+    "grok": "https://docs.x.ai/developers/pricing",
+    "gc": "https://cloud.google.com/model-garden/pricing",
+    "ai": "https://ai.google.dev/gemini-api/docs/pricing",
+    "glm": "https://docs.z.ai/guides/overview/pricing",
+    "kimi": "https://platform.kimi.ai/docs/pricing/chat",
+    "qwen": "https://help.aliyun.com/en/model-studio/text-embedding-synchronous-api",
+    "mini": "https://code.minimax.io/tools/minimax-m4",
+    "mimo": "https://platform.xiaomimimo.com/",
+    "novel": "https://docs.novelai.net/en/subscription/",
+    "video": "https://ai.google.dev/gemini-api/docs/pricing?sid=4323e669-367d-4e2f-b0be-2b51d68ae70f#veo-31",
+    "ly35": "https://ai.google.dev/gemini-api/docs/pricing?sid=4323e669-367d-4e2f-b0be-2b51d68ae70f#lyria-35",
+    "imageguide": "https://developers.openai.com/api/docs/guides/image-generation#calculate-cost"
+  },
+  "models": {
+    "gpt-6.2-astra": {
+      "source": "open",
+      "lines": [
+        [
+          "输入",
+          "$8.00"
+        ],
+        [
+          "输出",
+          "$40.00"
+        ],
+        [
+          "缓存读",
+          "$0.40"
+        ]
+      ],
+      "unit": "美元 / 百万 Token",
+      "note": "Standard · ≤272K 输入"
+    },
+    "gpt-6.2-sol": {
+      "source": "open",
+      "lines": [
+        [
+          "输入",
+          "$2.00"
+        ],
+        [
+          "输出",
+          "$10.00"
+        ],
+        [
+          "缓存读",
+          "$0.10"
+        ]
+      ],
+      "unit": "美元 / 百万 Token",
+      "note": "Standard · ≤272K 输入"
+    },
+    "gpt-6-astra": {
+      "source": "open",
+      "lines": [
+        [
+          "输入",
+          "$10.00"
+        ],
+        [
+          "输出",
+          "$50.00"
+        ],
+        [
+          "缓存读",
+          "$1.00"
+        ]
+      ],
+      "unit": "美元 / 百万 Token",
+      "note": "Standard · ≤272K 输入"
+    },
+    "gpt-6.1-sol": {
+      "source": "open",
+      "lines": [
+        [
+          "输入",
+          "$2.00"
+        ],
+        [
+          "输出",
+          "$10.00"
+        ],
+        [
+          "缓存读",
+          "$0.10"
+        ]
+      ],
+      "unit": "美元 / 百万 Token",
+      "note": "Standard · ≤272K 输入"
+    },
+    "gpt-6-sol": {
+      "source": "o6s",
+      "lines": [
+        [
+          "输入",
+          "$2.00"
+        ],
+        [
+          "输出",
+          "$10.00"
+        ],
+        [
+          "缓存读",
+          "$0.20"
+        ]
+      ],
+      "unit": "美元 / 百万 Token",
+      "note": "Standard · ≤272K 输入"
+    },
+    "gpt-6.1-terra": {
+      "source": "o61t",
+      "lines": [
+        [
+          "输入",
+          "$1.00"
+        ],
+        [
+          "输出",
+          "$5.00"
+        ],
+        [
+          "缓存读",
+          "$0.05"
+        ]
+      ],
+      "unit": "美元 / 百万 Token",
+      "note": "Standard · ≤272K 输入"
+    },
+    "gpt-5.6-sol": {
+      "source": "o56s",
+      "lines": [
+        [
+          "输入",
+          "$5.00"
+        ],
+        [
+          "输出",
+          "$30.00"
+        ],
+        [
+          "缓存读",
+          "$0.50"
+        ]
+      ],
+      "unit": "美元 / 百万 Token",
+      "note": "Standard · ≤272K 输入"
+    },
+    "gpt-5.6-terra": {
+      "source": "o56t",
+      "lines": [
+        [
+          "输入",
+          "$2.00"
+        ],
+        [
+          "输出",
+          "$12.00"
+        ],
+        [
+          "缓存读",
+          "$0.20"
+        ]
+      ],
+      "unit": "美元 / 百万 Token",
+      "note": "Standard · ≤272K 输入"
+    },
+    "gpt-image-2.5-flare": {
+      "source": "oldimg",
+      "lines": [
+        [
+          "图入",
+          "$8.00"
+        ],
+        [
+          "图出",
+          "$30.00"
+        ],
+        [
+          "图缓存",
+          "$2.00"
+        ],
+        [
+          "文入",
+          "$5.00"
+        ],
+        [
+          "文缓存",
+          "$1.25"
+        ]
+      ],
+      "unit": "美元 / 百万 Token",
+      "note": "Standard · 官方按 Token，非每张固定价"
+    },
+    "gpt-image-2.5-sunburst": {
+      "source": "oldimg",
+      "lines": [
+        [
+          "图入",
+          "$8.00"
+        ],
+        [
+          "图出",
+          "$30.00"
+        ],
+        [
+          "图缓存",
+          "$2.00"
+        ],
+        [
+          "文入",
+          "$5.00"
+        ],
+        [
+          "文缓存",
+          "$1.25"
+        ]
+      ],
+      "unit": "美元 / 百万 Token",
+      "note": "Standard · 官方按 Token，非每张固定价"
+    },
+    "gpt-image-2.5": {
+      "source": "oldimg",
+      "lines": [
+        [
+          "图入",
+          "$8.00"
+        ],
+        [
+          "图出",
+          "$30.00"
+        ],
+        [
+          "图缓存",
+          "$2.00"
+        ],
+        [
+          "文入",
+          "$5.00"
+        ],
+        [
+          "文缓存",
+          "$1.25"
+        ]
+      ],
+      "unit": "美元 / 百万 Token",
+      "note": "Flare / Sunburst 官方同价，仅系列参考"
+    },
+    "gpt-image-2.6": {
+      "source": "open",
+      "lines": [
+        [
+          "图入",
+          "$8.00"
+        ],
+        [
+          "图出",
+          "$30.00"
+        ],
+        [
+          "图缓存",
+          "$2.00"
+        ],
+        [
+          "文入",
+          "$5.00"
+        ],
+        [
+          "文缓存",
+          "$1.25"
+        ]
+      ],
+      "unit": "美元 / 百万 Token",
+      "note": "Flare / Sunburst 官方同价，仅系列参考"
+    },
+    "gpt-image-2": {
+      "source": "imageguide",
+      "lines": [
+        [
+          "图像输出",
+          "$30.00"
+        ]
+      ],
+      "unit": "美元 / 百万 Token",
+      "note": "官方输出单价；非每张固定价"
+    },
+    "codex-auto-review": {
+      "source": "open",
+      "lines": null,
+      "unit": null,
+      "note": "未核实同名独立 API 报价"
+    },
+    "claude-fable-5-2": {
+      "source": "cla",
+      "lines": [
+        [
+          "输入",
+          "$8.00"
+        ],
+        [
+          "输出",
+          "$40.00"
+        ],
+        [
+          "缓存读",
+          "$0.20"
+        ]
+      ],
+      "unit": "美元 / 百万 Token",
+      "note": "Anthropic 直连"
+    },
+    "claude-fable-5-1": {
+      "source": "cla",
+      "lines": [
+        [
+          "输入",
+          "$10.00"
+        ],
+        [
+          "输出",
+          "$50.00"
+        ],
+        [
+          "缓存读",
+          "$0.25"
+        ]
+      ],
+      "unit": "美元 / 百万 Token",
+      "note": "Anthropic 直连"
+    },
+    "claude-fable-5": {
+      "source": "cla",
+      "lines": [
+        [
+          "输入",
+          "$10.00"
+        ],
+        [
+          "输出",
+          "$50.00"
+        ],
+        [
+          "缓存读",
+          "$1.00"
+        ]
+      ],
+      "unit": "美元 / 百万 Token",
+      "note": "Anthropic 直连"
+    },
+    "claude-opus-5-5": {
+      "source": "cla",
+      "lines": [
+        [
+          "输入",
+          "$4.00"
+        ],
+        [
+          "输出",
+          "$20.00"
+        ],
+        [
+          "缓存读",
+          "$0.20"
+        ]
+      ],
+      "unit": "美元 / 百万 Token",
+      "note": "Anthropic 直连"
+    },
+    "claude-opus-5-5-high": {
+      "source": "cla",
+      "lines": [
+        [
+          "输入",
+          "$4.00"
+        ],
+        [
+          "输出",
+          "$20.00"
+        ],
+        [
+          "缓存读",
+          "$0.20"
+        ]
+      ],
+      "unit": "美元 / 百万 Token",
+      "note": "仅 Opus 5.5 基础型号参考，不代表中转路由"
+    },
+    "claude-opus-5": {
+      "source": "cla",
+      "lines": [
+        [
+          "输入",
+          "$5.00"
+        ],
+        [
+          "输出",
+          "$25.00"
+        ],
+        [
+          "缓存读",
+          "$0.50"
+        ]
+      ],
+      "unit": "美元 / 百万 Token",
+      "note": "Anthropic 直连"
+    },
+    "claude-opus-4-8": {
+      "source": "cla",
+      "lines": [
+        [
+          "输入",
+          "$5.00"
+        ],
+        [
+          "输出",
+          "$25.00"
+        ],
+        [
+          "缓存读",
+          "$0.50"
+        ]
+      ],
+      "unit": "美元 / 百万 Token",
+      "note": "Anthropic 直连"
+    },
+    "claude-opus-4-7": {
+      "source": "cla",
+      "lines": [
+        [
+          "输入",
+          "$5.00"
+        ],
+        [
+          "输出",
+          "$25.00"
+        ],
+        [
+          "缓存读",
+          "$0.50"
+        ]
+      ],
+      "unit": "美元 / 百万 Token",
+      "note": "Anthropic 直连"
+    },
+    "claude-opus-4-6": {
+      "source": "cla",
+      "lines": [
+        [
+          "输入",
+          "$5.00"
+        ],
+        [
+          "输出",
+          "$25.00"
+        ],
+        [
+          "缓存读",
+          "$0.50"
+        ]
+      ],
+      "unit": "美元 / 百万 Token",
+      "note": "Anthropic 直连"
+    },
+    "claude-sonnet-5-5": {
+      "source": "cla",
+      "lines": [
+        [
+          "输入",
+          "$2.00"
+        ],
+        [
+          "输出",
+          "$10.00"
+        ],
+        [
+          "缓存读",
+          "$0.10"
+        ]
+      ],
+      "unit": "美元 / 百万 Token",
+      "note": "Anthropic 直连"
+    },
+    "claude-sonnet-5": {
+      "source": "cla",
+      "lines": [
+        [
+          "输入",
+          "$2.00"
+        ],
+        [
+          "输出",
+          "$10.00"
+        ],
+        [
+          "缓存读",
+          "$0.20"
+        ]
+      ],
+      "unit": "美元 / 百万 Token",
+      "note": "Anthropic 直连"
+    },
+    "claude-sonnet-4-6": {
+      "source": "cla",
+      "lines": [
+        [
+          "输入",
+          "$3.00"
+        ],
+        [
+          "输出",
+          "$15.00"
+        ],
+        [
+          "缓存读",
+          "$0.30"
+        ]
+      ],
+      "unit": "美元 / 百万 Token",
+      "note": "Anthropic 直连"
+    },
+    "claude-haiku-4-5": {
+      "source": "cla",
+      "lines": [
+        [
+          "输入",
+          "$1.00"
+        ],
+        [
+          "输出",
+          "$5.00"
+        ],
+        [
+          "缓存读",
+          "$0.10"
+        ]
+      ],
+      "unit": "美元 / 百万 Token",
+      "note": "Anthropic 直连"
+    },
+    "claude-haiku-5-5": {
+      "source": "cla",
+      "lines": [
+        [
+          "输入",
+          "$0.10 / $0.50"
+        ],
+        [
+          "输出",
+          "$0.50 / $2.50"
+        ],
+        [
+          "缓存读",
+          "$0.01 / $0.05"
+        ]
+      ],
+      "unit": "美元 / 百万 Token",
+      "note": "按输入 ≤100K / >100K"
+    },
+    "deepseek-flash": {
+      "source": "deep",
+      "lines": [
+        [
+          "输入",
+          "$0.15–0.30"
+        ],
+        [
+          "输出",
+          "$0.60–1.20"
+        ],
+        [
+          "缓存读",
+          "$0.003–0.006"
+        ]
+      ],
+      "unit": "美元 / 百万 Token",
+      "note": "闲时–峰时 · 官方 V4.1-Flash-1017"
+    },
+    "deepseek-v4-flash": {
+      "source": "deep",
+      "lines": [
+        [
+          "输入",
+          "$0.15–0.30"
+        ],
+        [
+          "输出",
+          "$0.60–1.20"
+        ],
+        [
+          "缓存读",
+          "$0.003–0.006"
+        ]
+      ],
+      "unit": "美元 / 百万 Token",
+      "note": "官网旧 ID 已转为 Flash；中转路由未核实"
+    },
+    "deepseek-v4-flash-vision-exp": {
+      "source": "deep",
+      "lines": [
+        [
+          "输入",
+          "$0.15–0.30"
+        ],
+        [
+          "输出",
+          "$0.60–1.20"
+        ],
+        [
+          "缓存读",
+          "$0.003–0.006"
+        ]
+      ],
+      "unit": "美元 / 百万 Token",
+      "note": "官网旧 ID 已转为 Flash；中转路由未核实"
+    },
+    "deepseek-v4.1-flash": {
+      "source": "deep",
+      "lines": [
+        [
+          "输入",
+          "$0.15–0.30"
+        ],
+        [
+          "输出",
+          "$0.60–1.20"
+        ],
+        [
+          "缓存读",
+          "$0.003–0.006"
+        ]
+      ],
+      "unit": "美元 / 百万 Token",
+      "note": "匹配官方模型版本；官网调用名为 deepseek-flash"
+    },
+    "deepseek-v4.1-flash-1017": {
+      "source": "deep",
+      "lines": [
+        [
+          "输入",
+          "$0.15–0.30"
+        ],
+        [
+          "输出",
+          "$0.60–1.20"
+        ],
+        [
+          "缓存读",
+          "$0.003–0.006"
+        ]
+      ],
+      "unit": "美元 / 百万 Token",
+      "note": "匹配官方模型版本；官网调用名为 deepseek-flash"
+    },
+    "deepseek-v4-pro": {
+      "source": "deep",
+      "lines": [
+        [
+          "输入",
+          "$0.66–1.32"
+        ],
+        [
+          "输出",
+          "$1.98–3.96"
+        ],
+        [
+          "缓存读",
+          "$0.022–0.044"
+        ]
+      ],
+      "unit": "美元 / 百万 Token",
+      "note": "闲时–峰时 · 以官方现行价表为准"
+    },
+    "grok-4.6": {
+      "source": "grok",
+      "lines": [
+        [
+          "输入",
+          "$2.00"
+        ],
+        [
+          "输出",
+          "$6.00"
+        ],
+        [
+          "缓存读",
+          "$0.50"
+        ]
+      ],
+      "unit": "美元 / 百万 Token",
+      "note": "全球端点 · <200K 输入；≥200K 为 $4/$12/$1"
+    },
+    "grok-4.7": {
+      "source": "grok",
+      "lines": [
+        [
+          "输入",
+          "$2.00"
+        ],
+        [
+          "输出",
+          "$6.00"
+        ],
+        [
+          "缓存读",
+          "$0.50"
+        ]
+      ],
+      "unit": "美元 / 百万 Token",
+      "note": "全球端点 · <200K 输入；≥200K 为 $4/$12/$1"
+    },
+    "glm-5.2": {
+      "source": "glm",
+      "lines": [
+        [
+          "输入",
+          "$1.40"
+        ],
+        [
+          "输出",
+          "$4.40"
+        ],
+        [
+          "缓存读",
+          "$0.26"
+        ]
+      ],
+      "unit": "美元 / 百万 Token",
+      "note": "Z.ai 国际 API"
+    },
+    "glm-5.3": {
+      "source": "glm",
+      "lines": [
+        [
+          "输入",
+          "$1.40"
+        ],
+        [
+          "输出",
+          "$4.40"
+        ],
+        [
+          "缓存读",
+          "$0.26"
+        ]
+      ],
+      "unit": "美元 / 百万 Token",
+      "note": "Z.ai 国际 API"
+    },
+    "glm-5.4": {
+      "source": "glm",
+      "lines": [
+        [
+          "输入",
+          "$1.40"
+        ],
+        [
+          "输出",
+          "$4.40"
+        ],
+        [
+          "缓存读",
+          "$0.26"
+        ]
+      ],
+      "unit": "美元 / 百万 Token",
+      "note": "Z.ai 国际 API"
+    },
+    "glm-5.3-flash": {
+      "source": "glm",
+      "lines": [
+        [
+          "输入",
+          "$0.15"
+        ],
+        [
+          "输出",
+          "$0.50"
+        ],
+        [
+          "缓存读",
+          "$0.03"
+        ]
+      ],
+      "unit": "美元 / 百万 Token",
+      "note": "Z.ai 国际 API"
+    },
+    "minimax-m4": {
+      "source": "mini",
+      "lines": [
+        [
+          "输入",
+          "$0.80"
+        ],
+        [
+          "输出",
+          "$3.10"
+        ],
+        [
+          "缓存读",
+          "$0.05"
+        ]
+      ],
+      "unit": "美元 / 百万 Token",
+      "note": "MiniMax 国际 API"
+    },
+    "qwen3.7-text-embedding": {
+      "source": "qwen",
+      "lines": [
+        [
+          "输入",
+          "¥0.50"
+        ]
+      ],
+      "unit": "人民币 / 百万输入 Token",
+      "note": "百炼北京 · 同步"
+    },
+    "qwen3.7-text-embedding-flash": {
+      "source": "qwen",
+      "lines": [
+        [
+          "输入",
+          "¥0.125"
+        ]
+      ],
+      "unit": "人民币 / 百万输入 Token",
+      "note": "百炼北京 · 同步"
+    },
+    "kimi-k3": {
+      "source": "kimi",
+      "lines": null,
+      "unit": null,
+      "note": "已核实型号，未核实公开报价金额"
+    },
+    "kimi-k3.1-pro": {
+      "source": "kimi",
+      "lines": null,
+      "unit": null,
+      "note": "已核实型号，未核实公开报价金额"
+    },
+    "mimo-v2.6-pro": {
+      "source": "mimo",
+      "lines": null,
+      "unit": null,
+      "note": "已核实型号，未核实公开报价金额"
+    },
+    "gemini-4-carbon-c": {
+      "source": "gc",
+      "lines": [
+        [
+          "输入",
+          "$4.00"
+        ],
+        [
+          "输出",
+          "$20.00"
+        ],
+        [
+          "缓存读",
+          "$0.20"
+        ]
+      ],
+      "unit": "美元 / 百万 Token",
+      "note": "Google Cloud 全球 · 基础型号，仅参考"
+    },
+    "gemini-4-carbon-high": {
+      "source": "gc",
+      "lines": [
+        [
+          "输入",
+          "$4.00"
+        ],
+        [
+          "输出",
+          "$20.00"
+        ],
+        [
+          "缓存读",
+          "$0.20"
+        ]
+      ],
+      "unit": "美元 / 百万 Token",
+      "note": "Google Cloud 全球 · 基础型号，仅参考"
+    },
+    "gemini-4-argon-c": {
+      "source": "gc",
+      "lines": [
+        [
+          "输入",
+          "$4.00"
+        ],
+        [
+          "输出",
+          "$20.00"
+        ],
+        [
+          "缓存读",
+          "$0.20"
+        ]
+      ],
+      "unit": "美元 / 百万 Token",
+      "note": "Google Cloud 全球 · 基础型号，仅参考"
+    },
+    "gemini-4-hydrogen-c": {
+      "source": "gc",
+      "lines": [
+        [
+          "输入",
+          "$1.50"
+        ],
+        [
+          "输出",
+          "$7.50"
+        ],
+        [
+          "缓存读",
+          "$0.075"
+        ]
+      ],
+      "unit": "美元 / 百万 Token",
+      "note": "Google Cloud 全球 · 基础型号，仅参考"
+    },
+    "gemini-4-hydrogen-high": {
+      "source": "gc",
+      "lines": [
+        [
+          "输入",
+          "$1.50"
+        ],
+        [
+          "输出",
+          "$7.50"
+        ],
+        [
+          "缓存读",
+          "$0.075"
+        ]
+      ],
+      "unit": "美元 / 百万 Token",
+      "note": "Google Cloud 全球 · 基础型号，仅参考"
+    },
+    "gemini-4-neon-c": {
+      "source": "gc",
+      "lines": [
+        [
+          "输入",
+          "$3.00"
+        ],
+        [
+          "输出",
+          "$15.00"
+        ],
+        [
+          "缓存读",
+          "$0.15"
+        ]
+      ],
+      "unit": "美元 / 百万 Token",
+      "note": "Google Cloud 全球 · 基础型号，仅参考"
+    },
+    "gemini-4-neon-high": {
+      "source": "gc",
+      "lines": [
+        [
+          "输入",
+          "$3.00"
+        ],
+        [
+          "输出",
+          "$15.00"
+        ],
+        [
+          "缓存读",
+          "$0.15"
+        ]
+      ],
+      "unit": "美元 / 百万 Token",
+      "note": "Google Cloud 全球 · 基础型号，仅参考"
+    },
+    "gemini-3.1-flash-lite-c": {
+      "source": "gc",
+      "lines": [
+        [
+          "输入",
+          "$0.25"
+        ],
+        [
+          "输出",
+          "$1.50"
+        ],
+        [
+          "缓存读",
+          "$0.025"
+        ]
+      ],
+      "unit": "美元 / 百万 Token",
+      "note": "Google Cloud 全球 · 基础型号，仅参考；输入为文本/图/视频"
+    },
+    "gemini-3.5-flash-lite-c": {
+      "source": "gc",
+      "lines": [
+        [
+          "输入",
+          "$0.30"
+        ],
+        [
+          "输出",
+          "$2.50"
+        ],
+        [
+          "缓存读",
+          "$0.03"
+        ]
+      ],
+      "unit": "美元 / 百万 Token",
+      "note": "Google Cloud 全球 · 基础型号，仅参考"
+    },
+    "gemini-3.6-flash-c": {
+      "source": "gc",
+      "lines": [
+        [
+          "输入",
+          "$1.50"
+        ],
+        [
+          "输出",
+          "$7.50"
+        ],
+        [
+          "缓存读",
+          "$0.15"
+        ]
+      ],
+      "unit": "美元 / 百万 Token",
+      "note": "Google Cloud 全球 · 基础型号，仅参考；未扣截至 12/31 的返还额度"
+    },
+    "gemini-3.8-flash-c": {
+      "source": "gc",
+      "lines": [
+        [
+          "输入",
+          "$1.50"
+        ],
+        [
+          "输出",
+          "$7.50"
+        ],
+        [
+          "缓存读",
+          "$0.15"
+        ]
+      ],
+      "unit": "美元 / 百万 Token",
+      "note": "Google Cloud 全球 · 基础型号，仅参考；未扣截至 12/31 的返还额度"
+    },
+    "gemini-3.1-pro-preview-c": {
+      "source": "ai",
+      "lines": [
+        [
+          "输入",
+          "$2.00"
+        ],
+        [
+          "输出",
+          "$12.00"
+        ],
+        [
+          "缓存读",
+          "$0.20"
+        ]
+      ],
+      "unit": "美元 / 百万 Token",
+      "note": "Gemini API 基础型号 · 输入 ≤200K；更长上下文另价"
+    },
+    "gemini-3-flash-c": {
+      "source": "gc",
+      "lines": null,
+      "unit": null,
+      "note": "未核实 -c 对应的官方版本"
+    },
+    "gemini-decision-1": {
+      "source": "gc",
+      "lines": null,
+      "unit": null,
+      "note": "未核实同名官方报价"
+    },
+    "gemini-3.1-flash-image-c": {
+      "source": "gc",
+      "lines": [
+        [
+          "输入",
+          "$0.50"
+        ],
+        [
+          "图像输出",
+          "$60.00"
+        ],
+        [
+          "文本输出",
+          "$3.00"
+        ]
+      ],
+      "unit": "美元 / 百万 Token",
+      "note": "Google Cloud 基础型号；搜索等附加费用未含"
+    },
+    "gemini-3.1-flash-image-search": {
+      "source": "gc",
+      "lines": [
+        [
+          "输入",
+          "$0.50"
+        ],
+        [
+          "图像输出",
+          "$60.00"
+        ],
+        [
+          "文本输出",
+          "$3.00"
+        ]
+      ],
+      "unit": "美元 / 百万 Token",
+      "note": "Google Cloud 基础型号；搜索等附加费用未含"
+    },
+    "gemini-3.1-flash-lite-image": {
+      "source": "gc",
+      "lines": [
+        [
+          "输入",
+          "$0.25"
+        ],
+        [
+          "图像输出",
+          "$30.00"
+        ],
+        [
+          "文本输出",
+          "$1.50"
+        ]
+      ],
+      "unit": "美元 / 百万 Token",
+      "note": "Google Cloud 全球"
+    },
+    "gemini-nano-banana-2.1": {
+      "source": "gc",
+      "lines": [
+        [
+          "输入",
+          "$1.50"
+        ],
+        [
+          "图像输出",
+          "$30.00"
+        ],
+        [
+          "文本输出",
+          "$7.50"
+        ]
+      ],
+      "unit": "美元 / 百万 Token",
+      "note": "Google Cloud 标准价；搜索等附加费用未含"
+    },
+    "gemini-nano-banana-2.1-search": {
+      "source": "gc",
+      "lines": [
+        [
+          "输入",
+          "$1.50"
+        ],
+        [
+          "图像输出",
+          "$30.00"
+        ],
+        [
+          "文本输出",
+          "$7.50"
+        ]
+      ],
+      "unit": "美元 / 百万 Token",
+      "note": "Google Cloud 标准价；搜索等附加费用未含"
+    },
+    "lyria-3-clip-preview": {
+      "source": "gc",
+      "lines": [
+        [
+          "30 秒片段",
+          "$0.04"
+        ]
+      ],
+      "unit": "美元 / 片段",
+      "note": "Google Cloud Lyria 3 名义参考"
+    },
+    "lyria-3-pro-preview": {
+      "source": "gc",
+      "lines": [
+        [
+          "完整曲目",
+          "$0.08"
+        ]
+      ],
+      "unit": "美元 / 曲",
+      "note": "Google Cloud Lyria 3 Pro 名义参考"
+    },
+    "lyria-3.5": {
+      "source": "ly35",
+      "lines": [
+        [
+          "完整曲目",
+          "$0.08"
+        ]
+      ],
+      "unit": "美元 / 曲",
+      "note": "Gemini API"
+    },
+    "nai-diffusion-3": {
+      "source": "novel",
+      "lines": null,
+      "unit": null,
+      "note": "NovelAI 按订阅及 Anlas 计费，非固定人民币/次"
+    },
+    "nai-diffusion-4-5-curated": {
+      "source": "novel",
+      "lines": null,
+      "unit": null,
+      "note": "NovelAI 按订阅及 Anlas 计费，非固定人民币/次"
+    },
+    "nai-diffusion-4-5-full": {
+      "source": "novel",
+      "lines": null,
+      "unit": null,
+      "note": "NovelAI 按订阅及 Anlas 计费，非固定人民币/次"
+    },
+    "nai-diffusion-4-curated-preview": {
+      "source": "novel",
+      "lines": null,
+      "unit": null,
+      "note": "NovelAI 按订阅及 Anlas 计费，非固定人民币/次"
+    },
+    "nai-diffusion-4-full": {
+      "source": "novel",
+      "lines": null,
+      "unit": null,
+      "note": "NovelAI 按订阅及 Anlas 计费，非固定人民币/次"
+    },
+    "nai-diffusion-5-curated": {
+      "source": "novel",
+      "lines": null,
+      "unit": null,
+      "note": "NovelAI 按订阅及 Anlas 计费，非固定人民币/次"
+    },
+    "nai-diffusion-5-full": {
+      "source": "novel",
+      "lines": null,
+      "unit": null,
+      "note": "NovelAI 按订阅及 Anlas 计费，非固定人民币/次"
+    },
+    "nai-diffusion-furry-3": {
+      "source": "novel",
+      "lines": null,
+      "unit": null,
+      "note": "NovelAI 按订阅及 Anlas 计费，非固定人民币/次"
+    },
+    "gemini-omni-1.2-flash": {
+      "source": "gc",
+      "lines": [
+        [
+          "输入",
+          "$1.50"
+        ],
+        [
+          "视频输出",
+          "$12.00"
+        ],
+        [
+          "文本输出",
+          "$9.00"
+        ]
+      ],
+      "unit": "美元 / 百万 Token",
+      "note": "Google Cloud 基础型号 · 视频另按输出分辨率折算"
+    },
+    "omni-1.1-flash": {
+      "source": "gc",
+      "lines": [
+        [
+          "输入",
+          "$1.50"
+        ],
+        [
+          "视频输出",
+          "$17.50"
+        ],
+        [
+          "文本输出",
+          "$9.00"
+        ]
+      ],
+      "unit": "美元 / 百万 Token",
+      "note": "Google Cloud 基础型号 · 视频另按输出分辨率折算"
+    },
+    "omni-1.2-flash": {
+      "source": "gc",
+      "lines": [
+        [
+          "输入",
+          "$1.50"
+        ],
+        [
+          "视频输出",
+          "$12.00"
+        ],
+        [
+          "文本输出",
+          "$9.00"
+        ]
+      ],
+      "unit": "美元 / 百万 Token",
+      "note": "Google Cloud 基础型号 · 视频另按输出分辨率折算"
+    },
+    "omni-1.2-flash-360p": {
+      "source": "gc",
+      "lines": [
+        [
+          "360p 视频输出",
+          "≈ $0.023"
+        ]
+      ],
+      "unit": "美元 / 秒（输出）",
+      "note": "Omni 1.2 基础型号 · 不含输入、非/条"
+    },
+    "omni-1.2-flash-720p": {
+      "source": "gc",
+      "lines": [
+        [
+          "720p 视频输出",
+          "≈ $0.070"
+        ]
+      ],
+      "unit": "美元 / 秒（输出）",
+      "note": "Omni 1.2 基础型号 · 不含输入、非/条"
+    },
+    "omni-1.2-flash-1080p": {
+      "source": "gc",
+      "lines": [
+        [
+          "1080p 视频输出",
+          "≈ $0.104"
+        ]
+      ],
+      "unit": "美元 / 秒（输出）",
+      "note": "Omni 1.2 基础型号 · 不含输入、非/条"
+    },
+    "omni-1.2-flash-4k": {
+      "source": "gc",
+      "lines": [
+        [
+          "4K 视频输出",
+          "≈ $0.209"
+        ]
+      ],
+      "unit": "美元 / 秒（输出）",
+      "note": "Omni 1.2 基础型号 · 不含输入、非/条"
+    },
+    "omni-1.2-flash-1k": {
+      "source": "gc",
+      "lines": null,
+      "unit": null,
+      "note": "未核实中转 1K 对应的官方输出规格"
+    },
+    "veo-3.1-lite-1k": {
+      "source": "gc",
+      "lines": null,
+      "unit": null,
+      "note": "未核实该 Lite 输出规格的官方价格"
+    },
+    "veo-3.1-lite-4k": {
+      "source": "video",
+      "note": "Gemini API 的 Lite 不支持 4K；不按同名估价"
+    },
+    "veo-3.1-quality": {
+      "source": "video",
+      "lines": [
+        [
+          "720p / 1080p",
+          "$0.40"
+        ],
+        [
+          "4K",
+          "$0.60"
+        ]
+      ],
+      "unit": "美元 / 秒（非/条）",
+      "note": "Gemini API Standard 参考 · 含音频"
+    },
+    "veo-3.1-fast": {
+      "source": "video",
+      "lines": [
+        [
+          "720p",
+          "$0.10"
+        ],
+        [
+          "1080p",
+          "$0.12"
+        ],
+        [
+          "4K",
+          "$0.30"
+        ]
+      ],
+      "unit": "美元 / 秒（非/条）",
+      "note": "Gemini API · 含音频"
+    },
+    "veo-3.1-lite": {
+      "source": "video",
+      "lines": [
+        [
+          "720p",
+          "$0.05"
+        ],
+        [
+          "1080p",
+          "$0.08"
+        ]
+      ],
+      "unit": "美元 / 秒（非/条）",
+      "note": "Gemini API · 含音频"
+    },
+    "veo-3.1-lite-720p": {
+      "source": "video",
+      "lines": [
+        [
+          "720p",
+          "$0.05"
+        ]
+      ],
+      "unit": "美元 / 秒（非/条）",
+      "note": "Gemini API 规格参考 · 含音频"
+    },
+    "veo-3.1-lite-1080p": {
+      "source": "video",
+      "lines": [
+        [
+          "1080p",
+          "$0.08"
+        ]
+      ],
+      "unit": "美元 / 秒（非/条）",
+      "note": "Gemini API 规格参考 · 含音频"
+    }
+  },
+  "exact": {
+    "Google": {
+      "gemini-4-carbon": {
+        "media": "text",
+        "aliases": [
+          "google/gemini-4-carbon"
+        ],
+        "url": "https://aistudio.google.com/docs/pricing#gemini-4-carbon",
+        "checkedOn": "2026-12-10",
+        "unit": "美元 / 百万 Token",
+        "lines": [
+          [
+            "输入",
+            "$4.00"
+          ],
+          [
+            "输出",
+            "$20.00"
+          ],
+          [
+            "缓存读",
+            "$0.20"
+          ]
+        ],
+        "note": "Gemini Developer API · Standard；仅隐式缓存，工具调用另计"
+      },
+      "gemini-4-neon": {
+        "media": "text",
+        "aliases": [
+          "google/gemini-4-neon"
+        ],
+        "url": "https://aistudio.google.com/docs/pricing#gemini-4-neon",
+        "checkedOn": "2026-12-10",
+        "unit": "美元 / 百万 Token",
+        "lines": [
+          [
+            "输入",
+            "$3.00"
+          ],
+          [
+            "输出",
+            "$15.00"
+          ],
+          [
+            "缓存读",
+            "$0.15"
+          ]
+        ],
+        "note": "Gemini Developer API · Standard；仅隐式缓存，工具调用另计"
+      }
+    }
+  }
+}

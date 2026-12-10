@@ -37,7 +37,7 @@ function updateVendor(v){
 '''+s[b:]
     a=s.index("get('asof').textContent=data.asOf;")
     b=s.index('function buttons',a)
-    s=s[:a]+'''const qianNotice=get('station-notice').innerHTML,qianOfficial=get('station-official').innerHTML;
+    s=s[:a]+'''const qianNotice=get('station-notice').innerHTML;
 const fmt=new Intl.NumberFormat('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:12});
 function venueMoney(p,c){
  if(p===null||p===undefined||p===''||!Number.isFinite(Number(p))||Number(p)<0)return '—';
@@ -64,8 +64,7 @@ function onStation(info,list,stationOptions={}){
  get('q').value=stationOptions.query||'';get('all-versions').checked=false;openedFolds.clear();
  get('station-title').textContent=info?.name||'千千叶';
  get('station-notice').innerHTML=qian?qianNotice:esc(info.note)+' '+link(info.source,'源站定价 ↗');
- get('station-official').innerHTML=qian?qianOfficial:'官方价格仅显示已核对的匹配报价；站方转列的公开基准单独标注，不代表实付。';
- if(qian)get('official-date').textContent=official.asOf;
+ get('station-official').textContent='官方价为厂商公开 API 报价，与本站报价分开显示。— 表示未核实匹配报价，不代表免费。'+(qian?' 站内 ¥1 = $1 额度不是汇率。':'');
  get('asof').textContent=data.asOf;
  get('totals').textContent=(qian?data.models.length:new Set(data.models.map(m=>m.name)).size)+' 个模型 / '+groups.length+' 个分组';
  drawVendors();
@@ -93,12 +92,21 @@ function makePlacements(){return data.models.flatMap'''+s[b+len('const placement
     one("get('q').value='';render();get('q').focus()", "updateVendor('');typeChanged('');drawVendors();get('q').value='';render();get('q').focus()")
     one("没有匹配的模型，请调整筛选或搜索词。", "当前站点无匹配模型。保留厂商筛选，可切换站点或清除筛选。")
     one("if(q&&!p.search.includes(q))continue;","if(q&&!q.split(/\\s+/).every(w=>p.search.includes(w)))continue;")
-    one("function officialCell(m){","""function officialCell(m){
- if(m.quote?.ref){
+    one("function officialCell(m){","""function officialEntry(m){
+ const byVendor=Object.hasOwn(official.exact||{},m.vendor)?official.exact[m.vendor]:null;
+ const exact=byVendor&&Object.hasOwn(byVendor,m.name)?byVendor[m.name]:null;
+ if(exact&&exact.media===m.media)return exact;
+ return !m.quote?.ref&&Object.hasOwn(official.models,m.name)?official.models[m.name]:null;
+}
+function officialCell(m){""")
+    one("const p=Object.hasOwn(official.models,m.name)?official.models[m.name]:null;", """const p=officialEntry(m);
+ if(!p?.lines?.length&&m.quote?.ref){
   const r=m.quote;
-  return '<td class="official-price"><strong>'+esc(r.ref)+'</strong><div class="official-meta">站方列出的官方基准 · '+esc(r.basis)+' · '+link(r.link||station.source,'来源 ↗')+'</div></td>';
- }
-""")
+  return '<td class="official-price"><strong>'+esc(r.ref)+'</strong><div class="official-meta">站方列出的参考基准 · '+esc(r.basis)+' · '+link(r.link||station.source,'来源 ↗')+'</div></td>';
+ }""")
+    one("if(!p)return '<td class=\"official-price official-empty\">未核实同名官方报价</td>';", """if(!p?.lines?.length)return '<td class="official-price official-empty"><span aria-label="未核实官方报价" title="'+esc(p?.note||'未核实与此模型匹配的官方报价')+'">—</span></td>';""")
+    one("const url=official.sources[p.source]", "const url=p.url||official.sources[p.source]")
+    one("""esc(p.note),cite""", """esc(p.note),esc(p.checkedOn?'核价 '+p.checkedOn:''),cite""")
     one("function row(m,legacy,control='',groupPrices){","""function stationPrice(r,token){
  const cell=(inside)=>'<td class="price">'+inside+'</td>';
  if(token)return [0,1,2].map(i=>cell(r.tiers?.length?r.tiers.map(t=>'<span class="price-tier">'+(t.label?'<span class="tier-label">'+esc(t.label)+'</span>':'')+'<span class="tier-amount">'+venueMoney(t.p[i],r.currency)+'</span></span>').join(''):(i===0?(r.ref?'仅相对折扣':'未公开'):'—'))).join('');
@@ -121,7 +129,7 @@ function row(m,legacy,control='',groupPrices){""")
     # Same label appears once on narrow screens and once in the desktop billing column.
     assert s.count("esc(kinds[m.kind]||m.kind)")==2
     s=s.replace("esc(kinds[m.kind]||m.kind)", "esc(m.media==='video'?'视频':m.media==='image'?'生图':kinds[m.kind]||m.kind)")
-    one("const prices=ms.map(m=>official.models[m.name])","const prices=ms.filter(m=>!m.quote?.ref).map(m=>official.models[m.name])")
+    one("const prices=ms.map(m=>official.models[m.name])","const prices=ms.map(officialEntry)")
     one("const groupPrices=groupPriceInfo.groups[section], standLabel=groupPrices?'千千叶分组价':'千千叶标准价';", """const groupPrices=station?null:groupPriceInfo.groups[section], standLabel=station?esc(station.name+' 报价'):groupPrices?'千千叶分组价':'千千叶标准价';
 const priceUnit=station?[...new Set(ms.map(m=>m.quote?.basis).filter(Boolean))].join(' · '):(token?unit:kind==='request'?'每次':'每条视频');""")
     assert s.count("+unit+'</span></th>'")==2
