@@ -1,0 +1,67 @@
+{
+  "sources": {
+    "fireworks": {
+      "name": "Fireworks AI",
+      "source": "https://fireworks.ai/pricing",
+      "asOf": "2026-12-10 16:03 +08:00",
+      "models": 2,
+      "note": "只列公开定价表与精确型号页一致的 Serverless 标准美元 Token 价。其他服务档位、地域、训练和促销不混入。"
+    }
+  },
+  "rows": [
+    {
+      "origin": "fireworks",
+      "id": "kimi-k3.1-pro",
+      "modelId": "accounts/fireworks/models/kimi-k3p1-pro",
+      "vendor": "Moonshot",
+      "kind": "token",
+      "media": "text",
+      "currency": "USD",
+      "basis": "百万 Token",
+      "group": "Serverless · 标准",
+      "tiers": [
+        {
+          "label": "",
+          "p": [
+            "2",
+            "10",
+            "0.2",
+            null
+          ],
+          "extra": {}
+        }
+      ],
+      "link": "https://fireworks.ai/models/fireworks/kimi-k3p1-pro",
+      "notes": [
+        "标准 Token 价；不含 Priority、Fast、Ultra-fast、Flex、Spot、美国专属或专用部署；缓存写入未公开，未验证实扣。支持图片输入不等于生图。"
+      ]
+    },
+    {
+      "origin": "fireworks",
+      "id": "glm-5.3-flash",
+      "modelId": "accounts/fireworks/models/glm-5p3-flash",
+      "vendor": "智谱",
+      "kind": "token",
+      "media": "text",
+      "currency": "USD",
+      "basis": "百万 Token",
+      "group": "Serverless · 标准",
+      "tiers": [
+        {
+          "label": "",
+          "p": [
+            "0.15",
+            "0.5",
+            "0.03",
+            null
+          ],
+          "extra": {}
+        }
+      ],
+      "link": "https://fireworks.ai/models/fireworks/glm-5p3-flash",
+      "notes": [
+        "标准 Token 价；不含 Priority、Fast、Ultra-fast、Flex、Spot、美国专属或专用部署；缓存写入未公开，未验证实扣。支持图片输入不等于生图。"
+      ]
+    }
+  ]
+}

@@ -58,6 +58,18 @@ with sync_playwright() as pw:
     for price in prices: expect(row).to_contain_text(price)
    expect(grid).not_to_contain_text('qwen4-max')
    expect(kind('image')).to_be_disabled()
+  if 'fireworks' in x['sources']:
+   site('fireworks').click()
+   expect(kind('image')).to_be_disabled()
+   expect(grid.locator('tr[data-model]')).to_have_count(2)
+   for name, prices in {'kimi-k3p1-pro': ('US$2.00','US$10.00','US$0.20'),
+                        'glm-5p3-flash': ('US$0.15','US$0.50','US$0.03')}.items():
+    row=grid.locator('tr[data-model]').filter(has_text=name)
+    for i,price in enumerate(prices): expect(row.locator('td.price').nth(i)).to_contain_text(price)
+   chip('Moonshot').click()
+   expect(grid.locator('tr[data-model]')).to_have_count(1)
+   expect(grid).to_contain_text('accounts/fireworks/models/kimi-k3p1-pro')
+   chip('Moonshot').click()
   page.goto(url+'?view=aihubmix&vendor=Google&type=text')
   expect(chip('Google')).to_have_attribute('aria-pressed','true')
   expect(kind('text')).to_have_attribute('aria-pressed','true')
