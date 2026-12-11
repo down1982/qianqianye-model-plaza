@@ -1,0 +1,69 @@
+{
+  "sources": {
+    "groq": {
+      "name": "GroqCloud",
+      "source": "https://console.groq.com/docs/models",
+      "asOf": "2026-12-11T19:01:00+08:00",
+      "models": 2,
+      "note": "公开 Production Models 表和各型号卡交叉核价。"
+    }
+  },
+  "rows": [
+    {
+      "origin": "groq",
+      "id": "openai/gpt-oss-120b",
+      "modelId": "openai/gpt-oss-120b",
+      "vendor": "OpenAI",
+      "kind": "token",
+      "media": "text",
+      "currency": "USD",
+      "basis": "百万 Token",
+      "group": "标准同步 API",
+      "tiers": [
+        {
+          "label": "",
+          "p": [
+            "0.33",
+            "0.71",
+            "0.17",
+            null
+          ],
+          "extra": {}
+        }
+      ],
+      "link": "https://console.groq.com/docs/model/openai/gpt-oss-120b",
+      "notes": [
+        "公开标准同步 API 报价；不包含 Batch、Flex、专享容量或额外工具费用。",
+        "缓存读取仅在命中时计价，以型号卡 Cached Input 的明示单价为准。"
+      ]
+    },
+    {
+      "origin": "groq",
+      "id": "openai/gpt-oss-20b",
+      "modelId": "openai/gpt-oss-20b",
+      "vendor": "OpenAI",
+      "kind": "token",
+      "media": "text",
+      "currency": "USD",
+      "basis": "百万 Token",
+      "group": "标准同步 API",
+      "tiers": [
+        {
+          "label": "",
+          "p": [
+            "0.17",
+            "0.36",
+            "0.09",
+            null
+          ],
+          "extra": {}
+        }
+      ],
+      "link": "https://console.groq.com/docs/model/openai/gpt-oss-20b",
+      "notes": [
+        "公开标准同步 API 报价；不包含 Batch、Flex、专享容量或额外工具费用。",
+        "缓存读取仅在命中时计价，以型号卡 Cached Input 的明示单价为准。"
+      ]
+    }
+  ]
+}

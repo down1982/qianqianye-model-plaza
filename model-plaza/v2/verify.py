@@ -44,6 +44,16 @@ with sync_playwright() as pw:
    expect(site(k)).to_have_attribute('aria-current','true')
    expect(page.locator('#vendor button')).to_have_count(11)
    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
+  if 'groq' in x['sources']:
+   site('groq').click()
+   expect(grid.locator('tr[data-model]')).to_have_count(2)
+   expect(kind('image')).to_be_disabled()
+   for suffix,prices in (('120b',('US$0.33','US$0.71','US$0.17')),('20b',('US$0.17','US$0.36','US$0.09'))):
+    row=grid.locator('tr[data-model]').filter(has_text=re.compile('gpt-oss-'+suffix,re.I))
+    expect(row).to_have_count(1)
+    for price in prices: expect(row).to_contain_text(price)
+   page.reload(wait_until='domcontentloaded')
+   expect(site('groq')).to_have_attribute('aria-current','true')
   if 'together' in x['sources']:
    site('together').click()
    expect(grid.locator('tr[data-model]')).to_have_count(5)
