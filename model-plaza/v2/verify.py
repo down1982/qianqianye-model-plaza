@@ -70,6 +70,24 @@ with sync_playwright() as pw:
    expect(grid.locator('tr[data-model]')).to_have_count(1)
    expect(grid).to_contain_text('accounts/fireworks/models/kimi-k3p1-pro')
    chip('Moonshot').click()
+  if 'sambanova' in x['sources']:
+   site('sambanova').click()
+   expect(kind('image')).to_be_disabled()
+   expect(grid.locator('tr[data-model]')).to_have_count(4)
+   for ident, prices in {
+    'GLM-5.3': ('US$2.80','US$8.80'),
+    'MiniMax-M3.1-Flash': ('US$0.30','US$1.20'),
+    'gemma-4-31B-it': ('US$0.38','US$1.15'),
+    'gpt-oss-120b': ('US$0.22','US$0.59'),
+   }.items():
+    row=grid.locator('tr[data-model]').filter(has_text=ident.lower())
+    for i,price in enumerate(prices): expect(row.locator('td.price').nth(i)).to_contain_text(price)
+    expect(row.locator('td.price').nth(2)).to_have_text('—')
+   chip('MiniMax').click(); chip('智谱').click()
+   expect(grid.locator('tr[data-model]')).to_have_count(2)
+   page.reload()
+   expect(grid.locator('tr[data-model]')).to_have_count(2)
+   chip('MiniMax').click(); chip('智谱').click()
   if 'nebius' in x['sources']:
    site('nebius').click()
    expect(kind('image')).to_be_disabled()

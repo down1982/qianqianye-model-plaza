@@ -1,0 +1,123 @@
+{
+  "sources": {
+    "sambanova": {
+      "name": "SambaNova",
+      "source": "https://cloud.sambanova.ai/plans/pricing",
+      "asOf": "2026-12-11T11:58:53Z",
+      "models": 4,
+      "note": "官方公开价与在售模型 ID 逐项核对；不把缓存或多模态输入计费细节当作已知。"
+    }
+  },
+  "rows": [
+    {
+      "origin": "sambanova",
+      "id": "glm-5.3",
+      "modelId": "GLM-5.3",
+      "vendor": "智谱",
+      "kind": "token",
+      "media": "text",
+      "currency": "USD",
+      "basis": "百万 Token",
+      "group": "公开按量",
+      "tiers": [
+        {
+          "label": "",
+          "p": [
+            "2.80",
+            "8.80",
+            null,
+            null
+          ],
+          "extra": {}
+        }
+      ],
+      "link": "https://cloud.sambanova.ai/plans/pricing",
+      "notes": [
+        "常规公开标价：USD／百万 Token；缓存栏未明确标注倍率，暂不计入；未用账户实际扣费验证。"
+      ]
+    },
+    {
+      "origin": "sambanova",
+      "id": "minimax-m3.1-flash",
+      "modelId": "MiniMax-M3.1-Flash",
+      "vendor": "MiniMax",
+      "kind": "token",
+      "media": "text",
+      "currency": "USD",
+      "basis": "百万 Token",
+      "group": "公开按量",
+      "tiers": [
+        {
+          "label": "",
+          "p": [
+            "0.30",
+            "1.20",
+            null,
+            null
+          ],
+          "extra": {}
+        }
+      ],
+      "link": "https://cloud.sambanova.ai/plans/pricing",
+      "notes": [
+        "常规公开标价：USD／百万 Token；缓存栏未明确标注倍率，暂不计入；未用账户实际扣费验证。",
+        "多模态输入、文本输出；只对比文本报价，不按生图或视频报价。"
+      ]
+    },
+    {
+      "origin": "sambanova",
+      "id": "gemma-4-31b-it",
+      "modelId": "gemma-4-31B-it",
+      "vendor": "Google",
+      "kind": "token",
+      "media": "text",
+      "currency": "USD",
+      "basis": "百万 Token",
+      "group": "公开按量",
+      "tiers": [
+        {
+          "label": "",
+          "p": [
+            "0.38",
+            "1.15",
+            null,
+            null
+          ],
+          "extra": {}
+        }
+      ],
+      "link": "https://cloud.sambanova.ai/plans/pricing",
+      "notes": [
+        "常规公开标价：USD／百万 Token；缓存栏未明确标注倍率，暂不计入；未用账户实际扣费验证。",
+        "多模态输入、文本输出；只对比文本报价，不按生图或视频报价。"
+      ]
+    },
+    {
+      "origin": "sambanova",
+      "id": "gpt-oss-120b",
+      "modelId": "gpt-oss-120b",
+      "vendor": "OpenAI",
+      "kind": "token",
+      "media": "text",
+      "currency": "USD",
+      "basis": "百万 Token",
+      "group": "公开按量",
+      "tiers": [
+        {
+          "label": "",
+          "p": [
+            "0.22",
+            "0.59",
+            null,
+            null
+          ],
+          "extra": {}
+        }
+      ],
+      "link": "https://cloud.sambanova.ai/plans/pricing",
+      "notes": [
+        "常规公开标价：USD／百万 Token；缓存栏未明确标注倍率，暂不计入；未用账户实际扣费验证。"
+      ]
+    }
+  ]
+}
