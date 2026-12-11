@@ -70,6 +70,24 @@ with sync_playwright() as pw:
    expect(grid.locator('tr[data-model]')).to_have_count(1)
    expect(grid).to_contain_text('accounts/fireworks/models/kimi-k3p1-pro')
    chip('Moonshot').click()
+  if 'nebius' in x['sources']:
+   site('nebius').click()
+   expect(kind('image')).to_be_disabled()
+   expect(grid.locator('tr[data-model]')).to_have_count(3)
+   for ident, prices in {
+    'zai-org/GLM-5.4': ('US$1.40','US$4.40','US$0.26'),
+    'moonshotai/Kimi-K3.1-Pro': ('US$2.00','US$10.00','US$0.20'),
+    'deepseek-ai/DeepSeek-V4.1-Flash-1017': ('US$0.30','US$1.20','US$0.006'),
+   }.items():
+    row=grid.locator('tr[data-model]').filter(has_text=ident)
+    for i,price in enumerate(prices): expect(row.locator('td.price').nth(i)).to_contain_text(price)
+    expect(row).to_contain_text('不含 Fast、独享部署或账户折扣')
+   chip('智谱').click(); chip('Moonshot').click()
+   expect(grid.locator('tr[data-model]')).to_have_count(2)
+   expect(grid).not_to_contain_text('deepseek-ai/DeepSeek-V4.1-Flash-1017')
+   page.reload()
+   expect(grid.locator('tr[data-model]')).to_have_count(2)
+   chip('智谱').click(); chip('Moonshot').click()
   if 'chutes' in x['sources']:
    site('chutes').click()
    expect(kind('image')).to_be_disabled()

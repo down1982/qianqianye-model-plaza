@@ -1,0 +1,94 @@
+{
+  "sources": {
+    "nebius": {
+      "name": "Nebius Token Factory",
+      "source": "https://nebius.com/token-factory/models",
+      "asOf": "2026-12-11 09:00 CST",
+      "models": 3,
+      "note": "公共端点价格与 Base 档同页明示数值一致；三条精确模型 ID 已核查 12 月停用通知。"
+    }
+  },
+  "rows": [
+    {
+      "origin": "nebius",
+      "id": "glm-5.4",
+      "modelId": "zai-org/GLM-5.4",
+      "vendor": "智谱",
+      "kind": "token",
+      "media": "text",
+      "currency": "USD",
+      "basis": "百万 Token",
+      "group": "公开端点 · Base",
+      "tiers": [
+        {
+          "label": "",
+          "p": [
+            "1.40",
+            "4.40",
+            "0.26",
+            null
+          ],
+          "extra": {}
+        }
+      ],
+      "link": "https://nebius.com/models/zai-org/GLM-5.4",
+      "notes": [
+        "仅公共端点 Base 公开报价；缓存读为已缓存输入，不含 Fast、独享部署或账户折扣。未测实际扣费。"
+      ]
+    },
+    {
+      "origin": "nebius",
+      "id": "kimi-k3.1-pro",
+      "modelId": "moonshotai/Kimi-K3.1-Pro",
+      "vendor": "Moonshot",
+      "kind": "token",
+      "media": "text",
+      "currency": "USD",
+      "basis": "百万 Token",
+      "group": "公开端点 · Base",
+      "tiers": [
+        {
+          "label": "",
+          "p": [
+            "2.00",
+            "10.00",
+            "0.20",
+            null
+          ],
+          "extra": {}
+        }
+      ],
+      "link": "https://nebius.com/models/moonshotai/Kimi-K3.1-Pro",
+      "notes": [
+        "仅公共端点 Base 公开报价；缓存读为已缓存输入，不含 Fast、独享部署或账户折扣。未测实际扣费。"
+      ]
+    },
+    {
+      "origin": "nebius",
+      "id": "deepseek-v4.1-flash-1017",
+      "modelId": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "vendor": "DeepSeek",
+      "kind": "token",
+      "media": "text",
+      "currency": "USD",
+      "basis": "百万 Token",
+      "group": "公开端点 · Base",
+      "tiers": [
+        {
+          "label": "",
+          "p": [
+            "0.30",
+            "1.20",
+            "0.006",
+            null
+          ],
+          "extra": {}
+        }
+      ],
+      "link": "https://nebius.com/models/deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "notes": [
+        "仅公共端点 Base 公开报价；缓存读为已缓存输入，不含 Fast、独享部署或账户折扣。未测实际扣费。"
+      ]
+    }
+  ]
+}
