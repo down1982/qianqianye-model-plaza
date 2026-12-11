@@ -3,9 +3,9 @@
     "sambanova": {
       "name": "SambaNova",
       "source": "https://cloud.sambanova.ai/plans/pricing",
-      "asOf": "2026-12-11T11:58:53Z",
+      "asOf": "2026-12-11T16:00:00+08:00",
       "models": 4,
-      "note": "官方公开价与在售模型 ID 逐项核对；不把缓存或多模态输入计费细节当作已知。"
+      "note": "官方公开价与在售模型 ID 逐项核对；缓存读仅收双源一致项；不推断缓存写入或多模态输入价格。"
     }
   },
   "rows": [
@@ -25,7 +25,7 @@
           "p": [
             "2.80",
             "8.80",
-            null,
+            "0.14",
             null
           ],
           "extra": {}
@@ -33,7 +33,8 @@
       ],
       "link": "https://cloud.sambanova.ai/plans/pricing",
       "notes": [
-        "常规公开标价：USD／百万 Token；缓存栏未明确标注倍率，暂不计入；未用账户实际扣费验证。"
+        "常规公开标价：USD／百万 Token；未用账户实际扣费验证。",
+        "缓存读取由公开 API 单 Token 值和官方价目表交叉核对；缓存写入未报价。"
       ]
     },
     {
@@ -52,7 +53,7 @@
           "p": [
             "0.30",
             "1.20",
-            null,
+            "0.03",
             null
           ],
           "extra": {}
@@ -60,7 +61,8 @@
       ],
       "link": "https://cloud.sambanova.ai/plans/pricing",
       "notes": [
-        "常规公开标价：USD／百万 Token；缓存栏未明确标注倍率，暂不计入；未用账户实际扣费验证。",
+        "常规公开标价：USD／百万 Token；未用账户实际扣费验证。",
+        "缓存读取由公开 API 单 Token 值和官方价目表交叉核对；缓存写入未报价。",
         "多模态输入、文本输出；只对比文本报价，不按生图或视频报价。"
       ]
     },
@@ -88,7 +90,7 @@
       ],
       "link": "https://cloud.sambanova.ai/plans/pricing",
       "notes": [
-        "常规公开标价：USD／百万 Token；缓存栏未明确标注倍率，暂不计入；未用账户实际扣费验证。",
+        "常规公开标价：USD／百万 Token；未用账户实际扣费验证。",
         "多模态输入、文本输出；只对比文本报价，不按生图或视频报价。"
       ]
     },
@@ -116,7 +118,7 @@
       ],
       "link": "https://cloud.sambanova.ai/plans/pricing",
       "notes": [
-        "常规公开标价：USD／百万 Token；缓存栏未明确标注倍率，暂不计入；未用账户实际扣费验证。"
+        "常规公开标价：USD／百万 Token；未用账户实际扣费验证。"
       ]
     }
   ]

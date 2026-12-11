@@ -82,12 +82,25 @@ with sync_playwright() as pw:
    }.items():
     row=grid.locator('tr[data-model]').filter(has_text=ident.lower())
     for i,price in enumerate(prices): expect(row.locator('td.price').nth(i)).to_contain_text(price)
-    expect(row.locator('td.price').nth(2)).to_have_text('—')
+    expect(row.locator('td.price').nth(2)).to_have_text({'GLM-5.3':'US$0.14','MiniMax-M3.1-Flash':'US$0.03'}.get(ident,'—'))
    chip('MiniMax').click(); chip('智谱').click()
    expect(grid.locator('tr[data-model]')).to_have_count(2)
    page.reload()
    expect(grid.locator('tr[data-model]')).to_have_count(2)
    chip('MiniMax').click(); chip('智谱').click()
+  if 'cerebras' in x['sources']:
+   site('cerebras').click()
+   expect(kind('image')).to_be_disabled()
+   expect(grid.locator('tr[data-model]')).to_have_count(2)
+   for ident, ps in {'gpt-oss-120b': ('US$0.35','US$0.75','—'), 'qwen-3.8-27b': ('US$0.99','US$1.49','—')}.items():
+    row=grid.locator('tr[data-model]').filter(has_text=ident)
+    for i, price in enumerate(ps): expect(row.locator('td.price').nth(i)).to_have_text(price)
+    expect(row).to_contain_text('Developer Tier')
+   chip('阿里巴巴').click()
+   expect(grid.locator('tr[data-model]')).to_have_count(1)
+   page.reload()
+   expect(grid.locator('tr[data-model]')).to_have_count(1)
+   chip('阿里巴巴').click()
   if 'nebius' in x['sources']:
    site('nebius').click()
    expect(kind('image')).to_be_disabled()

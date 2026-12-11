@@ -1,0 +1,67 @@
+{
+  "sources": {
+    "cerebras": {
+      "name": "Cerebras",
+      "source": "https://www.cerebras.ai/pricing",
+      "asOf": "2026-12-11T16:00:00+08:00",
+      "models": 2,
+      "note": "公开 Developer Tier 标价；以官方 Shared Inference 型号目录交叉核对。"
+    }
+  },
+  "rows": [
+    {
+      "origin": "cerebras",
+      "id": "gpt-oss-120b",
+      "modelId": "gpt-oss-120b",
+      "vendor": "OpenAI",
+      "kind": "token",
+      "media": "text",
+      "currency": "USD",
+      "basis": "百万 Token",
+      "group": "Developer Tier",
+      "tiers": [
+        {
+          "label": "",
+          "p": [
+            "0.35",
+            "0.75",
+            null,
+            null
+          ],
+          "extra": {}
+        }
+      ],
+      "link": "https://www.cerebras.ai/pricing",
+      "notes": [
+        "公开 Developer Tier：用于开发、评估和实验，非生产 SLA；仅列文本输入及输出，不包含赠金、专享部署或未公布的缓存单价。"
+      ]
+    },
+    {
+      "origin": "cerebras",
+      "id": "qwen-3.8-27b",
+      "modelId": "qwen-3.8-27b",
+      "vendor": "阿里巴巴",
+      "kind": "token",
+      "media": "text",
+      "currency": "USD",
+      "basis": "百万 Token",
+      "group": "Developer Tier",
+      "tiers": [
+        {
+          "label": "",
+          "p": [
+            "0.99",
+            "1.49",
+            null,
+            null
+          ],
+          "extra": {}
+        }
+      ],
+      "link": "https://www.cerebras.ai/pricing",
+      "notes": [
+        "公开 Developer Tier：用于开发、评估和实验，非生产 SLA；仅列文本输入及输出，不包含赠金、专享部署或未公布的缓存单价。"
+      ]
+    }
+  ]
+}
