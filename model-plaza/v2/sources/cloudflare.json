@@ -1,0 +1,105 @@
+{
+  "sources": {
+    "cloudflare": {
+      "name": "Cloudflare AI Gateway",
+      "source": "https://developers.cloudflare.com/ai-gateway/features/unified-billing/",
+      "asOf": "2026-12-12T08:59:26+08:00",
+      "models": 3,
+      "note": "仅 Cloudflare 托管统一账单，不含自带密钥、Workers AI 或企业协议价。下表为推理扣额；自助预充另收 5%（付 US$105 得 US$100 额度），未加到 Token 栏。"
+    }
+  },
+  "rows": [
+    {
+      "origin": "cloudflare",
+      "id": "anthropic/claude-fable-5.2",
+      "modelId": "anthropic/claude-fable-5.2",
+      "vendor": "Anthropic",
+      "kind": "token",
+      "media": "text",
+      "currency": "USD",
+      "basis": "百万 Token",
+      "group": "Unified Billing · anthropic",
+      "tiers": [
+        {
+          "label": "",
+          "p": [
+            "8.00",
+            "40.00",
+            "0.20",
+            "10.00"
+          ],
+          "extra": {}
+        }
+      ],
+      "notes": [
+        "缓存写入为该路由公开单价，未在此型号卡确认保留期。"
+      ],
+      "link": "https://developers.cloudflare.com/ai/models/anthropic/claude-fable-5.2/"
+    },
+    {
+      "origin": "cloudflare",
+      "id": "google/gemini-4-neon",
+      "modelId": "google/gemini-4-neon",
+      "vendor": "Google",
+      "kind": "token",
+      "media": "text",
+      "currency": "USD",
+      "basis": "百万 Token",
+      "group": "Unified Billing · google-vertex-ai",
+      "tiers": [
+        {
+          "label": "",
+          "p": [
+            "3.00",
+            "15.00",
+            "0.15",
+            null
+          ],
+          "extra": {}
+        }
+      ],
+      "notes": [
+        "该路由未列缓存写入单价，不按零计。"
+      ],
+      "link": "https://developers.cloudflare.com/ai/models/google/gemini-4-neon/"
+    },
+    {
+      "origin": "cloudflare",
+      "id": "openai/gpt-6.2-sol",
+      "modelId": "openai/gpt-6.2-sol",
+      "vendor": "OpenAI",
+      "kind": "token",
+      "media": "text",
+      "currency": "USD",
+      "basis": "百万 Token",
+      "group": "Unified Billing · openai",
+      "tiers": [
+        {
+          "label": "≤272K 输入",
+          "p": [
+            "2.00",
+            "10.00",
+            "0.10",
+            "2.50"
+          ],
+          "extra": {}
+        },
+        {
+          "label": "＞272K 输入",
+          "p": [
+            "4.00",
+            "15.00",
+            "0.20",
+            "5.00"
+          ],
+          "extra": {}
+        }
+      ],
+      "notes": [
+        "超过 272K 输入 Token 后，整次请求按长上下文档计价。分界依据 OpenAI 同型号官方文档。",
+        "缓存写入列为此路由公开单价，不套用其它保留期或服务档。"
+      ],
+      "link": "https://developers.cloudflare.com/ai/models/openai/gpt-6.2-sol/"
+    }
+  ]
+}

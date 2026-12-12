@@ -72,3 +72,13 @@ python assemble.py && python verify.py
 - 生图使用已核验的 OpenRouter Images 公共端点中 `output_modalities=image` 与 `pricing.unit=token` 的组合，仅把已披露数值乘以一百万显示。未公布费项为「—」，不按零计。原文本模型目录里的生图记录从文本表移除，避免把聊天价格当图片价格。
 - `python collect_openrouter_images.py <保存端点响应的目录> '<采集时间>'` 将 `or-gem.json` 和 `or-gpt.json` 复算为 `openrouter_images.json`。两个公开端点链接保存在输出记录中；此工作未调用模型、未使用 API Key。
 - 在 `model-plaza/v2` 执行 `python -m unittest test_token_scope test_collect_aihubmix test_collect_relay_public test_collect_requesty_novita`，再按上文准备 `baseline.html`，运行 `python assemble.py && python verify.py`。
+
+### Cloudflare AI Gateway · Unified Billing
+仅登记三条托管第三方文本型号的公开 Token 扣额；不纳入 Workers AI、BYOK、促销或企业合同。5% 是自助预充值的独立费用，不修改推理单价。Fable、Neon 和 Sol 取 Cloudflare 精确型号卡；Sol 的完整请求长上下文分界另核 OpenAI 官方型号文档。Neon 缓存写入未知。
+将官方页面快照保存为 billing.md、fable.md、neon.md、sol.md、sol-official.html 后，在 model-plaza/v2 下运行：
+```sh
+python collect_cloudflare.py /path/to/public-capture 'YYYY-MM-DDTHH:MM:SS+08:00' /tmp/cloudflare.json
+python -m unittest test_collect_cloudflare
+# 人工核对后再将快照替换到 sources/cloudflare.json
+python assemble.py && python verify.py
+```

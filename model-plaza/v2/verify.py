@@ -44,6 +44,22 @@ with sync_playwright() as pw:
    expect(site(k)).to_have_attribute('aria-current','true')
    expect(page.locator('#vendor button')).to_have_count(11)
    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
+  if 'cloudflare' in x['sources']:
+   site('cloudflare').click()
+   expect(grid.locator('tr[data-model]')).to_have_count(3)
+   expect(page.locator('#station-notice')).to_contain_text('另收 5%')
+   expect(page.locator('#station-notice')).to_contain_text('US$105')
+   expect(kind('image')).to_be_disabled()
+   for name, prices in {
+    'claude-fable-5.2': ('US$8.00','US$40.00','US$0.20','US$10.00'),
+    'gemini-4-neon': ('US$3.00','US$15.00','US$0.15'),
+    'gpt-6.2-sol': ('US$2.00','US$10.00','US$0.10','US$4.00','US$15.00','US$0.20','US$2.50','US$5.00','＞272K'),
+   }.items():
+    row=grid.locator('tr[data-model]').filter(has_text=re.compile(re.escape(name), re.I))
+    expect(row).to_have_count(1)
+    for price in prices: expect(row).to_contain_text(price)
+   page.reload(wait_until='domcontentloaded')
+   expect(site('cloudflare')).to_have_attribute('aria-current','true')
   if 'groq' in x['sources']:
    site('groq').click()
    expect(grid.locator('tr[data-model]')).to_have_count(2)
