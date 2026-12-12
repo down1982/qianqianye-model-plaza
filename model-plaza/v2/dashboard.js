@@ -102,7 +102,9 @@
   const params=new URLSearchParams({model:row.id,maker:row.vendor,media:row.media});
   if(view==='models'&&row.vendor==='未标注')params.set('origin',row.origin);
   const href=quoteURL(view)+'&'+params,n=siteCounts.get(row.key);
-  return '<a class="compare-link" href="'+esc(href)+'" data-key="'+esc(row.key)+'" aria-label="'+esc(row.id)+' 跨站对照，'+n+' 站">跨站对照 · '+n+' 站</a>';
+  const label=view==='models'?'完整对照':'跨站对照';
+  return '<a class="compare-link" href="'+esc(href)+'" data-key="'+esc(row.key)+'" aria-label="'+esc(row.id)+' '+label+'，'+n+' 站">'+
+   label+(view==='models'?' →':' · '+n+' 站')+'</a>';
  }
 
  function controls(){
@@ -190,7 +192,7 @@
     '<strong>'+modelName(row.id)+'</strong>'+
     '<span class="site-total'+(sites.size>1?' multiple':'')+'" title="当前筛选匹配的站点数">'+sites.size+' 站</span>'+
     '<span class="site-names">'+line+'</span></summary>'+
-    '<div class="prices">'+compareLink(row)+officialQuote(row)+priceBlocks(items)+'</div></details>';
+    '<div class="prices">'+compareLink(row)+briefRates(row,items)+'</div></details>';
   }
   return page.map(({row,count,size,releases})=>{
    const title=familyTitle(row);
@@ -222,7 +224,7 @@
   $('station-title').textContent=scopeName(view)+' · 模型报价';
   $('count').textContent=scopeName(view)+' · '+distinct(list)+' 个型号 · '+list.length+' 条报价';
   $('terms').querySelector('summary').innerHTML='计费说明'+(isAll?'':'<span>· '+esc(s.asOf)+'</span>');
-  $('station-notice').innerHTML=isAll?'仅对照同厂商、同 ID、同类型的报价。每个型号保留所有符合条件的分组和计费档位。':
+  $('station-notice').innerHTML=isAll?'仅对照同厂商、同 ID、同类型的报价。各站按原顺序展示首档，点档数查看其他分组和阶梯。额度不等于实付，— 表示未披露。完整对照包含缓存价、适用条件和来源。':
    (view==='qianqianye'?qianNotice:esc(s.note))+' '+sourceLink(s.source,'源站定价 ↗');
   $('mp-more').hidden=true;
   if(!scope.list.length){
@@ -248,13 +250,13 @@
   if(creditSites.has(r.origin))return '站内额度 · '+r.currency+' / '+r.basis.replace(/^站内额度 \/ /,'');
   return (r.markupPct?'':'公开报价 · ')+r.currency+' / '+r.basis;
  }
+ const officialFor=row=>stationUI.officialEntry({name:row.id,vendor:row.vendor,media:row.media});
  function officialQuote(row){
-  const {officialEntry,officialSources}=window.modelPlazaStation;
-  const p=officialEntry({name:row.id,vendor:row.vendor,media:row.media||'text'});
+  const p=officialFor(row);
   if(!p?.lines?.length)return '<div class="compare-official">官方价格　—　'+esc(p?.note||'未核实同款官方价')+'</div>';
   const amounts=p.lines.map(([k,v])=>'<span>'+esc(k)+' <b>'+esc(v)+'</b></span>').join('');
   return '<div class="compare-official"><strong>官方价格</strong> '+esc(p.unit)+amounts+
-   '<small>'+[esc(p.note),esc(p.checkedOn),sourceLink(p.url||officialSources[p.source],'官方来源 ↗')].filter(Boolean).join(' · ')+'</small></div>';
+   '<small>'+[esc(p.note),esc(p.checkedOn),sourceLink(p.url||stationUI.officialSources[p.source],'官方来源 ↗')].filter(Boolean).join(' · ')+'</small></div>';
  }
  function compareRecord(r){
   const s=sources[r.origin];
@@ -266,18 +268,64 @@
    '<details><summary>适用条件</summary>'+esc(r.modelId||r.id)+' · '+esc(s.asOf)+'<br>'+notes.map(esc).join('<br>')+'</details>'+
    '</div><div>'+tiers+'</div></article>';
  }
- function priceBlocks(list){
+ function priceSections(list,bySite=false){
   const sections=new Map();
   // Keep the originating station first, then other public rates, estimates and credits.
   const priority=r=>r.origin===view?0:creditSites.has(r.origin)?3:r.markupPct?2:1;
   for(const r of [...list].sort((a,b)=>priority(a)-priority(b))){
-   const k=billing(r);
+   const k=bySite?JSON.stringify([r.origin,billing(r)]):billing(r);
    if(!sections.has(k))sections.set(k,[]);
    sections.get(k).push(r);
   }
-  const blocks=Array.from(sections,([label,items])=>'<section class="compare-block"><h3>'+esc(label)+'</h3>'+
+  return sections;
+ }
+ function priceBlocks(list){
+  const blocks=Array.from(priceSections(list),([label,items])=>'<section class="compare-block"><h3>'+esc(label)+'</h3>'+
    items.map(compareRecord).join('')+'</section>');
   return blocks.join('');
+ }
+ // Show the first matching quote in source order, never a synthetic minimum.
+ function briefSite(items){
+  const first=items[0],name=scopeName(first.origin);
+  const rates=items.flatMap(r=>r.tiers.map((tier,i)=>({row:r,tier,firstTier:i===0})));
+  const multiGroup=quotes.get(first.key).filter(r=>r.origin===first.origin).length>1;
+  const rateKey=JSON.stringify([first.key,first.origin,billing(first)]);
+  const open=history.state?.expandedRates?.includes(rateKey)??false;
+  const toggle=rates.length>1?'<button type="button" class="rate-toggle" data-rate-key="'+esc(rateKey)+'" aria-expanded="'+open+'" aria-label="'+
+   esc(name)+' 的 '+rates.length+' 档报价">'+rates.length+' 档</button>':'';
+  const currency={CNY:'人民币',USD:'美元'}[first.currency]||first.currency;
+  const label=creditSites.has(first.origin)?'站内额度':first.markupPct?'含 '+first.markupPct+'% 估算':currency;
+  const lines=rates.map(({row:r,tier:t,firstTier},index)=>{
+   const condition=[multiGroup?r.group:'',t.label].filter(Boolean).join(' · ');
+   const site=index?'':sourceLink(r.link||sources[r.origin].source,esc(name));
+   const note=(index?'':toggle)+esc(condition);
+   return '<tr'+(firstTier?' data-origin="'+esc(r.origin)+'"':'')+(index&&!open?' hidden':'')+'>'+
+    '<th scope="row">'+site+(note?'<small>'+note+'</small>':'')+'</th>'+
+    '<td>'+esc(label)+'</td><td>'+money(t.p[0],r.currency)+'</td><td>'+money(t.p[1],r.currency)+'</td></tr>';
+  });
+  return '<tbody>'+lines.join('')+'</tbody>';
+ }
+ function briefOfficial(row,unit){
+  const p=officialFor(row);
+  if(!p?.lines?.length||row.media!=='text'||p.unit!=='美元 / '+unit)return '';
+  const values=Object.fromEntries(p.lines);
+  if(values['输入']==null||values['输出']==null)return '';
+  const note=p.note&&p.note!=='Anthropic 直连'?'<small>'+esc(p.note)+'</small>':'';
+  return '<tbody class="rate-official"><tr><th scope="row">'+sourceLink(p.url||stationUI.officialSources[p.source],'官方参考')+
+   note+'</th><td>美元</td><td>'+esc(values['输入'])+'</td><td>'+esc(values['输出'])+'</td></tr></tbody>';
+ }
+ function briefRates(row,items){
+  const units=new Map();
+  for(const group of priceSections(items,true).values()){
+   const r=group[0];
+   const unit=r.basis.replace(/^站内额度 \/ /,'').replace(/（含 [\d.]+% 估算）$/,'');
+   if(!units.has(unit))units.set(unit,[]);
+   units.get(unit).push(briefSite(group));
+  }
+  return Array.from(units,([unit,sites])=>'<table class="brief-rates" aria-label="'+esc(row.id)+' 每'+esc(unit)+'">'+
+   '<thead><tr><th scope="col"><span>站点</span><small>每'+esc(unit)+'</small></th><th scope="col">计费</th>'+
+   '<th scope="col">输入</th><th scope="col">输出</th></tr></thead>'+
+   briefOfficial(row,unit)+sites.join('')+'</table>').join('');
  }
  function drawComparison(params,back){
   const id=params.get('model'),vendor=params.get('maker'),media=params.get('media');
@@ -331,7 +379,8 @@
  function rememberList(){
   if(view!=='models'||$('mp-qian').hidden)return;
   const opened=Array.from($('results').querySelectorAll('.dash-model[open] .compare-link'),a=>a.dataset.key);
-  history.replaceState({limit,opened},'');
+  const expandedRates=Array.from($('results').querySelectorAll('.rate-toggle[aria-expanded=true]'),b=>b.dataset.rateKey);
+  history.replaceState({limit,opened,expandedRates},'');
  }
  function set(){
   const params=new URL(location.href).searchParams;
@@ -378,6 +427,12 @@
  $('choose-series').addEventListener('click',()=>showSeries($('series-list').hidden));
  $('mp-qian').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b||b.disabled)return;
+  if(b.classList.contains('rate-toggle')){
+   const open=b.getAttribute('aria-expanded')!=='true';
+   b.setAttribute('aria-expanded',String(open));
+   for(const line of b.closest('tbody').querySelectorAll('tr+tr'))line.hidden=!open;
+   return;
+  }
   if(b.dataset.batch)selectSeries(groups[b.dataset.batch]);
   if(b.dataset.series)selectSeries([b.dataset.series]);
   if(b.classList.contains('expand')){
