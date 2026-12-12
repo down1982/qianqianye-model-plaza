@@ -1,0 +1,56 @@
+<header><div class="shell top">
+ <a class="brand" href="?view=overview">{{brand}}</a>
+ <nav class="mp-nav" aria-label="页面"><a data-view="overview" href="?view=overview">总览</a><a data-view="models" href="?view=models">模型报价</a></nav>
+ <details id="mp-datasources"><summary>报价来源</summary><div><strong>来源与快照时间</strong><ul id="mp-source-list"></ul></div></details>
+</div></header>
+<main class="shell">
+ <section id="mp-other" hidden>
+  <div class="overview-heading"><h1 id="mp-heading">站点总览</h1><p id="mp-count"></p></div>
+  <div id="mp-out"></div>
+ </section>
+ <section id="mp-qian" hidden>
+  <h1 class="sr-only" id="station-title">模型报价</h1>
+  <div class="filters" aria-label="筛选模型">
+   <div class="filter search-row">
+    <label class="filter-label" for="q">搜索</label>
+    <div class="search">
+     <div class="search-wrap">{{search}}<input id="q" type="search" placeholder="搜索模型 ID、厂商或分组" autocomplete="off"></div>
+     <div id="kind" class="chips" role="group" aria-label="模型类型"></div>
+     <label class="switch" title="当前站点范围内，每个系列和规格仅显示版本号最高的型号"><input type="checkbox" id="latest" role="switch" checked>仅最新版本</label>
+     <label class="switch" title="至少两个站点提供同一精确型号的报价"><input type="checkbox" id="multi" role="switch">可跨站对照</label>
+     <button type="button" class="reset" id="reset">重置</button>
+    </div>
+   </div>
+   <div class="filter batch-row"><span class="filter-label" id="batch-label">批量<span>选择</span></span>
+    <div class="batch-body">
+     <div id="presets" class="chips" role="group" aria-labelledby="batch-label">
+      <button class="pill" data-batch="all">全部</button>
+      <button class="pill" data-batch="compare" title="Claude、GPT、Gemini 主力系列">文本对比</button>
+      <button class="pill" data-batch="domestic" title="DeepSeek、GLM、Kimi、MiniMax、Step、Qwen">国模精选</button>
+      <button class="pill" data-batch="image" title="Gemini Image、GPT Image">生图</button>
+      <button class="pill" id="choose-series" aria-expanded="false" aria-controls="series-list">自选系列</button>
+     </div>
+     <div id="series-list" hidden></div>
+    </div>
+   </div>
+   <div class="filter facet-strip"><span class="filter-label" id="station-scope-label">站点</span>
+    <div class="chips station-chips" id="station-sites" role="group" aria-labelledby="station-scope-label"></div>
+    <button type="button" class="expand" aria-label="展开站点" aria-controls="station-sites" aria-expanded="false"></button>
+   </div>
+   <div class="filter facet-strip"><span class="filter-label" id="l-v">厂商</span>
+    <div class="chips" id="vendor" role="group" aria-labelledby="l-v"></div>
+    <button type="button" class="expand" aria-label="展开厂商" aria-controls="vendor" aria-expanded="false"></button>
+   </div>
+  </div>
+  <div class="view-tools">
+   <p class="result-note" id="count" role="status"></p>
+   <details id="terms"><summary>计费说明</summary><p id="station-notice">{{notice}}</p>
+    <p>厂商官方价与站点报价分列。— 表示未披露或未核实。站内额度不等于实付，各币种不换算。</p>
+   </details>
+  </div>
+  <div id="results"></div>
+  <button type="button" class="pill mp-more" id="mp-more" hidden>显示更多</button>
+  <footer>只列已核实的文本及生图 Token 报价。仅最新版本按当前站点范围内同系列、同规格的版本号判断，未识别的型号保留。实际扣费以源站为准。<a class="credits" href="https://github.com/lobehub/lobe-icons">图标来源：Lobe Icons</a></footer>
+ </section>
+ <section id="comparison" hidden></section>
+</main>

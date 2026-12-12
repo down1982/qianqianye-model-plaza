@@ -1,6 +1,13 @@
 # Model Plaza · 中转站定价看板
 
-首页优先 Claude 5.x、GPT 6.x、Gemini 4.x；国模是独立的精选视图，图像、视频及套餐均独立。千千叶经典筛选入口仍可从「按站查看」进入。
+「总览」单独列出站点和重点模型系列。进入「模型报价」后，可以在全部站点查同款报价，也可以选择单站查看分组价。顶部「报价来源」列出快照时间和原始链接。
+
+### 筛选模型
+
+- 默认开启「仅最新版本」。在当前站点范围内，先按厂商、系列和规格比较版本号，再搜索和计数。例如 Fable、Opus、Sonnet、Haiku 各自保留最新版。早期版本不生成结果行，关闭开关即可查看全部版本。无法可靠识别版本的型号保留。
+- 「文本对比」「国模精选」「生图」可叠加批量选择。展开「自选系列」后可单独增减，点击「全部」清除系列限制。「文本对比」覆盖 Claude、GPT、Gemini 的重点系列，类型中的「文本」覆盖所有厂商的文本报价。
+- 「可跨站对照」只保留至少两个站点提供同一精确型号的报价。同一站的多个分组或端点只算一站。此筛选不改变版本判断，也不合并正式型号。
+- 例如 `?view=qianqianye&pick=claude` 查看千千叶 Claude 系列，`?view=models&pick=opus,sonnet&multi=1` 查看多站都有的 Opus 和 Sonnet。加上 `versions=all` 可包含早期版本。原有 `view=compare`、`view=domestic`、`view=image` 链接仍可用。
 
 | 来源 | 展示口径 |
 | --- | --- |
@@ -22,6 +29,8 @@
 ```sh
 git show 1f8b4648ef837fb7ec086de261364ccd2b37ce93:index.html > baseline.html
 python assemble.py
+node --test test_model_filters.cjs
+python -m unittest discover
 python verify.py  # Python Playwright；可用 MP_CHROMIUM 指定 Chromium 路径
 ```
 
@@ -48,7 +57,7 @@ python assemble.py && python verify.py
 ```
 
 ### 站点统一模板
-「按站查看」和首页的站点入口共用千千叶分组价格表、联动筛选、厂商标识、旧版折叠和响应式布局。总览、跨站对比、媒体与套餐导航保留。缺少已核实的接口或倍率时不展示相应筛选；每行保留源站币种、单位、阶梯、缓存写入与来源。PackyAPI 等仅有官方基准和相对折扣时，不推算实际报价。新站添加 `model-plaza/v2/sources/<站点>.json` 即复用渲染。
+各站沿用千千叶分组价格表、联动筛选、厂商标识和响应式布局。每行保留源站币种、单位、阶梯、缓存写入与来源。PackyAPI 等仅有官方基准和相对折扣时，不推算实际报价。新站添加 `model-plaza/v2/sources/<站点>.json` 即复用渲染。
 
 ### Requesty 与 Novita AI 公开报价
 仅处理官网公开页面，不访问控制台或服务 API。采集前检查相应主机 robots。将 Requesty 定价页保存为 `rpolicy.html`，详情页按 `rfable.html`、`rsol.html`、`rneon.html` 命名；将 Novita 详情页保存为 `ndsf.html`、`nglm.html`、`nglmf.html`，确切 URL 见采集器及快照。源 HTML 不提交。Requesty 仅固定 Global 路由，保留上游原始值与政策 5% 栏位；含费金额为估算。Novita 仅 Hosted Serverless 基础价；不继承第三方别名价格。
@@ -59,7 +68,7 @@ python -m unittest test_collect_aihubmix test_collect_relay_public test_collect_
 python assemble.py && python verify.py
 ```
 
-站点切换位于筛选区第一行；比较视图同样使用站点标签，并按当前条件置灰无匹配站点。站点详情之间切换时保留搜索词、重置原站分组等选项；深链接和浏览器返回保持可用。
+在「全部站点」和各分站之间切换时，保留搜索词、已选系列、厂商、类型及版本和跨站条件。手机可横向滑动站点和厂商，或点击右侧箭头展开。点击「重置」仅重置当前站点范围内的筛选。
 
 站点详情共用厂商命名表 `model-plaza/v2/vendors.js`。厂商可多选（同一维度取并集）；换站、返回和刷新保留 URL 中重复的 `vendor` 参数。已选厂商在新站无报价时仍可取消，不自动放宽筛选。源站报价与模型 ID 不改。
 
@@ -73,7 +82,7 @@ python assemble.py && python verify.py
 
 ### 当前发布口径
 
-- 只发布可核实的文本 Token 与图像 Token 报价；界面仅保留站点、固定主流厂商、文本／生图和搜索。保留分组、阶梯、峰谷与缓存等报价适用条件，不再作为筛选行。
+- 只发布可核实的文本 Token 与图像 Token 报价。分组、阶梯、峰谷与缓存等信息作为报价适用条件展示。
 - 按张、按次、视频、套餐及仅官方基准／折扣不进活动报价。旧源文件保留历史；生成页面过滤旧记录；PackyAPI 暂为源站入口。
 - 生图使用已核验的 OpenRouter Images 公共端点中 `output_modalities=image` 与 `pricing.unit=token` 的组合，仅把已披露数值乘以一百万显示。未公布费项为「—」，不按零计。原文本模型目录里的生图记录从文本表移除，避免把聊天价格当图片价格。
 - `python collect_openrouter_images.py <保存端点响应的目录> '<采集时间>'` 将 `or-gem.json` 和 `or-gpt.json` 复算为 `openrouter_images.json`。两个公开端点链接保存在输出记录中；此工作未调用模型、未使用 API Key。
