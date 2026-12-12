@@ -44,6 +44,17 @@ with sync_playwright() as pw:
    expect(site(k)).to_have_attribute('aria-current','true')
    expect(page.locator('#vendor button')).to_have_count(11)
    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
+  if 'hyperbolic' in x['sources']:
+   site('hyperbolic').click()
+   expect(kind('image')).to_be_disabled()
+   row=grid.locator('tr[data-model]')
+   expect(row).to_have_count(1)
+   expect(row).to_contain_text('glm-5.3-flash')
+   expect(row).to_contain_text('Flux')
+   for i, rate in enumerate(('US$0.15','US$0.50','US$0.03')):
+    expect(row.locator('td.price').nth(i)).to_have_text(rate)
+   page.reload(wait_until='domcontentloaded')
+   expect(site('hyperbolic')).to_have_attribute('aria-current','true')
   if 'parasail' in x['sources']:
    site('parasail').click()
    expect(grid.locator('tr[data-model]')).to_have_count(3)

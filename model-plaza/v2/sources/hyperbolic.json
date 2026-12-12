@@ -1,0 +1,40 @@
+{
+  "sources": {
+    "hyperbolic": {
+      "name": "Hyperbolic",
+      "source": "https://www.hyperbolic.ai/inference",
+      "asOf": "2026-12-12T11:06:13Z",
+      "models": 1,
+      "note": "仅核对 Flux 的精确 GLM 文本端点；需 Pro 或组织账号及预付额度。不含旧 API、GPU、企业协议和冲突报价。"
+    }
+  },
+  "rows": [
+    {
+      "origin": "hyperbolic",
+      "id": "glm-5.3-flash",
+      "modelId": "glm-5.3-flash",
+      "vendor": "智谱",
+      "kind": "token",
+      "media": "text",
+      "currency": "USD",
+      "basis": "百万 Token",
+      "group": "Flux",
+      "tiers": [
+        {
+          "label": "",
+          "p": [
+            "0.15",
+            "0.50",
+            "0.03",
+            null
+          ],
+          "extra": {}
+        }
+      ],
+      "notes": [
+        "Flux：Pro 或组织账号及预付额度；推理 Token 按输出计价。缓存写入未公开。"
+      ],
+      "link": "https://www.hyperbolic.ai/inference"
+    }
+  ]
+}
