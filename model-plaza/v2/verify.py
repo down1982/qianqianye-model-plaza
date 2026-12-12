@@ -44,6 +44,24 @@ with sync_playwright() as pw:
    expect(site(k)).to_have_attribute('aria-current','true')
    expect(page.locator('#vendor button')).to_have_count(11)
    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
+  if 'parasail' in x['sources']:
+   site('parasail').click()
+   expect(grid.locator('tr[data-model]')).to_have_count(3)
+   expect(kind('image')).to_be_disabled()
+   for ident, rates in {
+    'parasail-kimi-k31-pro': ('US$2.00','US$10.00','US$0.20'),
+    'parasail-glm-53-flash': ('US$0.15','US$0.50','US$0.03'),
+    'parasail-minimax-m31-flash': ('US$0.15','US$0.60','US$0.015'),
+   }.items():
+    row=grid.locator('tr[data-model]').filter(has_text=re.compile(re.escape(ident),re.I))
+    expect(row).to_have_count(1)
+    for i, rate in enumerate(rates): expect(row.locator('td.price').nth(i)).to_have_text(rate)
+   chip('Moonshot').click()
+   expect(grid.locator('tr[data-model]')).to_have_count(1)
+   page.reload(wait_until='domcontentloaded')
+   expect(site('parasail')).to_have_attribute('aria-current','true')
+   expect(grid.locator('tr[data-model]')).to_have_count(1)
+   chip('Moonshot').click()
   if 'inference-net' in x['sources']:
    site('inference-net').click()
    expect(grid.locator('tr[data-model]')).to_have_count(3)

@@ -1,0 +1,94 @@
+{
+  "sources": {
+    "parasail": {
+      "name": "Parasail",
+      "source": "https://www.parasail.io/pricing",
+      "asOf": "2026-12-12T07:58:39Z",
+      "models": 3,
+      "note": "仅收录共享 Serverless；单价与同日精确 Endpoint 型号卡一致。不含 Elastic、企业协议、促销或专享端点。"
+    }
+  },
+  "rows": [
+    {
+      "origin": "parasail",
+      "id": "parasail-kimi-k31-pro",
+      "modelId": "parasail-kimi-k31-pro",
+      "vendor": "Moonshot",
+      "kind": "token",
+      "media": "text",
+      "currency": "USD",
+      "basis": "百万 Token",
+      "group": "Serverless",
+      "tiers": [
+        {
+          "label": "",
+          "p": [
+            "2.00",
+            "10.00",
+            "0.20",
+            null
+          ],
+          "extra": {}
+        }
+      ],
+      "notes": [
+        "共享 Serverless 价；缓存写入未公开，不按零计。"
+      ],
+      "link": "https://www.parasail.io/models/kimi-k31-pro"
+    },
+    {
+      "origin": "parasail",
+      "id": "parasail-glm-53-flash",
+      "modelId": "parasail-glm-53-flash",
+      "vendor": "智谱",
+      "kind": "token",
+      "media": "text",
+      "currency": "USD",
+      "basis": "百万 Token",
+      "group": "Serverless",
+      "tiers": [
+        {
+          "label": "",
+          "p": [
+            "0.15",
+            "0.50",
+            "0.03",
+            null
+          ],
+          "extra": {}
+        }
+      ],
+      "notes": [
+        "共享 Serverless 价；缓存写入未公开，不按零计。"
+      ],
+      "link": "https://www.parasail.io/models/glm-53-flash"
+    },
+    {
+      "origin": "parasail",
+      "id": "parasail-minimax-m31-flash",
+      "modelId": "parasail-minimax-m31-flash",
+      "vendor": "MiniMax",
+      "kind": "token",
+      "media": "text",
+      "currency": "USD",
+      "basis": "百万 Token",
+      "group": "Serverless",
+      "tiers": [
+        {
+          "label": "",
+          "p": [
+            "0.15",
+            "0.60",
+            "0.015",
+            null
+          ],
+          "extra": {}
+        }
+      ],
+      "notes": [
+        "共享 Serverless 价；缓存写入未公开，不按零计。"
+      ],
+      "link": "https://www.parasail.io/models/minimax-m31-flash"
+    }
+  ]
+}
