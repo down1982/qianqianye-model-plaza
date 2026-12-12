@@ -165,27 +165,47 @@
   return matches;
  }
 
+ function modelName(id){
+  // Color only portions of the real ID. Text selection preserves it verbatim.
+  const [,prefix,name,suffix]=/^([^/]+\/)?(.*?)((?:-high|-pro)?(?::[\w-]+)?)$/i.exec(id);
+  return (prefix?'<span class="route-prefix">'+esc(prefix)+'</span>':'')+esc(name)+
+   (suffix?'<span class="id-suffix">'+esc(suffix)+'</span>':'');
+ }
+ function familyTitle(row){
+  const seriesName=labels[row.series];
+  if(!seriesName)return row.vendor==='未标注'?scopeName(row.origin)+' · 未标注':row.vendor;
+  const parent=['claude','gpt','gemini'].find(k=>groups[k].includes(row.series));
+  return (parent?seriesNames[parent]+' ':'')+seriesName;
+ }
  function modelList(list){
-  const grouped=new Map();
-  for(const r of list){
-   if(!grouped.has(r.key))grouped.set(r.key,[]);
-   grouped.get(r.key).push(r);
-  }
-  const rank=r=>r.series?all.indexOf(r.series):all.length;
-  const sorted=[...grouped.values()].sort(([a],[b])=>rank(a)-rank(b)||
-   modelFilters.compare(b.release?.version||[],a.release?.version||[])||
-   siteCounts.get(b.key)-siteCounts.get(a.key)||a.id.localeCompare(b.id,'en',{numeric:true}));
-  // A shared comparison can return to a model beyond the first page of results.
   const {opened,target}=history.state||{};
-  if(target)limit=Math.max(limit,Math.ceil((sorted.findIndex(([r])=>r.key===target)+1)/12)*12);
-  $('mp-more').hidden=sorted.length<=limit;
-  return sorted.slice(0,limit).map((items,i)=>{
-   const r=items[0],sites=new Set(items.map(row=>row.origin));
+  const {page,shown,total}=modelFilters.catalogPage(list,limit,target);
+  limit=shown;
+  $('mp-more').hidden=shown===total;
+  $('mp-more').textContent='显示更多 · 还有 '+(total-shown)+' 个型号';
+  function modelRow({row,items,sites}){
    const line=[...sites].map(k=>esc(scopeName(k))).join(' · ');
-   const open=opened?opened.includes(r.key):target?target===r.key:i===0;
-   return '<details class="dash-model"'+(open?' open':'')+'><summary><img class="vendor-icon" alt="" src="'+stationUI.vendorSrc(r.vendor)+'"> <strong>'+
-    esc(r.id)+'</strong> <small>'+esc(r.vendor)+' · '+line+'</small></summary><div class="prices">'+
-    compareLink(r)+officialQuote(r)+priceBlocks(items)+'</div></details>';
+   const open=opened?opened.includes(row.key):target?target===row.key:total===1;
+   return '<details class="dash-model"'+(open?' open':'')+'><summary>'+
+    '<strong>'+modelName(row.id)+'</strong>'+
+    '<span class="site-total'+(sites.size>1?' multiple':'')+'" title="当前筛选匹配的站点数">'+sites.size+' 站</span>'+
+    '<span class="site-names">'+line+'</span></summary>'+
+    '<div class="prices">'+compareLink(row)+officialQuote(row)+priceBlocks(items)+'</div></details>';
+  }
+  return page.map(({row,count,size,releases})=>{
+   const title=familyTitle(row);
+   const maker=title===row.vendor?(row.media==='image'?'生图':'文本'):row.vendor;
+   const single=releases.size===1?releases.keys().next().value:'';
+   const heading='<div class="family-info"><div class="family-maker"><img class="vendor-icon" alt="" src="'+
+    stationUI.vendorSrc(row.vendor)+'">'+esc(maker)+'</div><h2>'+esc(title)+
+    (single?' <span class="family-version">'+esc(single)+'</span>':'')+'</h2>'+
+    '<small>'+size+' 个型号 · '+count+' 条报价</small></div>';
+   const models=Array.from(releases,([v,entries])=>{
+    const group=releases.size>1?'<h3 class="version-heading">'+(v?'版本 '+esc(v):'其他型号')+'</h3>':'';
+    return group+entries.map(modelRow).join('');
+   }).join('');
+   return '<section class="model-family'+(size<=2?' compact-family':'')+'" data-family="'+esc(row.series)+'" aria-label="'+esc(title)+'">'+
+    '<div class="family-rail">'+heading+'</div><div class="family-rows">'+models+'</div></section>';
   }).join('');
  }
  function draw(){

@@ -94,17 +94,56 @@ main.shell{padding-top:16px}
 #terms{margin-left:auto}
 #terms[open]{width:100%}
 #terms p{margin-top:5px}
-.dash-model{background:var(--paper);border:1px solid var(--line);border-radius:10px;margin-bottom:10px;overflow-wrap:anywhere}
-.dash-model>summary{padding:13px 15px;list-style:none}
-.dash-model>summary::before{content:"";display:inline-block;height:6px;width:6px;margin:0 12px 2px 2px;border-right:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(-45deg)}
-.dash-model[open]>summary::before{transform:rotate(45deg)}
-.dash-model>summary small{margin-left:10px;color:var(--muted)}
-.dash-model[open]>summary{border-bottom:1px solid var(--line)}
-.prices{padding:12px 14px 0}
+.model-family{display:grid;grid-template-columns:200px minmax(0,1fr);background:var(--paper);border:1px solid #32404c;border-radius:12px;overflow-wrap:anywhere}
+.model-family+.model-family{margin-top:10px}
+.family-rail{background:#1b2a33;border-right:1px solid #34434f;border-radius:11px 0 0 11px}
+.family-info{padding:15px 17px;position:sticky;top:8px}
+.family-maker,.family-info small{font-size:12px;color:var(--muted)}
+.family-maker{display:flex;gap:7px;align-items:center}
+.family-maker img{width:16px;height:16px}
+.family-info h2{font-size:18px;line-height:1.4;letter-spacing:-.02em;margin:7px 0 3px;color:var(--text)}
+.family-version{display:inline-block;color:var(--accent);font-weight:600;letter-spacing:0;font-size:16px}
+.family-info small{display:block;font-variant-numeric:tabular-nums}
+.family-rows{min-width:0;align-self:center}
+.version-heading{font-size:12px;font-weight:600;line-height:1.5;margin:0;padding:7px 18px;background:#1c3033;color:var(--accent)}
+.version-heading:first-child{border-radius:0 11px 0 0}
+.dash-model+.dash-model,.dash-model+.version-heading{border-top:1px solid var(--line)}
+.dash-model>summary{display:grid;grid-template-columns:minmax(220px,32%) 44px minmax(0,1fr) 12px;align-items:center;gap:12px;list-style:none;padding:7px 18px;min-height:39px}
+.dash-model>summary strong{font-size:14px;line-height:1.45;font-weight:600;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;user-select:text}
+.dash-model>summary::after{content:"";height:7px;width:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;color:var(--muted);transform:rotate(45deg) translate(-1px,-1px)}
+.dash-model:first-child>summary{border-top-right-radius:11px}
+.dash-model:last-child:not([open])>summary{border-bottom-right-radius:11px}
+.dash-model>summary:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+.dash-model>summary:hover{background:#202e38}
+.dash-model[open]>summary{background:#1c3435;border-bottom:1px solid var(--mint-line)}
+.dash-model[open]>summary::after{transform:rotate(225deg) translate(-1px,-1px);color:var(--accent)}
+.dash-model[open]>summary strong{color:var(--accent)}
+.route-prefix{color:#afc0d1;font-weight:500}
+.id-suffix{color:#f2bd91}
+.site-total{color:var(--muted);font-size:12px;white-space:nowrap;font-variant-numeric:tabular-nums;text-align:center}
+.site-total.multiple{color:var(--accent);font-weight:600}
+.site-names{font-size:13px;color:var(--muted);line-height:1.55}
+.prices{padding:12px 14px 0;background:#121b22;display:flow-root}
 .prices .compare-link{margin:0 0 12px}
 .prices .compare-block{background:var(--bg)}
-.mp-more{margin:4px 0 12px}
+.dash-model:last-child .prices{border-bottom-right-radius:11px}
+.mp-more{display:block;margin:14px auto 12px;color:var(--accent)}
+@media(min-width:1080px){
+ .compact-family .family-info{padding:11px 12px;display:grid;grid-template-columns:17px minmax(0,1fr);align-items:center;gap:2px 7px}
+ .compact-family .family-maker{font-size:0;gap:0}
+ .compact-family .family-info h2{font-size:15px;margin:0}
+ .compact-family .family-info small{grid-column:2}
+ .dash-model:only-child:not([open])>summary{min-height:66px;border-radius:0 11px 11px 0}
+}
 @media(max-width:1079px){
+ .model-family{grid-template-columns:minmax(0,1fr)}
+ .family-rail{border:0;border-radius:11px 11px 0 0;border-bottom:1px solid #34434f}
+ .family-info{position:static;display:flex;gap:10px;align-items:center;padding:10px 14px}
+ .family-info h2{font-size:16px;margin:0}
+ .family-info small{margin-left:auto;white-space:nowrap}
+ .dash-model>summary{padding-inline:14px}
+ .dash-model:first-child>summary,.version-heading:first-child{border-radius:0}
+ .dash-model:last-child:not([open])>summary,.dash-model:last-child .prices{border-radius:0 0 11px 11px}
  .top{height:48px;gap:20px}
  .mp-nav{gap:15px}
  .filters{font-size:12px}
@@ -167,7 +206,16 @@ main.shell{padding-top:16px}
  .mobile-billing{text-wrap:wrap}
  .table-wrap .price-tier{gap:3px 5px}
  #terms:not([open]) summary span{display:none}
- .dash-model>summary small{margin:5px 0 0;display:block}
+ .family-info{padding:11px 12px;gap:7px}
+ .family-maker{font-size:0;gap:0}
+ .family-info h2{font-size:15px}
+ .family-version{font-size:14px}
+ .family-info small{font-size:11px}
+ .version-heading{padding-inline:12px}
+ .dash-model>summary{grid-template-columns:minmax(0,1fr) auto 12px;gap:3px 10px;padding:9px 12px;min-height:55px}
+ .dash-model>summary strong{font-size:13px}
+ .dash-model>summary::after{grid-area:1/3}
+ .site-names{grid-column:1/-1;font-size:12px;color:#acbecc}
  .prices{padding-inline:6px}
 }
 @media(max-width:383px){
@@ -520,7 +568,52 @@ const modelFilters=(()=>{
   }
   return rows.filter(({release:r})=>!r||compare(r.version,newest.get(r.line))===0);
  }
- return {series,groups,all,labels,seriesOf,release,compare,latestRows};
+
+ // Arrange already-filtered rows for display only. Each quote and comparison
+ // still belongs to its exact key, including spelling, qualifiers and origin.
+ function catalogPage(rows,minimum,target){
+  const grouped=new Map();
+  let total=0;
+  for(const r of rows){
+   const bucket=JSON.stringify([r.vendor,r.media,r.series,r.vendor==='未标注'?r.origin:'']);
+   if(!grouped.has(bucket))grouped.set(bucket,{row:r,models:new Map(),count:0});
+   const family=grouped.get(bucket);
+   if(!family.models.has(r.key)){
+    family.models.set(r.key,{row:r,items:[],sites:new Set()});
+    total++;
+   }
+   const model=family.models.get(r.key);
+   model.items.push(r);
+   model.sites.add(r.origin);
+   family.count++;
+  }
+  const rank=r=>r.series?all.indexOf(r.series):all.length;
+  const families=[...grouped.values()].sort(({row:a},{row:b})=>
+   rank(a)-rank(b)||a.vendor.localeCompare(b.vendor,'zh-CN')||a.media.localeCompare(b.media));
+  const edition=id=>(id.includes(':')?2:0)+Number(/-(high|pro)(?=:|$)/i.test(id));
+  const version=r=>r.series&&r.release?r.release.version:[];
+  // A single Claude, GPT or Gemini selection fits in four families. For
+  // longer lists, finish the last family and include a shared return target.
+  const through=target?families.findIndex(f=>f.models.has(target)):-1;
+  const page=[];
+  let shown=0;
+  for(const family of families){
+   if(families.length>4&&shown>=minimum&&page.length>through)break;
+   const models=[...family.models.values()].sort((a,b)=>
+    compare(version(b.row),version(a.row))||edition(a.row.id)-edition(b.row.id)||
+    b.sites.size-a.sites.size||a.row.id.localeCompare(b.row.id,'en',{numeric:true}));
+   const releases=new Map();
+   for(const m of models){
+    const v=version(m.row).join('.');
+    if(!releases.has(v))releases.set(v,[]);
+    releases.get(v).push(m);
+   }
+   page.push({row:family.row,count:family.count,size:models.length,releases});
+   shown+=models.length;
+  }
+  return {page,shown,total};
+ }
+ return {series,groups,all,labels,seriesOf,release,compare,latestRows,catalogPage};
 })();
 
 (() => {
@@ -690,27 +783,47 @@ const modelFilters=(()=>{
   return matches;
  }
 
+ function modelName(id){
+  // Color only portions of the real ID. Text selection preserves it verbatim.
+  const [,prefix,name,suffix]=/^([^/]+\/)?(.*?)((?:-high|-pro)?(?::[\w-]+)?)$/i.exec(id);
+  return (prefix?'<span class="route-prefix">'+esc(prefix)+'</span>':'')+esc(name)+
+   (suffix?'<span class="id-suffix">'+esc(suffix)+'</span>':'');
+ }
+ function familyTitle(row){
+  const seriesName=labels[row.series];
+  if(!seriesName)return row.vendor==='未标注'?scopeName(row.origin)+' · 未标注':row.vendor;
+  const parent=['claude','gpt','gemini'].find(k=>groups[k].includes(row.series));
+  return (parent?seriesNames[parent]+' ':'')+seriesName;
+ }
  function modelList(list){
-  const grouped=new Map();
-  for(const r of list){
-   if(!grouped.has(r.key))grouped.set(r.key,[]);
-   grouped.get(r.key).push(r);
-  }
-  const rank=r=>r.series?all.indexOf(r.series):all.length;
-  const sorted=[...grouped.values()].sort(([a],[b])=>rank(a)-rank(b)||
-   modelFilters.compare(b.release?.version||[],a.release?.version||[])||
-   siteCounts.get(b.key)-siteCounts.get(a.key)||a.id.localeCompare(b.id,'en',{numeric:true}));
-  // A shared comparison can return to a model beyond the first page of results.
   const {opened,target}=history.state||{};
-  if(target)limit=Math.max(limit,Math.ceil((sorted.findIndex(([r])=>r.key===target)+1)/12)*12);
-  $('mp-more').hidden=sorted.length<=limit;
-  return sorted.slice(0,limit).map((items,i)=>{
-   const r=items[0],sites=new Set(items.map(row=>row.origin));
+  const {page,shown,total}=modelFilters.catalogPage(list,limit,target);
+  limit=shown;
+  $('mp-more').hidden=shown===total;
+  $('mp-more').textContent='显示更多 · 还有 '+(total-shown)+' 个型号';
+  function modelRow({row,items,sites}){
    const line=[...sites].map(k=>esc(scopeName(k))).join(' · ');
-   const open=opened?opened.includes(r.key):target?target===r.key:i===0;
-   return '<details class="dash-model"'+(open?' open':'')+'><summary><img class="vendor-icon" alt="" src="'+stationUI.vendorSrc(r.vendor)+'"> <strong>'+
-    esc(r.id)+'</strong> <small>'+esc(r.vendor)+' · '+line+'</small></summary><div class="prices">'+
-    compareLink(r)+officialQuote(r)+priceBlocks(items)+'</div></details>';
+   const open=opened?opened.includes(row.key):target?target===row.key:total===1;
+   return '<details class="dash-model"'+(open?' open':'')+'><summary>'+
+    '<strong>'+modelName(row.id)+'</strong>'+
+    '<span class="site-total'+(sites.size>1?' multiple':'')+'" title="当前筛选匹配的站点数">'+sites.size+' 站</span>'+
+    '<span class="site-names">'+line+'</span></summary>'+
+    '<div class="prices">'+compareLink(row)+officialQuote(row)+priceBlocks(items)+'</div></details>';
+  }
+  return page.map(({row,count,size,releases})=>{
+   const title=familyTitle(row);
+   const maker=title===row.vendor?(row.media==='image'?'生图':'文本'):row.vendor;
+   const single=releases.size===1?releases.keys().next().value:'';
+   const heading='<div class="family-info"><div class="family-maker"><img class="vendor-icon" alt="" src="'+
+    stationUI.vendorSrc(row.vendor)+'">'+esc(maker)+'</div><h2>'+esc(title)+
+    (single?' <span class="family-version">'+esc(single)+'</span>':'')+'</h2>'+
+    '<small>'+size+' 个型号 · '+count+' 条报价</small></div>';
+   const models=Array.from(releases,([v,entries])=>{
+    const group=releases.size>1?'<h3 class="version-heading">'+(v?'版本 '+esc(v):'其他型号')+'</h3>':'';
+    return group+entries.map(modelRow).join('');
+   }).join('');
+   return '<section class="model-family'+(size<=2?' compact-family':'')+'" data-family="'+esc(row.series)+'" aria-label="'+esc(title)+'">'+
+    '<div class="family-rail">'+heading+'</div><div class="family-rows">'+models+'</div></section>';
   }).join('');
  }
  function draw(){

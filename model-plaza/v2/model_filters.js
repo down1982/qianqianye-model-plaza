@@ -61,5 +61,50 @@ const modelFilters=(()=>{
   }
   return rows.filter(({release:r})=>!r||compare(r.version,newest.get(r.line))===0);
  }
- return {series,groups,all,labels,seriesOf,release,compare,latestRows};
+
+ // Arrange already-filtered rows for display only. Each quote and comparison
+ // still belongs to its exact key, including spelling, qualifiers and origin.
+ function catalogPage(rows,minimum,target){
+  const grouped=new Map();
+  let total=0;
+  for(const r of rows){
+   const bucket=JSON.stringify([r.vendor,r.media,r.series,r.vendor==='未标注'?r.origin:'']);
+   if(!grouped.has(bucket))grouped.set(bucket,{row:r,models:new Map(),count:0});
+   const family=grouped.get(bucket);
+   if(!family.models.has(r.key)){
+    family.models.set(r.key,{row:r,items:[],sites:new Set()});
+    total++;
+   }
+   const model=family.models.get(r.key);
+   model.items.push(r);
+   model.sites.add(r.origin);
+   family.count++;
+  }
+  const rank=r=>r.series?all.indexOf(r.series):all.length;
+  const families=[...grouped.values()].sort(({row:a},{row:b})=>
+   rank(a)-rank(b)||a.vendor.localeCompare(b.vendor,'zh-CN')||a.media.localeCompare(b.media));
+  const edition=id=>(id.includes(':')?2:0)+Number(/-(high|pro)(?=:|$)/i.test(id));
+  const version=r=>r.series&&r.release?r.release.version:[];
+  // A single Claude, GPT or Gemini selection fits in four families. For
+  // longer lists, finish the last family and include a shared return target.
+  const through=target?families.findIndex(f=>f.models.has(target)):-1;
+  const page=[];
+  let shown=0;
+  for(const family of families){
+   if(families.length>4&&shown>=minimum&&page.length>through)break;
+   const models=[...family.models.values()].sort((a,b)=>
+    compare(version(b.row),version(a.row))||edition(a.row.id)-edition(b.row.id)||
+    b.sites.size-a.sites.size||a.row.id.localeCompare(b.row.id,'en',{numeric:true}));
+   const releases=new Map();
+   for(const m of models){
+    const v=version(m.row).join('.');
+    if(!releases.has(v))releases.set(v,[]);
+    releases.get(v).push(m);
+   }
+   page.push({row:family.row,count:family.count,size:models.length,releases});
+   shown+=models.length;
+  }
+  return {page,shown,total};
+ }
+ return {series,groups,all,labels,seriesOf,release,compare,latestRows,catalogPage};
 })();

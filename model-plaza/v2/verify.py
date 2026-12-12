@@ -350,6 +350,49 @@ with sync_playwright() as pw:
   expect(page.locator('#mp-source-list')).to_contain_text(q['asOf'])
   page.keyboard.press('Escape')
   expect(page.locator('#mp-source-list')).to_be_hidden()
+  # The real Claude entry shows whole families without treating variant IDs as one quote.
+  page.locator('.dash-lane[href="?view=models&pick=claude"]').click()
+  families=grid.locator('.model-family')
+  cards=grid.locator('.dash-model')
+  expect(families.locator('h2')).to_have_text(['Claude Fable 5.2','Claude Opus 5.5','Claude Sonnet 5.5','Claude Haiku 5.5'])
+  expect(page.locator('#mp-more')).to_be_hidden()
+  expect(cards).to_have_count(14)
+  expect(grid.locator('.dash-model[open]')).to_have_count(0)
+  for index,(size,quotes) in enumerate([(4,9),(4,13),(3,8),(3,7)]):
+   family=families.nth(index)
+   expect(family.locator('.family-info small')).to_have_text(f'{size} 个型号 · {quotes} 条报价')
+   expect(family.locator('.dash-model')).to_have_count(size)
+   expect(family.locator('article')).to_have_count(quotes)
+  fable=families.first
+  expect(fable.locator('summary strong')).to_have_text(['claude-fable-5-2','claude-fable-5.2','anthropic/claude-fable-5.2','claude-fable-5.2:batch'])
+  expect(fable.locator('.site-total')).to_have_text(['4 站','3 站','1 站','1 站'])
+  batch_row=fable.locator('.dash-model').last
+  batch_row.locator('summary').first.press('Enter')
+  expect(batch_row.locator('article')).to_have_count(1)
+  batch_row.locator('.compare-link').click()
+  expect(detail.locator('h2')).to_have_text('claude-fable-5.2:batch')
+  expect(detail.locator('article[data-origin=openrouter]')).to_have_count(1)
+  detail.locator('.compare-tools a').click()
+  expect(batch_row.locator('.compare-link')).to_be_focused()
+  latest.uncheck()
+  expect(fable.locator('.version-heading')).to_have_text(['版本 5.2','版本 5.1','版本 5'])
+  expect(cards).to_have_count(48)
+  latest.check()
+  expect(fable.locator('.version-heading')).to_have_count(0)
+  expect(cards).to_have_count(14)
+  expect(grid).not_to_contain_text('claude-opus-4-8')
+  search.fill('claude-opus-5-5-high')
+  expect(families).to_have_count(1)
+  expect(grid.locator('.dash-model[open]>summary strong')).to_have_text('claude-opus-5-5-high')
+  expect(grid.locator('.site-names')).to_have_text('千千叶')
+  # The compact header must not change the four-column layout of nested prices.
+  price_row=grid.locator('.compare-tier').first
+  expect(price_row).to_be_visible()
+  assert price_row.evaluate("""tier=>{
+    const cells=Array.from(tier.querySelectorAll('span')).slice(0,4);
+    return cells.length===4 && new Set(cells.map(el=>el.offsetTop)).size===1;
+  }""")
+  print(width,'passed: overview → 4 Claude families, 14 IDs, 37 quotes, keyboard, alternate routes, version headings and single-result expansion')
   page.locator('.mp-nav [data-view=models]').click()
   expect(page.locator('#mp-other')).to_be_hidden()
   expect(grid.locator('.dash-model>summary strong').first).to_have_text('claude-fable-5-2')
@@ -410,9 +453,12 @@ with sync_playwright() as pw:
    expect(grid.locator('.empty')).to_have_count(0)
   # The return link also locates a model beyond page one after opening a copied URL.
   page.goto(url+'?view=models&pick=compare')
+  expect(cards).to_have_count(14)
   page.locator('#mp-more').click()
-  cards=grid.locator('.dash-model')
-  expect(cards).to_have_count(24)
+  # The last complete family on page two is GPT Terra.
+  expect(cards).to_have_count(27)
+  expect(families.last).to_have_attribute('data-family','terra')
+  expect(families.last.locator('.dash-model')).to_have_count(4)
   target=cards.nth(15)
   target.locator('summary').first.click()
   exact=target.locator('strong').first.inner_text()
@@ -420,7 +466,7 @@ with sync_playwright() as pw:
   expect(detail.locator('h2')).to_have_text(exact)
   deep=page.url
   page.go_back()
-  expect(cards).to_have_count(24)
+  expect(cards).to_have_count(27)
   expect(target.locator('.compare-link')).to_be_visible()
   page.go_forward();expect(page).to_have_url(deep)
   page.reload()

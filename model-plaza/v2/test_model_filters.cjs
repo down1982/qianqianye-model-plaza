@@ -58,3 +58,47 @@ test('the three bulk selections are disjoint and individually editable',()=>{
  assert.equal(filters.seriesOf(row('openai/gpt-6.2-sol','OpenAI')),'sol');
  assert.equal(filters.seriesOf(row('google/gemini-4-neon','Google')),'neon');
 });
+
+function quote(id,origin='A',vendor='Anthropic',media='text'){
+ const r={...row(id,vendor,media),origin};
+ return {...r,key:JSON.stringify([vendor,id,media,vendor==='未标注'?origin:'']),
+  series:filters.seriesOf(r),release:filters.release(r)};
+}
+test('display groups keep exact spellings, editions, duplicate site groups and counts',()=>{
+ const rows=['claude-opus-5.5:batch','claude-opus-5-5-high','claude-opus-5.5','claude-opus-5-5'].map(id=>quote(id));
+ rows.push(quote('claude-opus-5-5','B'),quote('claude-opus-5-5','B'));
+ const {page,shown,total}=filters.catalogPage(rows,1);
+ assert.equal(page.length,1);
+ assert.equal(shown,4);
+ assert.equal(total,4);
+ assert.equal(page[0].count,6);
+ const models=page[0].releases.get('5.5');
+ assert.deepEqual(Array.from(models,m=>m.row.id),['claude-opus-5-5','claude-opus-5.5','claude-opus-5-5-high','claude-opus-5.5:batch']);
+ assert.equal(models[0].items.length,3);
+ assert.equal(models[0].sites.size,2);
+});
+test('older releases have ordered numeric headings only when included',()=>{
+ const rows=['claude-fable-5.9','claude-fable-5-10','anthropic/claude-fable-5.10','claude-fable-5'].map(id=>quote(id));
+ const releases=list=>filters.catalogPage(list,12).page[0].releases;
+ assert.deepEqual(Array.from(releases(rows).keys()),['5.10','5.9','5']);
+ assert.deepEqual(Array.from(releases(filters.latestRows(rows)).keys()),['5.10']);
+ assert.equal(releases(rows).get('5.10').length,2);
+});
+test('catalog pagination stops between families and includes a late return target',()=>{
+ const rows=['claude-fable-5-2','claude-opus-5-5','claude-opus-5-5-high','claude-sonnet-5-5','claude-haiku-5-5'].map(id=>quote(id));
+ rows.push(quote('gpt-6.2-astra','B','OpenAI'));
+ const first=filters.catalogPage(rows,2);
+ assert.equal(first.shown,3);
+ assert.equal(first.total,6);
+ assert.equal(first.page.length,2);
+ assert.equal(filters.catalogPage(rows,2,rows.at(-1).key).shown,6);
+ assert.equal(filters.catalogPage(rows,2,'missing').shown,3);
+});
+test('unclassified model groups keep media, maker and unlabelled origins separate',()=>{
+ const entries=[quote('unknown','A','未标注'),quote('unknown','B','未标注'),
+  quote('unknown','A','Other'),quote('unknown','A','Other','image')];
+ const {page,total}=filters.catalogPage(entries,12);
+ assert.equal(page.length,4);
+ assert.equal(total,4);
+ assert.ok(page.every(f=>f.count===1&&f.releases.has('')));
+});
