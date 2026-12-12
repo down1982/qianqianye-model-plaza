@@ -42,12 +42,20 @@
   return /^(deepseek-(?:v4(?:\.\d+)?|r1)|glm-5(?:[.:-]|$)|kimi-k[23](?:[.:-]|$)|minimax-m[34](?:[.:-]|$)|step[-.]?(?:3|4)(?:[.:-]|$)|qwen(?:3\.\d+-max|4)(?:[.:-]|$))/.test(n);
  }
  rows.forEach(x=>{x.vendor=canon(x.vendor);x.family=family(x);});
- function key(r){return [r.family||r.vendor,r.id].join('|');}
+ // Use the collector's exact ID. modelId is the station's displayed route.
+ function key(r){
+  return JSON.stringify([r.vendor,r.id,r.media||'text',r.vendor==='未标注'?r.origin:'']);
+ }
+ const quotes=new Map();
+ for(const row of rows){
+  const k=key(row);
+  if(!quotes.has(k))quotes.set(k,[]);
+  quotes.get(k).push(row);
+ }
  function getCount(f,isDom=false){return new Set(rows.filter(r=>r.kind==='token'&&r.family===f&&(!isDom||pick(r))).map(key)).size;}
  const sourceLink=(href,label)=>'<a href="'+esc(href)+'" target="_blank" rel="noopener noreferrer">'+label+'</a>';
  const viewURL=(v,f)=>'?view='+encodeURIComponent(v)+(f?'&family='+encodeURIComponent(f):'');
  let view, activeFamily='', activeSite='', limit=12;
- let copy;
  const q=$('mp-query'), filter=$('mp-filter'), mode=$('mp-family');
  const opts=(vals,labels,heading)=>'<option value="">'+heading+'</option>'+vals.map(x=>'<option value="'+esc(x)+'">'+esc(labels(x))+'</option>').join('');
  const focusBlurb={
@@ -91,14 +99,15 @@
  }
  const knownVendors=new Set(window.modelPlazaStation.primaryVendors);
  const vendorsFrom=url=>[...new Set(url.searchParams.getAll('vendor').map(v=>v.trim()).filter(Boolean).map(canon).filter(v=>knownVendors.has(v)))];
- function stationURL(k,vendors,type=''){
+ function stationURL(k,vendors,type='',query=''){
   const p=new URLSearchParams({view:k});
   for(const vendor of vendors)p.append('vendor',vendor);
   if(type)p.set('type',type);
+  if(query)p.set('q',query);
   return '?'+p;
  }
- function drawStationPicker(vendors,type){
-  $('station-sites').innerHTML=order.map(k=>'<a class="pill station-pill" href="'+esc(stationURL(k,vendors,type))+'"'+(k===view?' aria-current="true"':'')+' data-station="'+esc(k)+'">'+esc(sources[k].name)+'</a>').join('');
+ function drawStationPicker(vendors,type,query){
+  $('station-sites').innerHTML=order.map(k=>'<a class="pill station-pill" href="'+esc(stationURL(k,vendors,type,query))+'"'+(k===view?' aria-current="true"':'')+' data-station="'+esc(k)+'">'+esc(sources[k].name)+'</a>').join('');
  }
  function drawCrossSite(valid){
   const el=$('mp-filter');
@@ -135,28 +144,118 @@
   $('mp-out').innerHTML=html||'<p class="empty">没有匹配记录。换个筛选，或查看源站。</p>';
   $('mp-more').hidden=groups.length<=limit;
  }
- function set(reset=true,stationQuery=null){
+ // Keep credits and estimates separate even when the displayed symbol is USD.
+ const qianTerms=$('station-notice').textContent;
+ const creditSites=new Set(['aisz','flyrouter','relaxy','cloudflare']);
+ function billing(r){
+  if(creditSites.has(r.origin))return '站内额度 · '+r.currency+' / '+r.basis.replace(/^站内额度 \/ /,'');
+  return (r.markupPct?'':'公开报价 · ')+r.currency+' / '+r.basis;
+ }
+ function officialQuote(row){
+  const {officialEntry,officialSources}=window.modelPlazaStation;
+  const p=officialEntry({name:row.id,vendor:row.vendor,media:row.media||'text'});
+  if(!p?.lines?.length)return '<div class="compare-official">官方价格　—　'+esc(p?.note||'未核实同款官方价')+'</div>';
+  const amounts=p.lines.map(([k,v])=>'<span>'+esc(k)+' <b>'+esc(v)+'</b></span>').join('');
+  return '<div class="compare-official"><strong>官方价格</strong> '+esc(p.unit)+amounts+
+   '<small>'+[esc(p.note),esc(p.checkedOn),sourceLink(p.url||officialSources[p.source],'官方来源 ↗')].filter(Boolean).join(' · ')+'</small></div>';
+ }
+ function compareRecord(r){
+  const s=sources[r.origin];
+  const notes=[r.origin==='qianqianye'?qianTerms:s.note,...(r.notes||[]),...(r.extraCharges||[])];
+  const tiers=r.tiers.map(t=>'<div class="compare-tier">'+
+   '<small>'+esc(t.label)+'</small>'+token(t.p,r.currency,t.extra,r.media)+'</div>').join('');
+  return '<article data-origin="'+esc(r.origin)+'"><div class="compare-site">'+
+   sourceLink(r.link||s.source,esc(s.name)+' ↗')+'<span>'+esc(r.group)+'</span>'+
+   '<details><summary>适用条件</summary>'+esc(r.modelId||r.id)+' · '+esc(s.asOf)+'<br>'+notes.map(esc).join('<br>')+'</details>'+
+   '</div><div>'+tiers+'</div></article>';
+ }
+ function drawComparison(params,back){
+  const id=params.get('model'),vendor=params.get('maker'),media=params.get('media');
+  const head='<div class="compare-tools"><a href="'+esc(back)+'">← 返回 '+esc(sources[view].name)+'</a>';
+  const list=quotes.get(key({id,vendor,media,origin:view}));
+  if(!['text','image'].includes(media)||!list?.some(r=>r.origin===view)){
+   comparison.innerHTML=head+'</div><p class="empty">当前快照没有这条精确报价，请返回分站重新选择模型。</p>';
+   return;
+  }
+  const sections=new Map();
+  // Keep the originating station first, then other public rates, estimates and credits.
+  const priority=r=>r.origin===view?0:creditSites.has(r.origin)?3:r.markupPct?2:1;
+  for(const r of [...list].sort((a,b)=>priority(a)-priority(b))){
+   const k=billing(r);
+   if(!sections.has(k))sections.set(k,[]);
+   sections.get(k).push(r);
+  }
+  const blocks=Array.from(sections,([label,items])=>'<section class="compare-block"><h3>'+esc(label)+'</h3>'+
+   items.map(compareRecord).join('')+'</section>');
+  const sites=new Set([...sections.values()].flat().map(r=>r.origin));
+  const jump=sites.size>1?'<select id="jump-station" aria-label="跳到站点">'+opts([...sites],k=>sources[k].name,'跳到站点')+'</select>':'';
+  comparison.innerHTML=head+jump+'<button type="button" class="pill" id="copy-comparison" aria-live="polite">复制对照链接</button></div>'+
+   '<input hidden readonly aria-label="手动复制对照链接" id="manual-link">'+
+   '<h2 tabindex="-1">'+esc(id)+'</h2><p class="compare-meta">'+esc(vendor)+' · '+(media==='image'?'生图':'文本')+
+   '　'+sites.size+' 站 · '+list.length+' 条分组报价</p>'+
+   (vendor==='未标注'?'<p>厂商未标注，仅展示本站报价。</p>':sites.size===1?'<p>仅此站有精确报价，其他站暂无匹配。</p>':'')+
+   '<p class="compare-note">仅对照同厂商、同 ID、同类型的报价。币种不换算，站内额度不等于实付，— 表示未披露。</p>'+
+   officialQuote(list[0])+blocks.join('');
+  const button=$('copy-comparison'),manual=$('manual-link');
+  $('jump-station')?.addEventListener('change',e=>{
+   const target=comparison.querySelector('[data-origin="'+e.target.value+'"]');
+   if(!target)return;
+   target.scrollIntoView();
+   target.querySelector('a').focus({preventScroll:true});
+   e.target.value='';
+  });
+  button.onclick=async()=>{
+   const url=location.href;
+   try{
+    await navigator.clipboard.writeText(url);
+    button.textContent='已复制链接';
+    setTimeout(()=>button.textContent='复制对照链接',2000);
+   }catch{
+    button.textContent='请手动复制';
+    manual.value=url;manual.hidden=false;manual.select();
+   }
+  };
+ }
+ const comparison=document.createElement('section');
+ comparison.id='comparison';
+ $('mp-qian').before(comparison);
+ let syncSearch;
+ $('q').addEventListener('input',()=>syncSearch?.());
+ function set(){
   const u=new URL(location.href); view=u.searchParams.get('view')||'overview';
   if(!Object.hasOwn(pageTitle,view))view='overview';
   activeFamily=u.searchParams.get('family')||'';
   const types=view==='compare'?parents:view==='domestic'?domestic:[];
   if(!types.includes(activeFamily))activeFamily='';
   const stationView=Object.hasOwn(sources,view);
-  $('mp-qian').hidden=!stationView;$('mp-other').hidden=stationView;
+  const comparing=stationView&&u.searchParams.has('model');
+  comparison.hidden=!comparing;
+  $('mp-qian').hidden=!stationView||comparing;$('mp-other').hidden=stationView;
+  syncSearch=null;
   document.querySelectorAll('.mp-nav a').forEach(a=>a.dataset.view===view?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   if(stationView){
    const vendors=vendorsFrom(u), rawType=u.searchParams.get('type');
    let picked=vendors,type=['text','image'].includes(rawType)?rawType:'';
-   drawStationPicker(picked,type);
-   function syncStationURL(){
-    const next=new URL(location.href);
-    next.searchParams.delete('vendor');
-    for(const v of picked)next.searchParams.append('vendor',v);
-    if(type)next.searchParams.set('type',type);else next.searchParams.delete('type');
-    history.replaceState(null,'',next);
-    for(const a of $('station-sites').children)a.href=stationURL(a.dataset.station,picked,type);
+   const query=u.searchParams.get('q')||'';
+   if(comparing){
+    drawComparison(u.searchParams,stationURL(view,picked,type,query));
+    return;
    }
-   window.modelPlazaStation.show(view==='qianqianye'?null:sources[view],rows.filter(r=>r.origin===view),{query:stationQuery||'',vendors,type,onVendors:list=>{picked=list;syncStationURL()},onType:value=>{type=value;syncStationURL()}});
+   drawStationPicker(picked,type,query);
+   function syncStationURL(){
+    const text=$('q').value;
+    history.replaceState(null,'',stationURL(view,picked,type,text));
+    for(const a of $('station-sites').children)a.href=stationURL(a.dataset.station,picked,type,text);
+   }
+   syncSearch=syncStationURL;
+   function compareLink(m){
+    const row=m.quote||{id:m.name,vendor:m.vendor,origin:view,media:m.media};
+    const sites=new Set(quotes.get(key(row)).map(r=>r.origin));
+    const params=new URLSearchParams({model:row.id,maker:row.vendor,media:m.media});
+    const href=stationURL(view,picked,type,$('q').value)+'&'+params;
+    return '<a class="compare-link" href="'+esc(href)+'" aria-label="'+esc(row.id)+' 跨站对照，'+sites.size+' 站">跨站对照 · '+sites.size+' 站</a>';
+   }
+   window.modelPlazaStation.show(view==='qianqianye'?null:sources[view],rows.filter(r=>r.origin===view),{query,vendors,type,compareLink,onVendors:list=>{picked=list;syncStationURL()},onType:value=>{type=value;syncStationURL()}});
    return;
   }
   $('mp-heading').textContent=pageTitle[view];
@@ -164,7 +263,7 @@
   mode.innerHTML=opts(types,x=>names[x],'全部系列');mode.value=activeFamily;
   activeSite=u.searchParams.get('site')||'';
   if(!Object.hasOwn(sources,activeSite))activeSite='';
-  if(reset){q.value='';limit=12;}
+  q.value='';limit=12;
   draw();
  }
  mode.addEventListener('change',()=>{const u=new URL(location.href);if(mode.value)u.searchParams.set('family',mode.value);else u.searchParams.delete('family');history.replaceState(null,'',u);activeFamily=mode.value;limit=12;draw();});
@@ -184,12 +283,20 @@
   e.preventDefault();
   if(a.dataset.station){
    if(a.dataset.station===view)return;
-   const query=window.modelPlazaStation.query();
-   history.pushState(null,'',a.href);set(true,query);
+   history.pushState(null,'',a.href);set();
    $('station-sites').querySelector('[aria-current="true"]')?.focus({preventScroll:true});
    return;
   }
-  history.pushState(null,'',a.href);set();window.scrollTo({top:0,behavior:'instant'});
+  const returnFrom=comparison.contains(a)?location.href:null;
+  history.pushState(null,'',a.href);set();
+  if(returnFrom){
+   const link=Array.from($('results').querySelectorAll('.compare-link')).find(el=>el.href===returnFrom&&el.getClientRects().length);
+   (link||$('q')).scrollIntoView({block:'center'});
+   link?.focus({preventScroll:true});
+  }else if(!comparison.hidden){
+   comparison.querySelector('h2')?.focus({preventScroll:true});
+   comparison.scrollIntoView();
+  }else window.scrollTo({top:0,behavior:'instant'});
  });
  window.addEventListener('popstate',()=>set());
  $('mp-source-list').innerHTML=order.map(k=>{const s=sources[k];return '<li>'+sourceLink(s.source,esc(s.name))+' · '+esc(s.asOf)+'</li>'}).join('')+'<li>'+sourceLink('https://api.muteki.site/model-plaza','Muteki')+' · 待核，未列报价</li>';

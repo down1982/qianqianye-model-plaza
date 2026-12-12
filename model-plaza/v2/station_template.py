@@ -21,7 +21,7 @@ def apply(s, vendor_code):
 '''+vendor_code+'''
 const qianData=JSON.parse(get('data').textContent);
 let data=qianData, station=null, groups=[], groupList=[], placements=[];
-let selectedVendors=new Set(), vendorChanged=()=>{}, typeChanged=()=>{};
+let selectedVendors=new Set(), vendorChanged=()=>{}, typeChanged=()=>{}, compareLink;
 function drawVendors(){
  get('vendor').replaceChildren();
  buttons('vendor',primaryVendors,x=>x,x=>x==='Anthropic'?'warm':'typed');
@@ -59,6 +59,7 @@ function onStation(info,list,stationOptions={}){
  selectedVendors=new Set(stationOptions.vendors||[]);
  vendorChanged=stationOptions.onVendors||(()=>{});
  typeChanged=stationOptions.onType||(()=>{});
+ compareLink=stationOptions.compareLink||(()=>'');
  for(const k of facetKeys){st[k]='';get(k).replaceChildren();}
  st.kind=['text','image'].includes(stationOptions.type)?stationOptions.type:'';
  get('q').value=stationOptions.query||'';get('all-versions').checked=false;openedFolds.clear();
@@ -89,7 +90,7 @@ function makePlacements(){return data.models.flatMap'''+s[b+len('const placement
     one("value!==st[k]&&!available[k].has(value)", "!pressFacet(k,value)&&!available[k].has(value)")
     one("String(value===st[k])","String(pressFacet(k,value))")
     one("!q&&!Object.values(st).some(Boolean)","!q&&!selectedVendors.size&&!st.kind")
-    one("get('q').value='';render();get('q').focus()", "updateVendor('');typeChanged('');drawVendors();get('q').value='';render();get('q').focus()")
+    one("get('q').value='';render();get('q').focus()", "get('q').value='';updateVendor('');typeChanged('');drawVendors();render();get('q').focus()")
     one("没有匹配的模型，请调整筛选或搜索词。", "当前站点无匹配模型。保留厂商筛选，可切换站点或清除筛选。")
     one("if(q&&!p.search.includes(q))continue;","if(q&&!q.split(/\\s+/).every(w=>p.search.includes(w)))continue;")
     one("function officialCell(m){","""function officialEntry(m){
@@ -125,6 +126,7 @@ function stationNotes(r){
 }
 function row(m,legacy,control='',groupPrices){""")
     one("const rule=(mobile=false)=>tiered?", "const rule=(mobile=false)=>m.quote?stationNotes(m.quote):tiered?")
+    one("""+'<span class="mobile-billing">""", """+compareLink(m)+'<span class="mobile-billing">""")
     one("if(token)price=[0,1,2]", "if(m.quote)price=stationPrice(m.quote,token);\nelse if(token)price=[0,1,2]")
     # Same label appears once on narrow screens and once in the desktop billing column.
     assert s.count("esc(kinds[m.kind]||m.kind)")==2
@@ -139,5 +141,5 @@ const priceUnit=station?[...new Set(ms.map(m=>m.quote?.basis).filter(Boolean))].
     one("const hit=pattern.exec(m.name);","const hit=pattern.exec((m.sortName||m.name).toLowerCase());")
     one("厂商识别与接口兼容协议独立；各筛选互相校验：当前无匹配的选项置灰，已选条件保留。","仅收录公开可核实的文本和生图 Token 报价；当前无匹配的选项置灰。")
     one("Object.hasOwn(groupPriceInfo.groups,g)?","!station&&Object.hasOwn(groupPriceInfo.groups,g)?")
-    one("setTimeout(()=>get('toast').hidden=true,2500)});render();","setTimeout(()=>get('toast').hidden=true,2500)});\nwindow.modelPlazaStation=Object.freeze({show:onStation,query:()=>get('q').value,type:()=>st.kind,canonicalVendor,primaryVendors});")
+    one("setTimeout(()=>get('toast').hidden=true,2500)});render();","setTimeout(()=>get('toast').hidden=true,2500)});\nwindow.modelPlazaStation=Object.freeze({show:onStation,query:()=>get('q').value,type:()=>st.kind,canonicalVendor,primaryVendors,officialEntry,officialSources:official.sources});")
     return s
