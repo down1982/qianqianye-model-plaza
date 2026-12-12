@@ -1,0 +1,94 @@
+{
+  "sources": {
+    "inference-net": {
+      "name": "Inference.net",
+      "source": "https://inference.net/models.json",
+      "asOf": "2026-12-12T11:57:47+08:00",
+      "models": 3,
+      "note": "仅收录公开 Hosted PAYG 文本报价，逐项对照近期目录和模型实时价卡；不含订阅、赠金、其它路线或企业协议价。"
+    }
+  },
+  "rows": [
+    {
+      "origin": "inference-net",
+      "id": "moonshotai/kimi-k3.1-pro",
+      "modelId": "moonshotai/kimi-k3.1-pro",
+      "vendor": "Moonshot",
+      "kind": "token",
+      "media": "text",
+      "currency": "USD",
+      "basis": "百万 Token",
+      "group": "Hosted PAYG",
+      "tiers": [
+        {
+          "label": "",
+          "p": [
+            "1.8",
+            "9",
+            "0.198",
+            null
+          ],
+          "extra": {}
+        }
+      ],
+      "notes": [
+        "仅对应本行精确型号。缓存写入未公开，不按零计。"
+      ],
+      "link": "https://inference.net/models/kimi-k3-1-pro/"
+    },
+    {
+      "origin": "inference-net",
+      "id": "deepseek-v4.1-flash-1017",
+      "modelId": "deepseek-v4.1-flash-1017",
+      "vendor": "DeepSeek",
+      "kind": "token",
+      "media": "text",
+      "currency": "USD",
+      "basis": "百万 Token",
+      "group": "Hosted PAYG",
+      "tiers": [
+        {
+          "label": "",
+          "p": [
+            "0.08",
+            "0.635",
+            "0.007",
+            null
+          ],
+          "extra": {}
+        }
+      ],
+      "notes": [
+        "仅对应本行精确型号。缓存写入未公开，不按零计。"
+      ],
+      "link": "https://inference.net/models/deepseek-v4-1-flash-1017/"
+    },
+    {
+      "origin": "inference-net",
+      "id": "glm-5.3-flash",
+      "modelId": "glm-5.3-flash",
+      "vendor": "智谱",
+      "kind": "token",
+      "media": "text",
+      "currency": "USD",
+      "basis": "百万 Token",
+      "group": "Hosted PAYG",
+      "tiers": [
+        {
+          "label": "",
+          "p": [
+            "0.1",
+            "0.28",
+            "0.023",
+            null
+          ],
+          "extra": {}
+        }
+      ],
+      "notes": [
+        "仅对应本行精确型号。缓存写入未公开，不按零计。"
+      ],
+      "link": "https://inference.net/models/glm-5-3-flash/"
+    }
+  ]
+}

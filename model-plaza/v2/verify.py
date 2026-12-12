@@ -44,6 +44,25 @@ with sync_playwright() as pw:
    expect(site(k)).to_have_attribute('aria-current','true')
    expect(page.locator('#vendor button')).to_have_count(11)
    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
+  if 'inference-net' in x['sources']:
+   site('inference-net').click()
+   expect(grid.locator('tr[data-model]')).to_have_count(3)
+   expect(kind('image')).to_be_disabled()
+   for ident, rates in {
+    'moonshotai/kimi-k3.1-pro': ('US$1.80','US$9.00','US$0.198'),
+    'deepseek-v4.1-flash-1017': ('US$0.08','US$0.635','US$0.007'),
+    'glm-5.3-flash': ('US$0.10','US$0.28','US$0.023'),
+   }.items():
+    row=grid.locator('tr[data-model]').filter(has_text=re.compile(re.escape(ident),re.I))
+    expect(row).to_have_count(1)
+    for i, rate in enumerate(rates): expect(row.locator('td.price').nth(i)).to_have_text(rate)
+   expect(grid).not_to_contain_text('cyber')
+   chip('Moonshot').click()
+   expect(grid.locator('tr[data-model]')).to_have_count(1)
+   page.reload(wait_until='domcontentloaded')
+   expect(site('inference-net')).to_have_attribute('aria-current','true')
+   expect(grid.locator('tr[data-model]')).to_have_count(1)
+   chip('Moonshot').click()
   if 'cloudflare' in x['sources']:
    site('cloudflare').click()
    expect(grid.locator('tr[data-model]')).to_have_count(3)
