@@ -22,7 +22,7 @@ let station,compareLink;
     s=s[:a]+'''const fmt=new Intl.NumberFormat('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:12});
 function venueMoney(p,c){
  if(p===null||p===undefined||p===''||!Number.isFinite(Number(p))||Number(p)<0)return '—';
- return (c==='CNY'?'¥':c==='USD'?'US$':'')+fmt.format(Number(p));
+ return (c==='CNY'?'¥':c==='USD'?'US$':c==='EUR'?'€':'')+fmt.format(Number(p));
 }
 function link(href,label){
  return /^https:\\/\\//.test(href||'')?'<a class="official-source" href="'+esc(href)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+'</a>':'';

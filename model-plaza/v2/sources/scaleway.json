@@ -1,0 +1,67 @@
+{
+  "sources": {
+    "scaleway": {
+      "name": "Scaleway",
+      "source": "https://www.scaleway.com/en/pricing/model-as-a-service/#generative-apis-serverless",
+      "asOf": "2026-12-13T04:01:07+00:00",
+      "models": 2,
+      "note": "巴黎区实时 Serverless，EUR 公开未税价；免费 Token 和批量折扣不抵扣标准价。"
+    }
+  },
+  "rows": [
+    {
+      "origin": "scaleway",
+      "id": "deepseek-v4.1-flash-1017",
+      "modelId": "deepseek-v4.1-flash-1017",
+      "vendor": "DeepSeek",
+      "kind": "token",
+      "media": "text",
+      "currency": "EUR",
+      "basis": "百万 Token",
+      "group": "Paris Serverless",
+      "tiers": [
+        {
+          "label": "",
+          "p": [
+            "0.60",
+            "1.80",
+            "0.12",
+            null
+          ],
+          "extra": {}
+        }
+      ],
+      "notes": [
+        "巴黎 Serverless 实时标准价，未含税。不含批量折扣、免费额度与专用部署。"
+      ],
+      "link": "https://www.scaleway.com/en/pricing/model-as-a-service/#generative-apis-serverless"
+    },
+    {
+      "origin": "scaleway",
+      "id": "glm-5.3",
+      "modelId": "glm-5.3",
+      "vendor": "智谱",
+      "kind": "token",
+      "media": "text",
+      "currency": "EUR",
+      "basis": "百万 Token",
+      "group": "Paris Serverless",
+      "tiers": [
+        {
+          "label": "",
+          "p": [
+            "1.80",
+            "5.50",
+            null,
+            null
+          ],
+          "extra": {}
+        }
+      ],
+      "notes": [
+        "巴黎 Serverless 实时标准价，未含税。不含批量折扣、免费额度与专用部署。"
+      ],
+      "link": "https://www.scaleway.com/en/pricing/model-as-a-service/#generative-apis-serverless"
+    }
+  ]
+}

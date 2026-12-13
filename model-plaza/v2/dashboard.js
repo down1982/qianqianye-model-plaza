@@ -9,7 +9,7 @@
  const order=Object.keys(sources);
  const esc=v=>String(v??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
  const num=new Intl.NumberFormat('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:12});
- const sym=c=>c==='CNY'?'¥':c==='USD'?'US$':'';
+ const sym=c=>c==='CNY'?'¥':c==='USD'?'US$':c==='EUR'?'€':'';
  const money=(p,c)=>p!=null && p!=='' && Number.isFinite(Number(p)) && Number(p)>=0?sym(c)+num.format(p):'—';
  const token=(v,c,extra,media)=>[...(media==='image'?['图像输入','图像输出','缓存读','缓存写']:['输入','输出','缓存读','缓存写']).map((k,i)=>[k,v[i]]),...Object.entries(extra||{})].map(([k,n])=>'<span>'+esc(k)+' <b>'+money(n,c)+'</b></span>').join('');
  const qRows=qdata.models.flatMap(m=>m.groups.map(group=>{
@@ -293,7 +293,7 @@
   const open=history.state?.expandedRates?.includes(rateKey)??false;
   const toggle=rates.length>1?'<button type="button" class="rate-toggle" data-rate-key="'+esc(rateKey)+'" aria-expanded="'+open+'" aria-label="'+
    esc(name)+' 的 '+rates.length+' 档报价">'+rates.length+' 档</button>':'';
-  const currency={CNY:'人民币',USD:'美元'}[first.currency]||first.currency;
+  const currency={CNY:'人民币',USD:'美元',EUR:'欧元'}[first.currency]||first.currency;
   const label=creditSites.has(first.origin)?'站内额度':first.markupPct?'含 '+first.markupPct+'% 估算':currency;
   const lines=rates.map(({row:r,tier:t,firstTier},index)=>{
    const condition=[multiGroup?r.group:'',t.label].filter(Boolean).join(' · ');
