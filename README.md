@@ -100,3 +100,15 @@ python -m unittest test_collect_cloudflare
 # 人工核对后再将快照替换到 sources/cloudflare.json
 python assemble.py && python verify.py
 ```
+
+### Baseten Model APIs
+
+仅采用公开 Model APIs 实时美元价，不采用专用部署、Training 或 Loops。保留站方精确模型 ID，缓存写入未知。按公开定价页及四个 ID 证据页（路径见采集器）依次保存为 `baseten-pricing.html`、`glm54.html`、`glm53.html`、`kimi.html`、`deepseek.html`。DeepSeek 1017 的明细页同时核对标准价和文本输出。原始 HTML 不提交到公共仓库。
+
+```sh
+cd model-plaza/v2
+python collect_baseten.py /path/to/capture 'YYYY-MM-DDTHH:MM:SS+00:00' /tmp/baseten.json
+python -m unittest test_collect_baseten
+# 核对后再更新 sources/baseten.json
+python assemble.py && python verify.py
+```

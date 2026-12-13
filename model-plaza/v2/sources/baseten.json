@@ -1,0 +1,121 @@
+{
+  "sources": {
+    "baseten": {
+      "name": "Baseten",
+      "source": "https://www.baseten.co/pricing/",
+      "asOf": "2026-12-13T07:57:00+00:00",
+      "models": 4,
+      "note": "Model APIs 公布的实时 Token 价，不含专用部署、训练和 Loops；未披露缓存写入。"
+    }
+  },
+  "rows": [
+    {
+      "origin": "baseten",
+      "id": "zai-org/GLM-5.4",
+      "modelId": "zai-org/GLM-5.4",
+      "vendor": "智谱",
+      "kind": "token",
+      "media": "text",
+      "currency": "USD",
+      "basis": "百万 Token",
+      "group": "Baseten Model APIs",
+      "tiers": [
+        {
+          "label": "",
+          "p": [
+            "1.40",
+            "4.40",
+            "0.18",
+            null
+          ],
+          "extra": {}
+        }
+      ],
+      "notes": [
+        "Model APIs 公布的实时 Token 价，不含专用部署、训练和 Loops；未披露缓存写入。"
+      ],
+      "link": "https://www.baseten.co/resources/changelog/glm-54-available-on-baseten/"
+    },
+    {
+      "origin": "baseten",
+      "id": "zai-org/GLM-5.3-Flash",
+      "modelId": "zai-org/GLM-5.3-Flash",
+      "vendor": "智谱",
+      "kind": "token",
+      "media": "text",
+      "currency": "USD",
+      "basis": "百万 Token",
+      "group": "Baseten Model APIs",
+      "tiers": [
+        {
+          "label": "",
+          "p": [
+            "0.15",
+            "0.50",
+            "0.03",
+            null
+          ],
+          "extra": {}
+        }
+      ],
+      "notes": [
+        "Model APIs 公布的实时 Token 价，不含专用部署、训练和 Loops；未披露缓存写入。"
+      ],
+      "link": "https://www.baseten.co/resources/changelog/glm-53-flash-available-on-baseten/"
+    },
+    {
+      "origin": "baseten",
+      "id": "moonshotai/Kimi-K3.1-Pro",
+      "modelId": "moonshotai/Kimi-K3.1-Pro",
+      "vendor": "Moonshot",
+      "kind": "token",
+      "media": "text",
+      "currency": "USD",
+      "basis": "百万 Token",
+      "group": "Baseten Model APIs",
+      "tiers": [
+        {
+          "label": "",
+          "p": [
+            "2.00",
+            "10.00",
+            "0.20",
+            null
+          ],
+          "extra": {}
+        }
+      ],
+      "notes": [
+        "Model APIs 公布的实时 Token 价，不含专用部署、训练和 Loops；未披露缓存写入。"
+      ],
+      "link": "https://www.baseten.co/resources/changelog/kimi-k31-pro-available-on-baseten/"
+    },
+    {
+      "origin": "baseten",
+      "id": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "modelId": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "vendor": "DeepSeek",
+      "kind": "token",
+      "media": "text",
+      "currency": "USD",
+      "basis": "百万 Token",
+      "group": "Baseten Model APIs",
+      "tiers": [
+        {
+          "label": "",
+          "p": [
+            "0.30",
+            "1.20",
+            "0.007",
+            null
+          ],
+          "extra": {}
+        }
+      ],
+      "notes": [
+        "Model APIs 公布的实时 Token 价，不含专用部署、训练和 Loops；未披露缓存写入。"
+      ],
+      "link": "https://www.baseten.co/library/deepseek-v41-flash-1017/"
+    }
+  ]
+}
