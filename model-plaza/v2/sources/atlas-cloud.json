@@ -1,0 +1,121 @@
+{
+  "sources": {
+    "atlas-cloud": {
+      "name": "Atlas Cloud",
+      "source": "https://www.atlascloud.ai/pricing/models",
+      "asOf": "2026-12-13T11:01:00+00:00",
+      "models": 4,
+      "note": "Atlas Cloud 公开按量 USD 价。缓存写入未披露；不含 Coding Plan、赠金、专用算力或定制折扣。"
+    }
+  },
+  "rows": [
+    {
+      "origin": "atlas-cloud",
+      "id": "deepseek-ai/deepseek-v4.1-flash-1017",
+      "modelId": "deepseek-ai/deepseek-v4.1-flash-1017",
+      "vendor": "DeepSeek",
+      "kind": "token",
+      "media": "text",
+      "currency": "USD",
+      "basis": "百万 Token",
+      "group": "Atlas Cloud On-Demand",
+      "tiers": [
+        {
+          "label": "",
+          "p": [
+            "0.3",
+            "1.2",
+            "0.006",
+            null
+          ],
+          "extra": {}
+        }
+      ],
+      "notes": [
+        "Atlas Cloud 公开按量 USD 价。缓存写入未披露；不含 Coding Plan、赠金、专用算力或定制折扣。"
+      ],
+      "link": "https://www.atlascloud.ai/pricing/models/calculator?model=deepseek-ai%2Fdeepseek-v4.1-flash-1017"
+    },
+    {
+      "origin": "atlas-cloud",
+      "id": "deepseek-ai/deepseek-v4.1-flash",
+      "modelId": "deepseek-ai/deepseek-v4.1-flash",
+      "vendor": "DeepSeek",
+      "kind": "token",
+      "media": "text",
+      "currency": "USD",
+      "basis": "百万 Token",
+      "group": "Atlas Cloud On-Demand",
+      "tiers": [
+        {
+          "label": "",
+          "p": [
+            "0.3",
+            "1.2",
+            "0.03",
+            null
+          ],
+          "extra": {}
+        }
+      ],
+      "notes": [
+        "Atlas Cloud 公开按量 USD 价。缓存写入未披露；不含 Coding Plan、赠金、专用算力或定制折扣。"
+      ],
+      "link": "https://www.atlascloud.ai/pricing/models/calculator?model=deepseek-ai%2Fdeepseek-v4.1-flash"
+    },
+    {
+      "origin": "atlas-cloud",
+      "id": "zai-org/glm-5.4",
+      "modelId": "zai-org/glm-5.4",
+      "vendor": "智谱",
+      "kind": "token",
+      "media": "text",
+      "currency": "USD",
+      "basis": "百万 Token",
+      "group": "Atlas Cloud On-Demand",
+      "tiers": [
+        {
+          "label": "",
+          "p": [
+            "1.4",
+            "4.4",
+            "0.26",
+            null
+          ],
+          "extra": {}
+        }
+      ],
+      "notes": [
+        "Atlas Cloud 公开按量 USD 价。缓存写入未披露；不含 Coding Plan、赠金、专用算力或定制折扣。"
+      ],
+      "link": "https://www.atlascloud.ai/pricing/models/calculator?model=zai-org%2Fglm-5.4"
+    },
+    {
+      "origin": "atlas-cloud",
+      "id": "zai-org/glm-5.3-flash",
+      "modelId": "zai-org/glm-5.3-flash",
+      "vendor": "智谱",
+      "kind": "token",
+      "media": "text",
+      "currency": "USD",
+      "basis": "百万 Token",
+      "group": "Atlas Cloud On-Demand",
+      "tiers": [
+        {
+          "label": "",
+          "p": [
+            "0.15",
+            "0.5",
+            "0.03",
+            null
+          ],
+          "extra": {}
+        }
+      ],
+      "notes": [
+        "Atlas Cloud 公开按量 USD 价。缓存写入未披露；不含 Coding Plan、赠金、专用算力或定制折扣。"
+      ],
+      "link": "https://www.atlascloud.ai/pricing/models/calculator?model=zai-org%2Fglm-5.3-flash"
+    }
+  ]
+}

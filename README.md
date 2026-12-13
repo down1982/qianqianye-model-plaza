@@ -112,3 +112,11 @@ python -m unittest test_collect_baseten
 # 核对后再更新 sources/baseten.json
 python assemble.py && python verify.py
 ```
+
+### Atlas Cloud
+只采集公开 On-Demand USD 文本价，从同一型号卡的计算器链接核对原始 ID，读取每百万 Token 的输入、输出和缓存读取。遇到期限定价、币种、折扣或结构不明，保留现有快照，不自动覆盖。上游 SSR 原始页面留在私有复跑材料，不提交公共仓。不同 DeepSeek V4.1 Flash 路由有不同缓存价，不能合并。
+
+```sh
+python collect_atlas_cloud.py /path/to/atlas-pricing.html 'YYYY-MM-DDTHH:MM:SS+00:00' /tmp/atlas-cloud.json
+python -m unittest test_collect_atlas_cloud
+```
