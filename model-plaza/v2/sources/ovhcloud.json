@@ -1,0 +1,40 @@
+{
+  "sources": {
+    "ovhcloud": {
+      "name": "OVHcloud",
+      "source": "https://www.ovhcloud.com/en/public-cloud/prices/?currency=USD",
+      "asOf": "2026-12-13T01:05:44+00:00",
+      "models": 1,
+      "note": "仅收录经官方 USD 价目表与精确型号页交叉核对的托管文本报价，不含专用算力与其他地区或币种。"
+    }
+  },
+  "rows": [
+    {
+      "origin": "ovhcloud",
+      "id": "DeepSeek-V4.1-Flash-1017",
+      "modelId": "DeepSeek-V4.1-Flash-1017",
+      "vendor": "DeepSeek",
+      "kind": "token",
+      "media": "text",
+      "currency": "USD",
+      "basis": "百万 Token",
+      "group": "AI Endpoints",
+      "tiers": [
+        {
+          "label": "",
+          "p": [
+            "0.31",
+            "1.25",
+            null,
+            null
+          ],
+          "extra": {}
+        }
+      ],
+      "notes": [
+        "OVHcloud 国际 USD 公开价，未含税。仅文本输出；缓存读写价格未公开。不同地区或币种的官网报价不混用。"
+      ],
+      "link": "https://www.ovhcloud.com/en/public-cloud/ai-endpoints/catalog/deepseek-v4-1-flash-1017/"
+    }
+  ]
+}
