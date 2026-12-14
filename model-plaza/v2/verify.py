@@ -2,7 +2,8 @@ from pathlib import Path
 import json,sys,re,os
 from playwright.sync_api import sync_playwright,expect
 from token_scope import qualified,NON_TEXT
-actual=Path('index.html').read_text()
+fixture=Path('legacy-test-fixture.html')
+actual=fixture.read_text()
 def data(raw,key): return json.loads(re.search(r'id="'+key+r'">(.*?)</script>',raw,re.S)[1])
 q=data(actual,'data'); x=data(actual,'mp-extra'); cat=data(actual,'mp-catalog'); groups=data(actual,'group-price-data')
 assert len(q['models'])==42 and all(m['kind']=='token' and not NON_TEXT.search(m['name']) for m in q['models'])
@@ -23,7 +24,7 @@ if Path('../../old-index.html').exists():
  assert all(current[key]==row for key,row in original.items())
  assert all(original[r['origin'],r['id'],r['group']]==r for r in x['rows'] if (r['origin'],r['id'],r['group']) in original)
 
-url=sys.argv[1] if len(sys.argv)>1 else (Path.cwd()/'index.html').as_uri()
+url=sys.argv[1] if len(sys.argv)>1 else fixture.resolve().as_uri()
 with sync_playwright() as pw:
  b=pw.chromium.launch(executable_path=os.environ.get('MP_CHROMIUM'),args=['--no-sandbox'])
  for width in [390,1440]:

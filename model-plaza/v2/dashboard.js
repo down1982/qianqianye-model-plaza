@@ -4,7 +4,7 @@
  const qdata=parse('data'), qp=parse('group-price-data'), or=parse('mp-catalog'), extra=parse('mp-extra');
  const sources={
   qianqianye:{name:'千千叶',asOf:qdata.asOf,source:qdata.source,models:qdata.models.length,note:'已审核分组人民币报价，保留长上下文及峰谷条件。'},
-  ...extra.sources, openrouter:{name:'OpenRouter',asOf:or.asOf,source:'https://openrouter.ai/models',models:or.models.length+new Set(extra.rows.filter(r=>r.origin==='openrouter').map(r=>r.modelId)).size,note:'公开文本基础价，以及专用端点可核实的图像 Token 费率。'}
+  ...extra.sources, ...(!extra.archivedStations?.includes('openrouter')?{openrouter:{name:'OpenRouter',asOf:or.asOf,source:'https://openrouter.ai/models',models:or.models.length+new Set(extra.rows.filter(r=>r.origin==='openrouter').map(r=>r.modelId)).size,note:'公开文本基础价，以及专用端点可核实的图像 Token 费率。'}}:{})
  };
  const order=Object.keys(sources);
  const esc=v=>String(v??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
@@ -66,7 +66,7 @@
  function readState(params){
   const route=params.get('view')||'overview';
   const legacy=['compare','domestic','image'].includes(route);
-  view=legacy?(order.includes(params.get('site'))?params.get('site'):'models'):scopes.includes(route)?route:'overview';
+  view=legacy?(order.includes(params.get('site'))?params.get('site'):'models'):scopes.includes(route)?route:extra.archivedStations?.includes(route)?'models':'overview';
   let picked=(params.get('pick')||'').split(',');
   if(legacy){
    const f=params.get('family');

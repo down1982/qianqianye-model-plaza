@@ -1,8 +1,14 @@
-import re,json
+import argparse,re,json
 from station_template import apply as apply_station_template
 from pathlib import Path
 from official_registry import read as read_official_registry
 from token_scope import NON_TEXT, amount, qualified
+parser=argparse.ArgumentParser()
+parser.add_argument('--legacy-test-fixture',type=Path,help='Write the original unfiltered build to a separate local test fixture.')
+args=parser.parse_args()
+if args.legacy_test_fixture and args.legacy_test_fixture.resolve().name=='index.html':
+    parser.error('Legacy test fixture must not be named index.html.')
+archived=set(json.loads(Path('archived-stations.json').read_text())) if not args.legacy_test_fixture else set()
 s=Path('baseline.html').read_text()
 def replace_one(old,new):
     global s
@@ -54,7 +60,7 @@ def token_groups(d):
     return d
 embedded('group-price-data',token_groups)
 def text_catalog(d):
-    d['models']=[a for a in d['models'] if not NON_TEXT.search(a[0]) and amount(a[1]) and amount(a[2])]
+    d['models']=[] if 'openrouter' in archived else [a for a in d['models'] if not NON_TEXT.search(a[0]) and amount(a[1]) and amount(a[2])]
     return d
 embedded('mp-catalog',text_catalog)
 payload['rows']=[r for r in payload['rows'] if qualified(r)]
@@ -62,6 +68,9 @@ image_rows=json.loads(Path('openrouter_images.json').read_text())
 assert all(qualified(r) and r['origin']=='openrouter' and r['media']=='image' for r in image_rows)
 payload['rows']+=image_rows
 payload.pop('packages',None)
+payload['archivedStations']=sorted(archived)
+payload['rows']=[r for r in payload['rows'] if r['origin'] not in archived]
+payload['sources']={k:v for k,v in payload['sources'].items() if k not in archived}
 for k,info in payload['sources'].items():
     info['models']=len({r['id'] for r in payload['rows'] if r['origin']==k})
     info.pop('apiOnly',None)
@@ -74,5 +83,5 @@ i=s.rfind("<script>")-len("</script>")
 assert i>0
 s=s[:i+9]+'<script type="application/json" id="mp-extra">'+extra+'</script><script>'+Path('model_filters.js').read_text()+'\n'+Path('dashboard.js').read_text()+'</script></body></html>\n'
 s=apply_station_template(s,Path('vendors.js').read_text())
-Path('index.html').write_text(s)
+(args.legacy_test_fixture or Path('index.html')).write_text(s)
 print('built',len(s))

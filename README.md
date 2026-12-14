@@ -2,6 +2,10 @@
 
 「总览」单独列出站点和重点模型系列。进入「模型报价」后，可以在全部站点查同款报价，也可以选择单站查看分组价。顶部「报价来源」列出快照时间和原始链接。
 
+### 个人比价收录口径
+
+只展示个人能核实的公开报价。重点标准路线只转报上游牌价、额外收费，或未核到可比较折扣的网关，按 `model-plaza/v2/archived-stations.json` 从总览、站点选择和跨站报价一并归档。保留历史快照和官方参考价；不把试用额度、企业协议或站内余额当作现金折扣。恢复某站前先核对同型号、同计费条件及适用账户。
+
 ### 筛选模型
 
 - 在「全部站点」中，先按系列浏览，再点具体型号查看报价。收起时显示完整 ID 和去重后的站点数，宽屏还会列出站点名称。系列标题统计匹配的型号和报价条数，一个站点可以有多条分组报价。
@@ -18,14 +22,14 @@
 | 词元枢阁 | New API 公开分组；以站内美元额度列示，不视为人民币实付 |
 | RelaxyCode | 公共基础价、上下文档、缓存读写和分时规则；套餐实付及额度另列 |
 | PackyAPI | 站方所列官方基准及公开折扣区间；不折算为实际扣费 |
-| OpenRouter | 公开文本美元目录；基础价不包含附加费用 |
-| AIHubMix | 首批六个重点文本型号的公开美元价，保留上下文阶梯和缓存读写；附加费用另看源站 |
 | FlyRouter | 六个重点文本模型，公开分组美元余额价；相同目录与明细价通过核对，保留长上下文档 |
 | 硅基流动 | 国内站九个代表文本模型，人民币公开价；保留按北京时间分档和输入长度档位 |
 
 同来源采用原有单位，未知不视为零，不对不同币种或账号渠道做最低价排名。静态快照，不要求 API Key，也不会调用付费接口。源站名称和金额不代表背书。
 
 ## 复跑
+
+历史版浏览器回归 `verify.py` 只读本地 `legacy-test-fixture.html`。用 `python assemble.py --legacy-test-fixture legacy-test-fixture.html` 生成测试夹具，不发布该文件。
 
 `index.html` 是发布产物。Git 工作区可进入 `model-plaza/v2/`；Drive 包已经包含 `baseline.html`，Git 下载版可用以下命令恢复原基线：
 
@@ -34,7 +38,7 @@ git show 1f8b4648ef837fb7ec086de261364ccd2b37ce93:index.html > baseline.html
 python assemble.py
 node --test test_model_filters.cjs
 python -m unittest discover
-python verify.py  # Python Playwright；可用 MP_CHROMIUM 指定 Chromium 路径
+python verify_personal.py  # Python Playwright；可用 MP_CHROMIUM 指定 Chromium 路径
 ```
 
 `extra.json` 是最小规范化快照。要刷新新增三家源，先从原站下载相应公开页面和接口到隔离目录：`aisz`、`aisz-status`、`relaxy`、`packages`、`packy`、`packy-api`（分别对应 Token Nexus 的 /api/pricing 和 /api/status、RelaxyCode 的 /zh/pricing 和 /zh/packages、PackyAPI 的 /pricing 和 /api/pricing），再用 `python collect.py 捕获目录`（需 lxml）。该工具不执行计费表达式，只识别验证过的算式子集；上游结构改变或公开表与接口不一致时先人工复核。测试中的数量与价格是这批的验收种子，更新数据后请核换预期。
@@ -79,7 +83,7 @@ python assemble.py && python verify.py
 
 ### 从分站对照同一模型
 
-打开分站后搜索模型，点行内「跨站对照」。例如在 AIHubMix 搜索 `6.2 sol`，可直接核对 `gpt-6.2-sol` 的各站报价。「跳到站点」只定位，不删减其他站的结果。链接保留原站、搜索词、厂商多选和类型，返回分站可继续搜索。
+打开分站后搜索模型，点行内「跨站对照」。例如在 FlyRouter 搜索 `6.2 sol`，可直接核对 `gpt-6.2-sol` 的各站报价。「跳到站点」只定位，不删减其他站的结果。链接保留原站、搜索词、厂商多选和类型，返回分站可继续搜索。
 
 匹配键为规范厂商、快照中的精确 `id`（区分大小写）与文本／生图类型。厂商未标注时只列本站。站点的 `modelId` 保留在适用条件中，不用入口名称、型号前缀或近似拼写扩展匹配。官方价单列，按币种、计量单位和结算口径分区，保留原始分组、阶梯与附加费用，不换汇或排名。
 
