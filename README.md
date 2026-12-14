@@ -120,3 +120,15 @@ python assemble.py && python verify.py
 python collect_atlas_cloud.py /path/to/atlas-pricing.html 'YYYY-MM-DDTHH:MM:SS+00:00' /tmp/atlas-cloud.json
 python -m unittest test_collect_atlas_cloud
 ```
+
+### FriendliAI Model APIs
+
+仅登记公开模型明细的 USD / 百万 Token 文本报价。按站方原样保留模型 ID；GLM-5.3 的促销价与常规价并列，截止日未知，不套用到别的模型。Gemma 的缓存读取价未公开。不采集 Dedicated Endpoints、BYOG 或企业合同报价。
+
+```sh
+cd model-plaza/v2
+python collect_friendli.py /path/to/model-page-captures 'YYYY-MM-DDTHH:MM:SS+08:00' /tmp/friendli-ai.json
+python -m unittest test_collect_friendli
+```
+
+快照按型号 ID 的最后一段命名（如 `GLM-5.4.html`）。先核对官网费项，再替换 `sources/friendli-ai.json` 并重新运行统一构建与验收。原始页面不提交公共仓。

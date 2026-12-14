@@ -54,6 +54,16 @@ with sync_playwright() as pw:
    expect(site(k)).to_have_attribute('aria-current','true')
    expect(page.locator('#vendor button')).to_have_count(11)
    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
+  if 'friendli-ai' in x['sources']:
+   page.goto(url+'?view=friendli-ai&versions=all')
+   expect(site('friendli-ai')).to_have_attribute('aria-current','true')
+   expect(kind('image')).to_be_disabled()
+   expect(grid).to_contain_text('zai-org/GLM-5.4')
+   expect(grid).to_contain_text('google/gemma-4-31B-it')
+   expect(grid).to_contain_text('US$0.14')
+   expect(grid).to_contain_text('US$0.234')
+   expect(grid).to_contain_text('截止日未公布')
+   expect(grid).to_contain_text('常规价')
   if 'hyperbolic' in x['sources']:
    site('hyperbolic').click()
    expect(kind('image')).to_be_disabled()

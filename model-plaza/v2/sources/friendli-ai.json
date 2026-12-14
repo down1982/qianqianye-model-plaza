@@ -1,0 +1,158 @@
+{
+  "sources": {
+    "friendli-ai": {
+      "name": "FriendliAI",
+      "source": "https://friendli.ai/pricing?product=serverless-endpoints",
+      "asOf": "2026-12-14T01:00:00+00:00",
+      "models": 5,
+      "note": "FriendliAI 公开 Model APIs 美元价；缓存未列为未知。不含 Dedicated Endpoints、BYOG 或定制合同。"
+    }
+  },
+  "rows": [
+    {
+      "origin": "friendli-ai",
+      "id": "zai-org/GLM-5.4",
+      "modelId": "zai-org/GLM-5.4",
+      "vendor": "智谱",
+      "kind": "token",
+      "media": "text",
+      "currency": "USD",
+      "basis": "百万 Token",
+      "group": "FriendliAI Model APIs",
+      "tiers": [
+        {
+          "label": "",
+          "p": [
+            "1.4",
+            "4.4",
+            "0.26",
+            null
+          ],
+          "extra": {}
+        }
+      ],
+      "notes": [
+        "FriendliAI 公开 Model APIs 美元价；缓存未列为未知。不含 Dedicated Endpoints、BYOG 或定制合同。"
+      ],
+      "link": "https://friendli.ai/models/zai-org/GLM-5.4"
+    },
+    {
+      "origin": "friendli-ai",
+      "id": "zai-org/GLM-5.3",
+      "modelId": "zai-org/GLM-5.3",
+      "vendor": "智谱",
+      "kind": "token",
+      "media": "text",
+      "currency": "USD",
+      "basis": "百万 Token",
+      "group": "FriendliAI Model APIs",
+      "tiers": [
+        {
+          "label": "官网限时 9 折 · 截止日未公布",
+          "p": [
+            "1.26",
+            "3.96",
+            "0.234",
+            null
+          ],
+          "extra": {}
+        },
+        {
+          "label": "常规价",
+          "p": [
+            "1.4",
+            "4.4",
+            "0.26",
+            null
+          ],
+          "extra": {}
+        }
+      ],
+      "notes": [
+        "FriendliAI 公开 Model APIs 美元价；缓存未列为未知。不含 Dedicated Endpoints、BYOG 或定制合同。"
+      ],
+      "link": "https://friendli.ai/models/zai-org/GLM-5.3"
+    },
+    {
+      "origin": "friendli-ai",
+      "id": "zai-org/GLM-5.3-Flash",
+      "modelId": "zai-org/GLM-5.3-Flash",
+      "vendor": "智谱",
+      "kind": "token",
+      "media": "text",
+      "currency": "USD",
+      "basis": "百万 Token",
+      "group": "FriendliAI Model APIs",
+      "tiers": [
+        {
+          "label": "",
+          "p": [
+            "0.15",
+            "0.5",
+            "0.03",
+            null
+          ],
+          "extra": {}
+        }
+      ],
+      "notes": [
+        "FriendliAI 公开 Model APIs 美元价；缓存未列为未知。不含 Dedicated Endpoints、BYOG 或定制合同。"
+      ],
+      "link": "https://friendli.ai/models/zai-org/GLM-5.3-Flash"
+    },
+    {
+      "origin": "friendli-ai",
+      "id": "zai-org/GLM-5.2",
+      "modelId": "zai-org/GLM-5.2",
+      "vendor": "智谱",
+      "kind": "token",
+      "media": "text",
+      "currency": "USD",
+      "basis": "百万 Token",
+      "group": "FriendliAI Model APIs",
+      "tiers": [
+        {
+          "label": "",
+          "p": [
+            "1.4",
+            "4.4",
+            "0.26",
+            null
+          ],
+          "extra": {}
+        }
+      ],
+      "notes": [
+        "FriendliAI 公开 Model APIs 美元价；缓存未列为未知。不含 Dedicated Endpoints、BYOG 或定制合同。"
+      ],
+      "link": "https://friendli.ai/models/zai-org/GLM-5.2"
+    },
+    {
+      "origin": "friendli-ai",
+      "id": "google/gemma-4-31B-it",
+      "modelId": "google/gemma-4-31B-it",
+      "vendor": "Google",
+      "kind": "token",
+      "media": "text",
+      "currency": "USD",
+      "basis": "百万 Token",
+      "group": "FriendliAI Model APIs",
+      "tiers": [
+        {
+          "label": "",
+          "p": [
+            "0.14",
+            "0.4",
+            null,
+            null
+          ],
+          "extra": {}
+        }
+      ],
+      "notes": [
+        "FriendliAI 公开 Model APIs 美元价；缓存未列为未知。不含 Dedicated Endpoints、BYOG 或定制合同。"
+      ],
+      "link": "https://friendli.ai/models/google/gemma-4-31B-it"
+    }
+  ]
+}
