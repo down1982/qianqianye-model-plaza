@@ -53,8 +53,10 @@ def expr(s,g):
 assert [x['p'] for x in expr('len <= 272000 ? tier("a", p * 2 + c * 10) : tier("b", p * 4 + c * 15)',Decimal('.066'))]==[['0.132','0.66',None,None],['0.264','0.99',None,None]]
 for m in a['data']:
     id=m['model_name']; groups=[g for g in m['enable_groups'] if g in a['group_ratio'] and g in a['usable_group']]
+    # Exact public model identity, not the upstream seller's provider label.
+    vendor = 'OpenAI' if id == 'gpt-5.3-codex-spark' else vendors.get(m.get('vendor_id'))
     if not groups:
-        rows.append(make(id,vendors.get(m.get('vendor_id')),'aisz',notes=['没有对访客公开的可核报价分组']))
+        rows.append(make(id,vendor,'aisz',notes=['没有对访客公开的可核报价分组']))
     for g in groups:
         ratio=a['group_ratio'][g]
         notes=[]
@@ -66,7 +68,7 @@ for m in a['data']:
             ts=[tier('',[base,times(base,m.get('completion_ratio')),times(base,m.get('cache_ratio')),times(base,m.get('create_cache_ratio'))])]
         else:
             ts=[];notes.append('未核实按次计价')
-        rows.append(make(id,vendors.get(m.get('vendor_id')),'aisz',g,'USD','站内额度 / 百万 Token',ts,notes=notes))
+        rows.append(make(id,vendor,'aisz',g,'USD','站内额度 / 百万 Token',ts,notes=notes))
 data['aisz']['rows']=sum(x['origin']=='aisz' for x in rows)
 data['aisz']['unpriced']=sum(x['origin']=='aisz' and not x['tiers'] for x in rows)
 # Relaxy: derived SSR payload, checked against public card ID; no user state consulted.

@@ -250,10 +250,11 @@
   if(creditSites.has(r.origin))return '站内额度 · '+r.currency+' / '+r.basis.replace(/^站内额度 \/ /,'');
   return (r.markupPct?'':'公开报价 · ')+r.currency+' / '+r.basis;
  }
- const officialFor=row=>stationUI.officialEntry({name:row.id,vendor:row.vendor,media:row.media});
+ const officialFor=row=>stationUI.officialEntry(row);
  function officialQuote(row){
   const p=officialFor(row);
-  if(!p?.lines?.length)return '<div class="compare-official">官方价格　—　'+esc(p?.note||'未核实同款官方价')+'</div>';
+  if(!p?.lines?.length)return '<div class="compare-official"><strong>'+esc(stationUI.officialStatus(p))+'</strong> '+
+   [esc(p?.note),sourceLink(p?.url||stationUI.officialSources[p?.source],'官方来源 ↗')].filter(Boolean).join(' · ')+'</div>';
   const amounts=p.lines.map(([k,v])=>'<span>'+esc(k)+' <b>'+esc(v)+'</b></span>').join('');
   return '<div class="compare-official"><strong>官方价格</strong> '+esc(p.unit)+amounts+
    '<small>'+[esc(p.note),esc(p.checkedOn),sourceLink(p.url||stationUI.officialSources[p.source],'官方来源 ↗')].filter(Boolean).join(' · ')+'</small></div>';
@@ -307,12 +308,13 @@
  }
  function briefOfficial(row,unit){
   const p=officialFor(row);
-  if(!p?.lines?.length||row.media!=='text'||p.unit!=='美元 / '+unit)return '';
+  const currency=p?.unit?.split(' / ')[0];
+  if(!p?.lines?.length||row.media!=='text'||!['美元','人民币','欧元'].includes(currency)||p.unit!==currency+' / '+unit)return '';
   const values=Object.fromEntries(p.lines);
   if(values['输入']==null||values['输出']==null)return '';
   const note=p.note&&p.note!=='Anthropic 直连'?'<small>'+esc(p.note)+'</small>':'';
   return '<tbody class="rate-official"><tr><th scope="row">'+sourceLink(p.url||stationUI.officialSources[p.source],'官方参考')+
-   note+'</th><td>美元</td><td>'+esc(values['输入'])+'</td><td>'+esc(values['输出'])+'</td></tr></tbody>';
+   note+'</th><td>'+esc(currency)+'</td><td>'+esc(values['输入'])+'</td><td>'+esc(values['输出'])+'</td></tr></tbody>';
  }
  function briefRates(row,items){
   const units=new Map();

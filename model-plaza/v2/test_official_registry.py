@@ -32,3 +32,17 @@ class RegistryTest(unittest.TestCase):
             bad['exact']['Google']['gemini-4-neon'][field]=value
             with self.subTest(field=field), self.assertRaises(ValueError):
                 parse(bad)
+
+    def test_vendor_scoped_aliases_and_explicit_status(self):
+        actual = read()['exact']
+        deepseek = actual['DeepSeek']
+        self.assertEqual(deepseek['deepseek-ai/DeepSeek-V4-Pro']['modelId'], 'deepseek-v4-pro')
+        self.assertEqual(deepseek['deepseek-ai/DeepSeek-V4.1-Flash']['lines'][0][1], '¥1.00–¥2.00')
+        self.assertEqual(deepseek['DeepSeek-V4.1-Flash-1017']['status'], 'no_comparable')
+        self.assertEqual(deepseek['deepseek-ai/DeepSeek-V4-Flash']['status'], 'retired')
+        self.assertNotIn('DeepSeek-V4.1-Flash:batch', deepseek)
+        self.assertNotIn('deepseek-v4-pro', actual['OpenAI'])
+        bad = deepcopy(self.source)
+        bad['exact']['DeepSeek']['deepseek-flash']['lines'][0][1] = '¥1.00–$2.00'
+        with self.assertRaisesRegex(ValueError, 'Invalid amount'):
+            parse(bad)

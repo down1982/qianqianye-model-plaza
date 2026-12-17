@@ -50,6 +50,27 @@ with sync_playwright() as pw:
         expect(detail.locator('[data-origin=qianqianye]')).to_have_count(1)
         for station in archived:
             expect(detail.locator(f'[data-origin="{station}"]')).to_have_count(0)
+        page.goto(url + '?view=siliconflow&q=DeepSeek-V4-Pro')
+        row = page.locator('#results tr[data-model]').filter(has_text='DeepSeek-V4-Pro')
+        expect(row.locator('.official-price')).to_contain_text('¥4.50–¥9.00')
+        expect(row.locator('.official-price')).to_contain_text('¥13.50–¥27.00')
+        row.locator('.compare-link').click()
+        expect(page.locator('#comparison .compare-official')).to_contain_text('¥4.50–¥9.00')
+        page.goto(url + '?view=siliconflow&q=DeepSeek-V4.1-Flash')
+        row = page.locator('#results tr[data-model]').filter(has_text='DeepSeek-V4.1-Flash')
+        expect(row.locator('.official-price')).to_contain_text('¥0.02–¥0.04')
+        expect(row.locator('.official-price')).to_contain_text('09:00–12:00')
+        row.locator('.compare-link').click()
+        expect(page.locator('#comparison .compare-official')).to_contain_text('¥1.00–¥2.00')
+        page.goto(url + '?view=groq&q=gpt-oss')
+        expect(page.locator('#results')).to_contain_text('无可比官方价')
+        assert page.evaluate('''() => {
+          const entry=window.modelPlazaStation.officialEntry;
+          return !entry({id:"deepseek-v4-pro",vendor:"Google",media:"text"})
+            && !entry({id:"deepseek-v4-pro",vendor:"DeepSeek",media:"image"})
+            && !entry({id:"deepseek-flash:batch",vendor:"DeepSeek",media:"text"})
+            && entry({id:"deepseek-v4-pro",modelId:"deepseek-flash",vendor:"DeepSeek",media:"text"}).status==="unverified";
+        }''')
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
         assert not errors, errors
         print(width, 'passed: overview, source list, old URLs, comparison, official baseline')

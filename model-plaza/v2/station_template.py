@@ -41,19 +41,32 @@ function onStation(info,list,linkFor,credit){
  return order.map((g,i)=>block(g,groups.get(g),i)).join('');
 }
 '''+s[b:]
-    one("function officialCell(m){","""function officialEntry(m){
+    one("function officialCell(m){","""const officialExactIds=new Set(Object.values(official.exact||{}).flatMap(Object.keys));
+function officialEntry(m){
  const byVendor=Object.hasOwn(official.exact||{},m.vendor)?official.exact[m.vendor]:null;
- const exact=byVendor&&Object.hasOwn(byVendor,m.name)?byVendor[m.name]:null;
- if(exact&&exact.media===m.media)return exact;
- return !m.quote?.ref&&Object.hasOwn(official.models,m.name)?official.models[m.name]:null;
+ const record=m.record||m;
+ const ids=[...new Set([record.id,m.name,record.modelId].filter(Boolean))];
+ const candidates=byVendor?ids.map(id=>Object.hasOwn(byVendor,id)?byVendor[id]:null).filter(x=>x?.media===m.media):[];
+ if(new Set(candidates.map(x=>x.modelId)).size>1)return {status:'unverified',note:'报价型号标识冲突，未核实同款官方价'};
+ if(candidates.length)return candidates[0];
+ if(ids.some(id=>officialExactIds.has(id)))return null;
+ const id=record.id||m.name;
+ return !(record.ref||m.quote?.ref)&&Object.hasOwn(official.models,id)?official.models[id]:null;
+}
+function officialStatus(p){
+ return ({retired:'官方已下架',no_comparable:'无可比官方价',unverified:'官方价未核实'})[p?.status]||'官方价未核实';
 }
 function officialCell(m){""")
     one("const p=Object.hasOwn(official.models,m.name)?official.models[m.name]:null;", """const p=officialEntry(m);
- if(!p?.lines?.length&&m.quote?.ref){
+ if(!p?.lines?.length&&m.quote?.ref&&!p?.status){
   const r=m.quote;
   return '<td class="official-price"><strong>'+esc(r.ref)+'</strong><div class="official-meta">站方列出的参考基准 · '+esc(r.basis)+' · '+link(r.link||station.source,'来源 ↗')+'</div></td>';
  }""")
-    one("if(!p)return '<td class=\"official-price official-empty\">未核实同名官方报价</td>';", """if(!p?.lines?.length)return '<td class="official-price official-empty"><span aria-label="未核实官方报价" title="'+esc(p?.note||'未核实与此模型匹配的官方报价')+'">—</span></td>';""")
+    one("if(!p)return '<td class=\"official-price official-empty\">未核实同名官方报价</td>';", """if(!p?.lines?.length){
+  const title=officialStatus(p), url=p?.url||official.sources[p?.source];
+  return '<td class="official-price official-empty"><strong>'+esc(title)+'</strong>'+
+   '<div class="official-meta">'+[esc(p?.note),link(url,'来源 ↗')].filter(Boolean).join(' · ')+'</div></td>';
+ }""")
     one("const url=official.sources[p.source]", "const url=p.url||official.sources[p.source]")
     one("""esc(p.note),cite""", """esc(p.note),esc(p.checkedOn?'核价 '+p.checkedOn:''),cite""")
     one("function row(m,legacy,control='',groupPrices){","""function stationPrice(r,token){
@@ -103,5 +116,5 @@ const priceUnit=station?[...new Set(ms.map(m=>m.quote?.basis).filter(Boolean).ma
     b=s.index("const b=e.target.closest('button[data-copy]')",a)
     s=s[:a]+"get('results').addEventListener('click',async e=>{"+s[b:]
     one("setTimeout(()=>get('toast').hidden=true,2500)});render();","""setTimeout(()=>get('toast').hidden=true,2500)});
-window.modelPlazaStation=Object.freeze({show:onStation,canonicalVendor,primaryVendors,vendorSrc,officialEntry,officialSources:official.sources,officialAsOf:official.asOf});""")
+window.modelPlazaStation=Object.freeze({show:onStation,canonicalVendor,primaryVendors,vendorSrc,officialEntry,officialStatus,officialSources:official.sources,officialAsOf:official.asOf});""")
     return s

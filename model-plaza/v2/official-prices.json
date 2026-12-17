@@ -298,7 +298,8 @@
       "source": "open",
       "lines": null,
       "unit": null,
-      "note": "未核实同名独立 API 报价"
+      "note": "未核实同名独立 API 报价",
+      "status": "unverified"
     },
     "claude-fable-5-2": {
       "source": "cla",
@@ -1507,6 +1508,365 @@
           ]
         ],
         "note": "Gemini Developer API · Standard；仅隐式缓存，工具调用另计"
+      },
+      "gemini-4-hydrogen": {
+        "aliases": [
+          "google/gemini-4-hydrogen"
+        ],
+        "media": "text",
+        "unit": "美元 / 百万 Token",
+        "url": "https://ai.google.dev/gemini-api/docs/pricing#gemini-4-hydrogen",
+        "checkedOn": "2026-12-17",
+        "lines": [
+          [
+            "输入",
+            "$1.50"
+          ],
+          [
+            "输出",
+            "$7.50"
+          ],
+          [
+            "缓存读",
+            "$0.075"
+          ]
+        ],
+        "note": "Gemini Developer API Standard；仅隐式缓存。"
+      }
+    },
+    "DeepSeek": {
+      "deepseek-v4-pro": {
+        "aliases": [
+          "DeepSeek-V4-Pro",
+          "deepseek-ai/DeepSeek-V4-Pro",
+          "deepseek-v4-pro-0813",
+          "DeepSeek-V4-Pro-0813"
+        ],
+        "media": "text",
+        "unit": "人民币 / 百万 Token",
+        "url": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/",
+        "checkedOn": "2026-12-17",
+        "lines": [
+          [
+            "输入",
+            "¥4.50–¥9.00"
+          ],
+          [
+            "输出",
+            "¥13.50–¥27.00"
+          ],
+          [
+            "缓存读",
+            "¥0.15–¥0.30"
+          ]
+        ],
+        "note": "官方 V4-Pro-0813。闲时–峰时。北京时间工作日（不含法定节假日）09:00–12:00、14:00–18:00 为峰时；其余闲时。"
+      },
+      "deepseek-flash": {
+        "aliases": [
+          "deepseek-v4.1-flash",
+          "DeepSeek-V4.1-Flash",
+          "deepseek-ai/DeepSeek-V4.1-Flash",
+          "deepseek-ai/deepseek-v4.1-flash",
+          "DeepSeek-V4.1-Flash-1214",
+          "deepseek-v4.1-flash-1214"
+        ],
+        "media": "text",
+        "unit": "人民币 / 百万 Token",
+        "url": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/",
+        "checkedOn": "2026-12-17",
+        "lines": [
+          [
+            "输入",
+            "¥1.00–¥2.00"
+          ],
+          [
+            "输出",
+            "¥4.00–¥8.00"
+          ],
+          [
+            "缓存读",
+            "¥0.02–¥0.04"
+          ]
+        ],
+        "note": "官方现行 V4.1-Flash-1214；中转未标快照不代表已同步。闲时–峰时。北京时间工作日（不含法定节假日）09:00–12:00、14:00–18:00 为峰时；其余闲时。"
+      },
+      "deepseek-v4.1-flash-1017": {
+        "aliases": [
+          "DeepSeek-V4.1-Flash-1017",
+          "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+          "deepseek-ai/deepseek-v4.1-flash-1017"
+        ],
+        "media": "text",
+        "unit": null,
+        "url": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/",
+        "checkedOn": "2026-12-17",
+        "lines": null,
+        "note": "官网现行直连已更新为 1214；不把现行价当作 1017 独立报价。",
+        "status": "no_comparable"
+      },
+      "deepseek-v4-flash": {
+        "aliases": [
+          "DeepSeek-V4-Flash",
+          "deepseek-ai/DeepSeek-V4-Flash",
+          "deepseek-v4-flash-vision-exp"
+        ],
+        "media": "text",
+        "unit": null,
+        "url": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/",
+        "checkedOn": "2026-12-17",
+        "lines": null,
+        "note": "旧直连 ID 已转接至新版；中转路由未核实，不用新版价代填。",
+        "status": "retired"
+      },
+      "deepseek-v4.1-flash-all-time": {
+        "aliases": [],
+        "media": "text",
+        "unit": null,
+        "url": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/",
+        "checkedOn": "2026-12-17",
+        "lines": null,
+        "note": "中转全天固定档；官网为分时价，请对照同一时段。",
+        "status": "no_comparable"
+      }
+    },
+    "智谱": {
+      "glm-5.4": {
+        "aliases": [
+          "GLM-5.4",
+          "zai-org/glm-5.4",
+          "zai-org/GLM-5.4"
+        ],
+        "media": "text",
+        "unit": "美元 / 百万 Token",
+        "url": "https://docs.z.ai/guides/overview/pricing",
+        "checkedOn": "2026-12-17",
+        "lines": [
+          [
+            "输入",
+            "$1.40"
+          ],
+          [
+            "输出",
+            "$4.40"
+          ],
+          [
+            "缓存读",
+            "$0.26"
+          ]
+        ],
+        "note": "Z.ai 国际 API 标准价，非 Coding Plan。"
+      },
+      "glm-5.3": {
+        "aliases": [
+          "GLM-5.3",
+          "zai-org/glm-5.3",
+          "zai-org/GLM-5.3"
+        ],
+        "media": "text",
+        "unit": "美元 / 百万 Token",
+        "url": "https://docs.z.ai/guides/overview/pricing",
+        "checkedOn": "2026-12-17",
+        "lines": [
+          [
+            "输入",
+            "$1.40"
+          ],
+          [
+            "输出",
+            "$4.40"
+          ],
+          [
+            "缓存读",
+            "$0.26"
+          ]
+        ],
+        "note": "Z.ai 国际 API 标准价，非 Coding Plan。"
+      },
+      "glm-5.2": {
+        "aliases": [
+          "GLM-5.2",
+          "zai-org/glm-5.2",
+          "zai-org/GLM-5.2"
+        ],
+        "media": "text",
+        "unit": "美元 / 百万 Token",
+        "url": "https://docs.z.ai/guides/overview/pricing",
+        "checkedOn": "2026-12-17",
+        "lines": [
+          [
+            "输入",
+            "$1.40"
+          ],
+          [
+            "输出",
+            "$4.40"
+          ],
+          [
+            "缓存读",
+            "$0.26"
+          ]
+        ],
+        "note": "Z.ai 国际 API 标准价，非 Coding Plan。"
+      },
+      "glm-5.3-flash": {
+        "aliases": [
+          "GLM-5.3-Flash",
+          "zai-org/glm-5.3-flash",
+          "zai-org/GLM-5.3-Flash"
+        ],
+        "media": "text",
+        "unit": "美元 / 百万 Token",
+        "url": "https://docs.z.ai/guides/overview/pricing",
+        "checkedOn": "2026-12-17",
+        "lines": [
+          [
+            "输入",
+            "$0.15"
+          ],
+          [
+            "输出",
+            "$0.50"
+          ],
+          [
+            "缓存读",
+            "$0.03"
+          ]
+        ],
+        "note": "Z.ai 国际 API 标准价，非 Coding Plan。"
+      }
+    },
+    "Anthropic": {
+      "claude-haiku-4-5-20251001": {
+        "aliases": [
+          "claude-haiku-4-5"
+        ],
+        "media": "text",
+        "unit": "美元 / 百万 Token",
+        "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+        "checkedOn": "2026-12-17",
+        "lines": [
+          [
+            "输入",
+            "$1.00"
+          ],
+          [
+            "输出",
+            "$5.00"
+          ],
+          [
+            "缓存读",
+            "$0.10"
+          ]
+        ],
+        "note": "Anthropic 标准 API。"
+      },
+      "claude-opus-4-5-20251101": {
+        "aliases": [
+          "claude-opus-4-5"
+        ],
+        "media": "text",
+        "unit": "美元 / 百万 Token",
+        "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+        "checkedOn": "2026-12-17",
+        "lines": [
+          [
+            "输入",
+            "$5.00"
+          ],
+          [
+            "输出",
+            "$25.00"
+          ],
+          [
+            "缓存读",
+            "$0.50"
+          ]
+        ],
+        "note": "Anthropic 标准 API；已通知停用，预计 2027-01-22 下架。"
+      },
+      "claude-sonnet-4-5-20250929": {
+        "aliases": [
+          "claude-sonnet-4-5"
+        ],
+        "media": "text",
+        "unit": null,
+        "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+        "checkedOn": "2026-12-17",
+        "lines": null,
+        "note": "Anthropic 直连已于 2026-11-30 下架；不代表第三方渠道同时下架。",
+        "status": "retired"
+      },
+      "claude-sonnet-4-20250514": {
+        "aliases": [
+          "claude-sonnet-4"
+        ],
+        "media": "text",
+        "unit": null,
+        "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+        "checkedOn": "2026-12-17",
+        "lines": null,
+        "note": "Anthropic 直连已于 2026-06-15 下架。",
+        "status": "retired"
+      }
+    },
+    "阿里巴巴": {
+      "qwen3.5-35b-a3b": {
+        "aliases": [
+          "Qwen3.5-35B-A3B",
+          "Qwen/Qwen3.5-35B-A3B"
+        ],
+        "media": "text",
+        "unit": "人民币 / 百万 Token",
+        "url": "https://help.aliyun.com/zh/model-studio/model-pricing",
+        "checkedOn": "2026-12-17",
+        "lines": [
+          [
+            "输入",
+            "¥0.40–¥1.60"
+          ],
+          [
+            "输出",
+            "¥3.20–¥12.80"
+          ]
+        ],
+        "note": "百炼华北2（北京）：≤128K 输入用低档，>128K 至 256K 用高档。"
+      }
+    },
+    "OpenAI": {
+      "gpt-oss-120b": {
+        "aliases": [
+          "openai/gpt-oss-120b"
+        ],
+        "media": "text",
+        "unit": null,
+        "url": "https://github.com/openai/gpt-oss",
+        "checkedOn": "2026-12-17",
+        "lines": null,
+        "note": "开放权重；第三方托管价不等于 OpenAI 原厂 API 价。",
+        "status": "no_comparable"
+      },
+      "gpt-oss-20b": {
+        "aliases": [
+          "openai/gpt-oss-20b"
+        ],
+        "media": "text",
+        "unit": null,
+        "url": "https://github.com/openai/gpt-oss",
+        "checkedOn": "2026-12-17",
+        "lines": null,
+        "note": "开放权重；第三方托管价不等于 OpenAI 原厂 API 价。",
+        "status": "no_comparable"
+      },
+      "gpt-5.3-codex-spark": {
+        "aliases": [],
+        "media": "text",
+        "unit": null,
+        "url": "https://openai.com/index/introducing-gpt-5-3-codex-spark/",
+        "checkedOn": "2026-12-17",
+        "lines": null,
+        "note": "OpenAI 发布型号，未核实公开同名 API 牌价；中转实际后端未验证。",
+        "status": "unverified"
       }
     }
   }
